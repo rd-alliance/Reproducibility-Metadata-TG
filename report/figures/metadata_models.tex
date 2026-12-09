@@ -1,0 +1,465 @@
+\documentclass[margin=1mm,tikz]{standalone}
+\usepackage{roboto}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{opencolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,shapes.misc,shapes.symbols}
+\tikzset{
+  every picture/.style={
+    ultra thick,
+    node distance=5em and 8em,
+    x=1em,
+    y=1em,
+  },
+  every node/.style={align=center},
+  col-act/.style={
+    draw=oc-gray-9,
+    fill=oc-gray-2,
+  },
+  col-in/.style={
+    draw=oc-green-9,
+    fill=oc-green-2,
+  },
+  col-mid/.style={
+    draw=oc-teal-9,
+    fill=oc-teal-2,
+  },
+  col-out/.style={
+    draw=oc-blue-9,
+    fill=oc-blue-2,
+  },
+  col-wf/.style={
+    draw=oc-grape-9,
+    double=oc-grape-2,
+    fill=oc-grape-2,
+  },
+  col-sc/.style={
+    draw=oc-yellow-9,
+    fill=oc-yellow-2,
+  },
+  col-sw/.style={
+    draw=oc-orange-3,
+    fill=oc-orange-2,
+  },
+  col-sv/.style={
+    draw=oc-red-3,
+    fill=oc-red-2,
+  },
+  activity/.style={trapezium, col-act},
+  abstract/.style={trapezium, trapezium right angle=120, col-act},
+  data/.style={tape},
+  input/.style={data, col-in},
+  inputs/.style={data, col-in, double=oc-green-2},
+  aux/.style={data, col-mid},
+  auxs/.style={data, col-mid, double=oc-teal-2},
+  output/.style={data, col-out},
+  outputs/.style={data, col-out, double=oc-blue-2},
+  code/.style={
+    signal,
+    signal to=east and west
+  },
+  wf/.style={code, col-wf},
+  sc/.style={code, col-sc},
+  sw/.style={chamfered rectangle,chamfered rectangle ysep=0pt, col-sw},
+  sv/.style={rounded rectangle, col-sv},
+  nr/.style={rounded corners},
+  fwr/.style={nr, ->},
+  bwr/.style={nr, <-},
+  tag/.style={
+    rounded corners,
+    inner sep=0.2em,
+    outer sep=0pt,
+    fill=white,
+  },
+  rel/.style={midway,tag},
+}
+\begin{document}
+\begin{tikzpicture}[
+column 1/.style={anchor=base},
+column 2/.style={anchor=base west},
+column 3/.style={anchor=base},
+column 4/.style={anchor=base west},
+column 5/.style={anchor=base},
+column 6/.style={anchor=base west},
+]
+\matrix [row sep={2.5em, between origins}] {
+\node[inputs] {ns:class};  & \node {Input dataset}; &[1em]
+\node[wf] {ns:class};      & \node {Workflow definition}; &[1em]
+\node[activity] {ns:class}; & \node {Computation}; \\
+\node[input] {ns:class};   & \node {Input data file}; &
+\node[sc] {ns:class};      & \node {Script}; &
+\node[abstract] {ns:class}; & \node {Other abstraction}; \\
+\node[outputs] {ns:class}; & \node {Output dataset}; &
+\node[sw] {ns:class};      & \node {Executable}; &
+\draw[fwr] (-2em,0.4em) -- (2em,0.4em); & \node {Relation}; \\
+\node[output] {ns:class};  & \node {Output data file}; &
+\node[sv] {ns:class};      & \node {Service/API}; &
+\\
+};
+\end{tikzpicture}
+% DPV
+\begin{tikzpicture}
+\node[activity] (c) {dpv:Technology};
+\coordinate[above left=1em and 1em of c.north] (c-nw);
+\coordinate[above right=1em and 1em of c.north] (c-ne);
+\coordinate[below left=1em and 1em of c.south] (c-sw);
+\coordinate[below right=1em and 1em of c.south] (c-se);
+
+\node[input,left=12em of c] (id) {tech:InputData};
+\draw[bwr] (id) -- (c) node[rel] (id-r) {tech:hasInput/\\tech:hasInputData};
+
+\node[output,right=12em of c] (od) {tech:OutputData};
+\draw[bwr] (od) -- (c) node[rel] (od-r) {tech:hasOutput/\\tech:hasOutputData};
+
+\node[sw,above=of c] (a1) {tech:Software};
+\draw[bwr] (a1) -- (c) node[rel] (a1-r) {tech:hasSoftware};
+
+\node[sv,below=of c] (v2) {tech:Service};
+\draw[bwr] (v2) -- (c) node[rel] (v2-r) {tech:hasService};
+
+\node[sc] (s) at (a1 -| id-r) {tech:Algorithm};
+\node[tag] (s-r) at (s |- a1-r) {tech:hasAlgorithm};
+\draw[fwr] (s-r) -- (s);
+\draw[nr] (s-r) |- (c-nw) -- (c-nw |- c.north);
+
+\node[sw] (a2) at (a1 -| od-r) {tech:Application};
+\node[tag] (a2-r) at (a2 |- a1-r) {tech:hasApplication};
+\draw[fwr] (a2-r) -- (a2);
+\draw[nr] (a2-r) |- (c-ne) -- (c-ne |- c.north);
+
+\node[sv] (v1) at (v2 -| id-r) {tech:API};
+\node[tag] (v1-r) at (v1 |- v2-r) {tech:hasAPI};
+\draw[fwr] (v1-r) -- (v1);
+\draw[nr] (v1-r) |- (c-sw) -- (c-sw |- c.south);
+
+\node[wf] (w) at (v2 -| od-r) {tech:System};
+\node[tag] (w-r) at (w |- v2-r) {tech:hasSystem};
+\draw[fwr] (w-r) -- (w);
+\draw[nr] (w-r) |- (c-se) -- (c-se |- c.south);
+\end{tikzpicture}
+% CSMD
+\begin{tikzpicture}
+\node[activity] (c) {csmd:Job};
+
+\node[sw,below=of c] (a) {csmd:Application};
+\draw[bwr] (c) -- (a) node[rel] (aj) {csmd:application\_job};
+
+\node[input,left=2em of a] (idf) {csmd:Datafile};
+\node[inputs,left=of idf] (ids) {csmd:Dataset};
+\draw[fwr] (ids) -- (idf) node[rel] {csmd:\\dataset\_\\datafile};
+\draw[fwr] (c) -| (ids);
+\draw[fwr] (c) -| (idf);
+\node[tag] at (aj -| ids) {csmd:inputDataSet};
+\node[tag] at (aj -| idf) {csmd:inputDataFile};
+
+\node[output,right=2em of a] (odf) {csmd:Datafile};
+\node[outputs,right=of odf] (ods) {csmd:Dataset};
+\draw[fwr] (ods) -- (odf) node[rel] {csmd:\\dataset\_\\datafile};
+\draw[fwr] (c) -| (ods);
+\draw[fwr] (c) -| (odf);
+\node[tag] at (aj -| ods) {csmd:outputDataSet};
+\node[tag] at (aj -| odf) {csmd:outputDataFile};
+\end{tikzpicture}
+% RO-Crate
+\begin{tikzpicture}
+\node[activity] (c) {so:CreateAction};
+
+\node[tag,left=1em of c] (ir) {so:object};
+\draw[nr] (ir) -- (c); 
+
+\node[tag,right=1em of c] (or) {so:result};
+\draw[nr] (or) -- (c); 
+
+\node[inputs,above left=0em and 13em of c] (ids) {so:Dataset};
+\draw[fwr] (ir.west) -- ++(-0.5em,0) |- (ids);
+
+\node[input,below=of ids] (idf) {so:DataDownload};
+\draw[bwr] (idf) -- (ids) node[rel] {so:distribution};
+\draw[fwr] (ir.west) -- ++(-0.5em,0) |- (idf);
+
+\node[outputs,above right=0em and 13em of c] (ods) {so:Dataset};
+\draw[fwr] (or.east) -- ++(0.5em,0) |- (ods);
+
+\node[output] (odf) at (ods |- idf) {so:DataDownload};
+\draw[bwr] (odf) -- (ods) node[rel] {so:distribution};
+\draw[fwr] (or.east) -- ++(0.5em,0) |- (odf);
+
+\node[sc,below=of c] (s) {so:SoftwareSourceCode};
+\node[sw,below=0em of s] (a) {so:SoftwareApplication};
+\node[sv,below=0em of a] (v) {so:Service};
+\node[wf,below=0em of v] (w2) {bs:ComputationalWorkflow};
+\draw[bwr] (s) -- (c) node[rel] {so:instrument};
+\end{tikzpicture}
+% PROV
+\begin{tikzpicture}
+\node[abstract] (d) {prov:Derivation};
+\coordinate[above=1.333em of d] (d-up);
+
+\node[abstract,right=8em of d] (u) {prov:Usage};
+\draw[fwr] (d) -- (u) node[rel] (u-hu) {prov:\\hadUsage};
+
+\node[sc,below left=2.333em and 1em of u] (s) {prov:Entity};
+\draw[fwr] (u) |- (s) node[rel,pos=0.25] (s-ent) {prov:entity};
+
+\node[activity,below=5em of d] (c) {prov:Activity};
+\draw[fwr] (c.40) |- (s) node[rel,pos=0.75] {prov:used};
+\draw[fwr] (d) -- (c);
+\node[tag] at (s-ent -| c) {prov:hadActivity};
+
+\node[input,left=6em of c] (id) {prov:Entity};
+\draw[fwr] (c) -- (id) node[rel] (used) {prov:\\used};
+\draw[fwr] (d) -| (id);
+\node[tag] at (d -| used) {prov:\\entity};
+
+\node[output,right=15em of c] (od) {prov:Entity};
+\draw[fwr,transform canvas={yshift=.67em}, shorten <=-.5em]
+  (c) -- (od) node[rel] {prov:generated};
+\draw[bwr,transform canvas={yshift=-.67em}, shorten <=.5em]
+  (c) -- (od) node[rel] {prov:wasGeneratedBy};
+\draw[bwr] (d) -- (d-up) -| (od) node[rel,pos=0.25] {prov:qualifiedDerivation};
+
+\node[label,above=1.667em of d] (df) {prov:wasDerivedFrom};
+\draw[nr] (od) |- (df);
+\draw[fwr] (df) -| (id);
+
+\node[abstract,below=of c,xshift=-2.5em] (w0) {prov:Association};
+\draw[fwr] (c.south -| w0) -- (w0) node[rel] (w0-qa) {prov:qualified\\Association};
+
+\node[sw] (a) at (w0 -| s) {prov:Agent};
+\node[sv,right=0em of a] (v) {prov:Agent};
+\draw[fwr] (w0) -- (a) node[rel] (ag) {prov:\\agent};
+\coordinate (ag-up) at (w0-qa -| c.320);
+\draw[fwr] (c.320) -- (ag-up) -| (a) node[rel,pos=0.25] {prov:was\\AssociatedWith};
+
+\node[wf,below=2em of a] (w1) {prov:Plan};
+\draw[fwr] (w0) |- (w1);
+\node[tag] at (w1 -| ag) {prov:\\hadPlan};
+\end{tikzpicture}
+% DCAT
+\begin{tikzpicture}
+\node[activity] (c) {prov:Activity};
+
+\node[input,left=15em of c] (idf) {dcat:Distribution};
+\draw[fwr] (c) -- (idf) node[rel] (used) {prov:\\used};
+
+\node[inputs,below=of idf] (ids) {dcat:Dataset};
+\draw[bwr] (idf) -- (ids) node[rel] (idd) {dcat:\\distribution};
+
+\node[output,right=15em of c] (odf) {dcat:Distribution};
+\draw[fwr,transform canvas={yshift=.67em}, shorten <=-.5em]
+  (c) -- (odf) node[rel] (odf-g) {prov:generated};
+\draw[bwr,transform canvas={yshift=-.67em}, shorten <=.5em]
+  (c) -- (odf) node[rel] {prov:wasGeneratedBy};
+
+\node[outputs,below=of odf] (ods) {dcat:Dataset};
+\draw[bwr] (odf) -- (ods) node[rel] (odd) {dcat:\\distribution};
+
+\node[label,above=1.667em of d] (df) {prov:wasDerivedFrom};
+\draw[nr] (odf) |- (df);
+\draw[fwr] (df) -| (idf);
+
+\node[sc] (s) at (ids -| c) {dcat:Distribution};
+\draw[fwr] (c) -- (s) node[rel] (s-wa) {prov:was\\AssociatedWith/\\prov:used};
+
+\node[abstract] (isr) at ($(idd)!.3!(odd)$) {dcat:Relationship};
+\draw[fwr] (idf.330) |- (isr) node[rel,pos=0.75] {prov:\\qualified\\Relation};
+\draw[fwr] (isr.300) |- (s) node[rel] {dcterms:\\relation};
+
+\node[abstract] (osr) at ($(idd)!.7!(odd)$) {dcat:Relationship};
+\draw[fwr] (odf.210) |- (osr) node[rel,pos=0.75] {prov:\\qualified\\Relation};
+\draw[fwr] (osr.240) |- (s) node[rel] {dcterms:\\relation};
+
+\node[abstract,below left=1.85em and 8em of s] (isrl) {dcat:Role};
+\draw[fwr] (isrl |- isr.south) -- (isrl) node[rel] {dcat:\\hadRole};
+\node[abstract,below right=1.85em and 8em of s] (osrl) {dcat:Role};
+\draw[fwr] (osrl |- osr.south) -- (osrl) node[rel] {dcat:\\hadRole};
+
+\node[inputs,below=of s] (ss) {dcat:Dataset};
+\draw[fwr] (ss) -- (s) node[rel] {dcat:distribution};
+\end{tikzpicture}
+% ProvONE
+\begin{tikzpicture}
+\node[sc] (s1) {provone:Program};
+\node[sw,below=0em of s1] (a1) {provone:Program};
+\node[sv,below=0em of a1] (v1) {provone:Program};
+
+\node[abstract,left=9em of a1] (s1ip) {provone:Port};
+\node[abstract,right=9em of a1] (s2op) {provone:Port};
+
+\draw[fwr] (a1) -- (s1ip) node[rel] (s1-hip) {provone:\\hasInPort};
+\draw[fwr] (a1) -- (s2op) node[rel] (s2-hop) {provone:\\hasOutPort};
+
+\node[abstract,above=of s1ip] (u) {prov:Usage};
+\draw[fwr] (u) -- (s1ip) node[rel] {provone:\\hadInPort};
+\node[tag] (qu) at (u -| s1-hip) {prov:qualified\\Usage} edge[fwr] (u);
+
+\node[abstract,above=of s2op] (g) {prov:Generation};
+\draw[fwr] (g) -- (s2op) node[rel] {provone:\\hadOutPort};
+\node[tag] (qg) at (g -| s2-hop) {prov:qualified\\Generation} edge[fwr] (g);
+
+\node[input,above=of u] (id) {provone:Data};
+\draw[bwr] (id) -- (u) node[rel] {prov:entity};
+
+\node[output] (od) at (id -| g) {provone:Data};
+\draw[bwr] (od) -- (g) node[rel] {provone:hadEntity};
+
+\node[activity] (c) at (id -| a1) {provone:Execution};
+\draw[fwr] (c) -- (id) node[rel] (used) {prov:\\used};
+\draw[bwr] (c) -- (od) node[rel] {prov:was\\GeneratedBy};
+\draw[nr] (c.220) |- (qu) (c.320) |- (qg); 
+\end{tikzpicture}
+\begin{tikzpicture}
+\node[abstract] (ch) {provone:Channel};
+\node[abstract,left=2em of ch] (s1op) {provone:Port}
+  edge[fwr] (ch);
+\node[abstract,left=2em of s1op] (s1ip) {provone:Port};
+\node[abstract,right=2em of ch] (s2ip) {provone:Port}
+  edge[fwr] (ch);
+\node[abstract,right=2em of s2ip] (s2op) {provone:Port};
+\foreach \n in {s1op, s2ip}
+{
+  \node[tag,anchor=south] at ($(\n.north)!.5!(ch.north)$)
+    {provone:\\connectsTo};
+}
+
+\node[sc,below=of s1ip] (s1) {provone:Program};
+\node[sw,below=0em of s1] (a1) {provone:Program};
+\node[sv,below=0em of a1] (v1) {provone:Program};
+\draw[fwr] (s1) -- (s1ip) node[rel] (s1-hip) {provone:\\hasInPort};
+\draw[fwr] (s1.18) -- (s1.18 |- s1-hip) -| (s1op)
+  node[rel,pos=0.25] {provone:\\hasOutPort};
+
+\node[sc] (s2) at (s1 -| s2op) {provone:Program};
+\node[sw,below=0em of s2] (a2) {provone:Program};
+\node[sv,below=0em of a2] (v2) {provone:Program};
+\draw[fwr] (s2) -- (s2op) node[rel] (s2-hop) {provone:\\hasOutPort};
+\draw[fwr] (s2.165) -- (s2.165 |- s2-hop) -| (s2ip)
+  node[rel,pos=0.25] {provone:\\hasInPort};
+
+\node[wf] (w) at (s1 -| ch) {provone:Workflow};
+\draw[fwr] (w) -- (s1) node[rel] {provone:has\\SubProgram};
+\draw[fwr] (w) -- (s2) node[rel] {provone:has\\SubProgram};
+
+\node[sw,below=3em of w] (wc) {provone:Controller};
+\draw[fwr] (wc) -- (w) node[rel] {provone:controls};
+
+\node[abstract,above=of s1ip] (u) {prov:Usage};
+\draw[fwr] (u) -- (s1ip) node[rel] {provone:\\hadInPort};
+\node[tag] (qu) at (u -| s1op) {prov:qualified\\Usage} edge[fwr] (u);
+
+\node[abstract,above=of s2op] (g) {prov:Generation};
+\draw[fwr] (g) -- (s2op) node[rel] {provone:\\hadOutPort};
+\node[tag] (qg) at (g -| s2ip) {prov:qualified\\Generation} edge[fwr] (g);
+
+\node[input,above=of u] (id) {provone:Data};
+\draw[bwr] (id) -- (u) node[rel] {prov:entity};
+
+\node[output] (od) at (id -| g) {provone:Data};
+\draw[bwr] (od) -- (g) node[rel] {provone:hadEntity};
+
+\node[activity] (c) at (id -| ch) {provone:Execution};
+\draw[fwr] (c) -- (id) node[rel] (used) {prov:\\used};
+\draw[bwr] (c) -- (od) node[rel] {prov:was\\GeneratedBy};
+\draw[nr] (c.220) |- (qu) (c.320) |- (qg); 
+\end{tikzpicture}
+% BioSchemas / CodeMeta / FAIR4ML
+\begin{tikzpicture}
+\node[wf] (w) {bs:ComputationalWorkflow};
+\node[activity,below=0em of w] (c) {bs:ComputationalWorkflow};
+
+\node[sw,above=of w] (ws) {so:SoftwareApplication};
+\draw[bwr] (ws) -- (w) node[rel] {so:targetProduct};
+
+\node[sc,below=of c] (s) {so:SoftwareSourceCode};
+\node[sw,below=0em of s] (a) {so:SoftwareApplication};
+\node[sv,below=0em of a] (v) {so:Service};
+\node[sv,below=0em of v] (ai) {fair4ml:MLModel};
+\draw[bwr] (s) -- (c) node[rel] {so:hasPart};
+\coordinate[left=3em of ai] (ai-join);
+
+\node[input,left=of w] (id) {bs:FormalParameter};
+\draw[bwr] (id) -- (w) node[rel] {bs:input};
+
+\node[output,right=of w] (od) {bs:FormalParameter};
+\draw[bwr] (od) -- (w) node[rel] (od-r) {bs:output};
+
+
+\node[inputs] (val) at (id |-ai) {so:Dataset};
+\draw[bwr] (val) -- (ai-join) node[rel] (val-r) {fair4ml:\\validatedOn} -- (ai);
+
+\node[inputs,above=0.5em of val] (eval) {so:Dataset};
+\node[tag] at (eval -| val-r) (eval-r) {fair4ml:\\evaluatedOn};
+\draw[bwr] (eval) -- (eval-r);
+\draw[nr] (eval-r.east) -| (ai-join) -- (ai);
+
+\node[inputs,above=0.5em of eval] (test) {so:Dataset};
+\node[tag] at (test -| val-r) (test-r) {fair4ml:\\testedOn};
+\draw[bwr] (test) -- (test-r);
+\draw[nr] (test-r.east) -| (ai-join) -- (ai);
+
+\node[inputs,above=0.5em of test] (train) {so:Dataset};
+\node[tag] at (train -| val-r) (train-r) {fair4ml:\\trainedOn};
+\draw[bwr] (train) -- (train-r);
+\draw[nr] (train-r.east) -| (ai-join) -- (ai);
+
+\node[input,above=0.5em of train] (if) {so:DataFeed};
+\node[tag] at (if -| val-r) (if-r) {so:supporting\\Data};
+\draw[bwr] (if) -- (if-r);
+\draw[nr] (if-r.east) -| (s.170);
+
+\node[output] (op) at (if -| od) {so:ScholarlyArticle};
+\node[tag] at (op -| od-r) (op-r) {cm:reference\\Publication};
+\draw[bwr] (op) -- (op-r);
+\draw[nr] (op-r.west) -| (s.10);
+\end{tikzpicture}
+% Combined
+\begin{tikzpicture}
+\node[activity] (c) {so:CreateAction};
+
+\node[input,left=9em of c] (idf) {so:DataDownload};
+\draw[bwr] (idf) -- (c) node[rel] {so:object};
+
+\node[inputs,above=of idf] (ids) {so:Dataset};
+\draw[fwr] (ids) -- (idf) node[rel] {so:distribution};
+
+\node[output,right=9em of c] (odf) {so:DataDownload};
+\draw[bwr] (odf) -- (c) node[rel] {so:result};
+
+\node[outputs,above=of odf] (ods) {so:Dataset};
+\draw[fwr] (ods) -- (odf) node[rel] {so:distribution};
+
+\node[sc,below=of c] (s) {so:SoftwareSourceCode};
+\node[sw,below=0em of s] (a) {so:SoftwareApplication};
+\node[sv,below=0em of a] (v) {so:Service};
+\node[sv,below=0em of v] (ai) {fair4ml:MLModel};
+\coordinate[left=3em of ai] (ai-join);
+
+\node[inputs] (val) at (idf |-ai) {so:Dataset};
+\draw[bwr] (val) -- (ai-join) node[rel] (val-r) {fair4ml:\\validatedOn} -- (ai);
+
+\node[inputs,above=0.5em of val] (eval) {so:Dataset};
+\node[tag] at (eval -| val-r) (eval-r) {fair4ml:\\evaluatedOn};
+\draw[bwr] (eval) -- (eval-r);
+\draw[nr] (eval-r.east) -| (ai-join) -- (ai);
+
+\node[inputs,above=0.5em of eval] (test) {so:Dataset};
+\node[tag] at (test -| val-r) (test-r) {fair4ml:\\testedOn};
+\draw[bwr] (test) -- (test-r);
+\draw[nr] (test-r.east) -| (ai-join) -- (ai);
+
+\node[inputs,above=0.5em of test] (train) {so:Dataset};
+\node[tag] at (train -| val-r) (train-r) {fair4ml:\\trainedOn};
+\draw[bwr] (train) -- (train-r);
+\draw[nr] (train-r.east) -| (ai-join) -- (ai);
+
+\node[wf,below=2.5em of odf.south east,anchor=east] (w) {bs:ComputationalWorkflow};
+\draw[fwr] (c) |- (w);
+\draw[fwr] (w) |- (s) node[rel,pos=0.75] {so:hasPart};
+
+\draw[bwr] (s) -- (c) node[rel,pos=0.75] (s-r) {so:instrument};
+
+\node[sw,anchor=east] (ws) at (ai -| odf.south east) {so:SoftwareApplication};
+\draw[bwr] (ws.27) -- (ws.27 |- w.south);
+\node[tag] at (ws.27 |- a) {so:targetProduct};
+\end{tikzpicture}
+\end{document}
