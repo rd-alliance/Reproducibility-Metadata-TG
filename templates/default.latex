@@ -37,6 +37,7 @@ $if(numbersections)$
 $else$
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 $endif$
+\usepackage[htt]{hyphenat}
 $fonts.latex()$
 $font-settings.latex()$
 $common.latex()$
@@ -73,6 +74,35 @@ $if(subtitle)$
 $endif$
 \author{$for(author)$$author$$sep$ \and $endfor$}
 \date{$date$}
+
+\makeatletter
+\@ifpackageloaded{url}{%
+  \@ifundefined{Url@force@Tilde}{\def\Url@force@Tilde{\relax}}{}%
+  \def\url@apa@dot{\mathchar"2E }%
+  \def\url@apa@comma{\mathchar"2C }%
+  \def\url@apa@questionmark{\mathchar"3F }%
+  \def\url@apa@exclamation{\mathchar"21 }%
+  \def\url@apa@hyphen{\mathchar"2D }%
+  \def\url@apa@underscore{\_}%
+  \def\UrlBreaks{\do\@\do\\\do\|\do\;\do\>\do\]\do\)\do\'\do+\do\=\do\#}%
+  \def\UrlBigBreaks{\do\/\do\:\do@url@hyp}%
+  \def\UrlNoBreaks{\do\(\do\[\do\{\do\<}% \)}
+  \def\UrlOrds{\do\*\do\~\do\'\do\"}%
+  \def\UrlSpecials{%
+    \do\.{\mathbin{}\url@apa@dot }%
+    \do\,{\mathbin{}\url@apa@comma }%
+    \do\-{\mathbin{}\url@apa@hyphen }%
+    \do\?{\mathbin{}\url@apa@questionmark }%
+    \do\!{\mathbin{}\url@apa@exclamation }%
+    \do\_{\mathbin{}\url@apa@underscore }%
+    \do\ {\Url@space}\do\%{\Url@percent}\do\^^M{\Url@space}%
+    \Url@force@Tilde}%
+  \def\Url@OTnonTT{\do\<{\langle}\do\>{\mathbin{\rangle}}\do
+    \_{\mathbin{}\_}\do\|{\mid}\do\{{\lbrace}\do\}{\mathbin{\rbrace}}\do
+    \\{\mathbin{\backslash}}\UrlTildeSpecial}
+}{}%
+\makeatother
+\hyphenation{dmp\-.data\-set\-.method\-ology}
 
 \begin{document}
 $if(has-frontmatter)$
