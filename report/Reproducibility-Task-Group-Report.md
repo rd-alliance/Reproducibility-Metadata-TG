@@ -66,91 +66,147 @@ One way of approaching such an evaluation is to consider the *quality* of the va
 Dimensions of data quality relevant to computational reproducibility include the following:
 
 * *Completeness.* Are all the data required to reproduce the computation available? Missing data may prevent the computation from running at all, or lead to incomparable results.
-  * *Potential for reproducibility:* the input data for the computation should be identified and accessible.
-  * *Verification of reproducibility:* incomplete input data may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* The input data for the computation should be identified and accessible.
+  * *Verification of reproducibility:* Incomplete input data may be given as a reason for an attempt failing.
+
 * *Consistency.* Are there any contradictions within the input data or with other related datasets? Inconsistencies may lead to chaotic or non-deterministic processing of the data.
-  * *Verification of reproducibility:* inconsistent input data may be given as a reason for an attempt failing.
+
+  * *Verification of reproducibility:* Inconsistent input data may be given as a reason for an attempt failing.
+
 * *Validity.* Do the input data conform with the expectations of the computational resources? Do they conform with schemas, formats, domains, or validation rules used by the software? Invalid values or formats may make the computation run differently if the computing environment cannot be reproduced exactly.
-  * *Verification of reproducibility:* invalid input data may be given as a reason for an attempt failing.
+
+  * *Verification of reproducibility:* Invalid input data may be given as a reason for an attempt failing.
+
 * *Versioning and File Integrity.* Have the data been altered or corrupted since the original computation? If they have, this may lead to incomparable results.
-  * *Potential for reproducibility:* the data identified as input and output should be the same version as used in the original computation; the input and output data for the computation should have an associated checksum, so that file integrity can be tested.
-  * *Verification of reproducibility:* corrupted input data may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* The data identified as input and output should be the same version as used in the original computation; the input and output data for the computation should have an associated checksum, so that file integrity can be tested.
+  * *Verification of reproducibility:* Corrupted input data may be given as a reason for an attempt failing.
 
 Dimensions of software quality relevant to computational reproducibility include the following:
 
 * *Completeness.* If the computation is a workflow involving multiple scripts, applications or services, are all the component resources available?
-  * *Potential for reproducibility:* all software needed for the computation should be identified and accessible.
-  * *Verification of reproducibility:* an incomplete workflow may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* All software needed for the computation should be identified and accessible.
+  * *Verification of reproducibility:* An incomplete workflow may be given as a reason for an attempt failing.
+
 * *Versioning.* Can the exact version of the software used in the original computation be identified? Different versions can process data differently.
-  * *Potential for reproducibility:* the exact version of the software needed for the computation should be identified.
+
+  * *Potential for reproducibility:* The exact version of the software needed for the computation should be identified.
+
 * *Installability.* Can the software be installed by an independent reproducer?
-  * *Potential for reproducibility:* if applicable, instructions or tools should be provided for installing the software.
-  * *Verification of reproducibility:* uninstallable software may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* If applicable, instructions or tools should be provided for installing the software.
+  * *Verification of reproducibility:* Uninstallable software may be given as a reason for an attempt failing.
+
 * *Executability.* Have all relevant settings or parameters for the computation been documented? Can the software be executed under the documented conditions?
-  * *Potential for reproducibility:* if applicable, instructions should be provided for configuring and executing the software.
-  * *Verification of reproducibility:* software not running may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* If applicable, instructions should be provided for configuring and executing the software.
+  * *Verification of reproducibility:* Software not running may be given as a reason for an attempt failing.
+
 * *Dependency completeness.* Are all the software dependencies required for reproduction documented and accessible?
-  * *Potential for reproducibility:* all software dependencies needed for the computation should be identified and accessible.
-  * *Verification of reproducibility:* an incomplete set of dependencies may be given as a reason for an attempt failing.
+
+  * *Potential for reproducibility:* All software dependencies needed for the computation should be identified and accessible.
+  * *Verification of reproducibility:* An incomplete set of dependencies may be given as a reason for an attempt failing.
+
 * *Environment reconstructability.* Can the original computational environment be recreated or emulated satisfactorily?
-  * *Potential for reproducibility:* all pertinent details about the computational environment of the original computation should be provided.
+
+  * *Potential for reproducibility:* All pertinent details about the computational environment of the original computation should be provided.
   * *Verification of reproducibility:* Platform inconsistencies may be given as a reason for an attempt failing.
+
 * *Determinism.* Are repeated executions under identical conditions expected to produce identical outputs?
-  * *Verification of reproducibility:* The comparison target (i.e. the standard of similarity used to determine if the reproduction was successful) should be specified.
+
+  * *Verification of reproducibility:* The comparison target (i.e., the standard of similarity used to determine if the reproduction was successful) should be specified.
 
 ## Survey of existing standards
 
-In order to characterize current levels of support for reproducibility metadata, the Task Group ran a survey of existing standards between December 2025 and February 2026\. Since the survey could not hope to be comprehensive, metadata standards were chosen to cover a broad range of use cases, such that most researchers should be able to find one that would be appropriate for them to use. While the focus was on standards that describe research data, also included were standards describing the wider research process, such as the RDA machine-actionable Data Management Plan standard.
+In order to characterize current levels of support for reproducibility metadata, the Task Group ran a survey of existing standards between December 2025 and February 2026. Since the survey could not hope to be comprehensive, metadata standards were chosen to cover a broad range of use cases, such that most researchers should be able to find one that would be appropriate for them to use. While the focus was on standards that describe research data, also included were standards describing the wider research process, such as the RDA machine-actionable Data Management Plan standard.
 
 The survey sought to characterize support from two perspectives:
 
-* From the perspective of a data creator, is it possible to include reproducibility metadata in the given metadata standard, by whatever means but without deviating from the established semantic intent of the given elements?
+* From the perspective of a data creator, is it possible to include reproducibility metadata in records compliant with the given metadata standard, by whatever means but without deviating from the established semantic intent of the given elements?
+
 * From the perspective of a data consumer, would it be possible to pinpoint where reproducibility metadata might have been supplied within a record that complies with a given metadata standard, and if so, could that metadata be identified and extracted automatically (e.g., using a simple algorithm)?
 
 When deciding on the kinds of information for which we wanted to consider support, we broke down the definition of reproducibility metadata given above in the following way.
 
-Regarding the *potential* for computational reproducibility, the motivation is to allow someone outside the original research team to run the same computational process using the same data inputs as the research team used, and then compare and contrast the outputs from that process and the research team’s original computation. Logically, therefore, at a minimum one would need to be able to locate and access the input data; locate, access, and execute the script(s) or workflow(s) that define the computational process; and locate and access the original output data for comparison with the new output data just generated. Considering how information supporting these tasks might be encoded, we developed the following list of information elements one might include in a record describing a dataset:
+Regarding the *potential* for computational reproducibility, the motivation is to allow someone outside the original research team to run the same computational process using the same data inputs as the research team used, and then compare and contrast the outputs from that process and the research team’s original computation. Logically, therefore, *at a minimum* one would need to be able to locate and access the input data; locate, access, and execute the script(s) or workflow(s) that define the computational process; and locate and access the original output data for comparison with the new output data just generated. Considering how information supporting these tasks might be encoded, we developed the following list of information elements one might include in a record describing a dataset:
 
 1. Locating and accessing (the correct version of) the **input data**:
-   1. If the input data are included in the dataset, which files hold the input data?
-   2. If the input data are not included in the dataset, from where and how may the input data be obtained?
+
+   a. If the input data are included in the dataset, which files hold the input data?
+   b. If the input data are not included in the dataset, from where and how may the input data be obtained?
+
 2. Locating and accessing (the correct version of) the scripts, executables, services, or workflows that define the **computational process**:
-   1. If the scripts are included in the dataset, which files are the scripts?
-   2. If the scripts are not included in the dataset, from where and how may the scripts be obtained?
+
+   a. If the scripts are included in the dataset, which files are the scripts?
+   b. If the scripts are not included in the dataset, from where and how may the scripts be obtained?
+
 3. What are the **prerequisites** for running the processing scripts, in terms of the computing environment? Relevant information may include particular hardware, operating system(s), software dependencies (name/id, version), services that must be available, and so on.
+
 4. **Installation notes**: Do the scripts need to be installed or set up in a particular way before use, and if so, how?
-5. **Execution notes**: Are any special instructions needed for running the scripts and inputting data, and if so, what are they? This may include using parameters or settings peculiar to a given run of the scripts.
+
+5. **Execution notes**: Are any special instructions needed for running the scripts and inputting data, and if so, what are they? This may include using environment variables, parameters, or settings peculiar to a given run of the scripts.
+
 6. Locating and accessing (the correct version of) the **output data**:
-   1. If the output data are included in the dataset, which files hold the output data?
-   2. If the output data are not included in the dataset, from where and how may the output data be obtained
+
+   a. If the output data are included in the dataset, which files hold the output data?
+   b. If the output data are not included in the dataset, from where and how may the output data be obtained
 
 Regarding the *verification* of computational reproducibility, the motivation is to provide sufficient information about previous reproduction attempts to allow a data consumer to evaluate the reliability, robustness and repeatability of the computation. Without claiming to have covered the topic comprehensively, we identified some key questions one might need to ask about an attempt in order to make such an evaluation:
 
 1. **When** was the computation attempted? (Due to platform and software changes, computational reproducibility is expected to become more difficult over time.)
+
 2. **Who** made the attempt? (An attempt by someone within or close to the original project team would carry less weight than one made entirely independently.)
+
 3. On what **platform** was the computation attempted? (Different outputs might be obtained depending on operating systems, software dependencies, versions, and package managers, execution parameters and configuration, and so on.)
+
 4. What comparison was used to judge the success or failure of the attempt? (Depending on the circumstances, it might be important that the whole output of the computation is bitwise identical each time, or only that particular data points derived from the output remain sufficiently similar.)
-   1. What was the **comparison unit**: what part of the original output was compared against the reproduction? (Data point, figure or table, dataset, etc.)
-   2. What was the **method** of comparison? (Human/visual inspection, hash algorithm, file diff computation, etc.)
-   3. What was the **comparison target**: what standard of similarity was used in the comparison? (Typically this would be either identical or sufficiently similar output.)
+
+   a. What was the **comparison unit**: what part of the original output was compared against the reproduction? (Data point, figure or table, dataset, etc.)
+   b. What was the **method** of comparison? (Human/visual inspection, hash algorithm, file diff computation, etc.)
+   c. What was the **comparison target**: what standard of similarity was used in the comparison? (Typically this would be either identical or sufficiently similar output.)
+
 5. What was the **result** of the attempt? (Typical results may include: full success, success running the computation but without generating some or all of the expected output, success running a partial workflow, or failure to run the computation at all.)
+
 6. Is there a system in place for assigning a **unique ID** to the result of the attempt (report, badge, certification)?
 
 In order to characterize the support offered by a metadata standard for each of the above pieces of information, we considered the following aspects:
 
 1. **Element.** Which element, if any, in the scheme is the one whose semantic scope most narrowly encompasses all (or most) of the information in question? Is any part of the information outside the element’s semantic scope? Is the information split across several elements without a common ancestor?
+
 2. **Structured.** Is the element identified in (1) constrained in how the information may be encoded? Is it free text? Does the value need to be drawn from a controlled vocabulary or follow a syntactical convention? Does the element wrap around other elements instead of (or as well as) taking a literal value of its own?
+
 3. **Dedicated.** Is the semantic scope of the element identified in (2) an exact match for the information in question, or does it include other pieces of information as well? Can the scheme’s native structure (e.g., attributes) be used to narrow the scope of the element to just the information in question, or could structure from other sources be used for this purpose, or must the value be read and understood before its relevance to computational reproducibility can be determined?
 
-To make the above more concrete, consider some possible ways in which a metadata scheme might identify which of the component files of a dataset are the input to a computational process:
+To make the above more concrete, @tbl:structured-dedicated shows some possible ways in which a metadata scheme might identify which of the component files of a dataset are the input to a computational process.
 
-|  | Not dedicated | Dedicated |
-| :---- | :---- | :---- |
-| **Not structured** | \<contents\>This dataset contains the input data (input.dat), \[…\]\</contents\> | \<filedesc type=“raw-data”\>input.dat (34kB), licensed CC0, STM data\</filedesc\> |
-| **Structured** | \<files\>\<file\>\<url\>input.dat\</url\> \<label\>Input data\</label\>\</file\> \[...\]  \</files\> | \<manifest\>\<item id=“d1” inputTo=“p1”\>input.dat\</item\> \[…\]  \</manifest\> |
+: Illustrative examples of structured, non-structured, dedicated, and non-dedicated metadata elements. {#tbl:structured-dedicated}
 
-* The \<contents\> and \<filedesc\> elements are both “not structured” because their values are unconstrained free text, whereas the \<file\> and \<item\> elements are “structured” because they have controlled subelements or syntactically constrained text values.
-* The \<contents\> and \<file\> elements are “not dedicated” because they can describe other files as well, and one needs to read the free text in \<contents\> or \<label\> to work out that the information in the element refers to input data. Even though the \<filedesc\> and \<item\> elements might also be used to describe various types of file, they are “dedicated” because native structure – the (controlled) attributes “type” and “inputTo” respectively – has been used to constrain them to describe only input data; it would therefore be possible to identify the relevant elements using an XPath query, for example.
++----------------+--------------------------------+-------------------------------+
+|                | Not dedicated                  | Dedicated                     |
++================+================================+===============================+
+| Not structured | \footnotesize                  | \footnotesize                 |
+|                | ```xml                         | ```xml                        |
+|                | <contents>                     | <filedesc type="raw-data">    |
+|                |   This dataset contains the    |   input.dat (34kB),           |
+|                |   input data (input.dat),      |   licensed CC0,               |
+|                |   [...]                        |   STM data                    |
+|                | </contents>                    | </filedesc>                   |
+|                | ```                            | ```                           |
++----------------+--------------------------------+-------------------------------+
+| Structured     | \footnotesize                  | \footnotesize                 |
+|                | ```xml                         | ```xml                        |
+|                | <files><file>                  | <manifest><item               |
+|                |   <url>input.dat</url>         |   id="d1" inputTo="p1">       |
+|                |   <label>Input data</label>    |     input.dat                 |
+|                | </file> [...] </files>         | </item> [...] </manifest>     | 
+|                | ```                            | ```                           |
++----------------+--------------------------------+-------------------------------+
+
+* The `<contents>` and `<filedesc>` elements are both “not structured” because their values are unconstrained free text, whereas the `<file>` and `<item>` elements are “structured” because they have controlled subelements or syntactically constrained text values.
+
+* The `<contents>` and `<file>` elements are “not dedicated” because they can describe other files as well, and one needs to read the free text in `<contents>` or `<label>` to work out that the information in the element refers to input data. Even though the `<filedesc>` and `<item>` elements might also be used to describe various types of file, they are “dedicated” because native structure – the (controlled) attributes “`type`” and “`inputTo`” respectively – has been used to constrain them to describe only input data; it would therefore be possible to identify the relevant elements using an XPath query, for example.
 
 The point of characterizing support in this way was to explore the balance a given scheme has struck between giving flexibility to metadata authors and reliability to metadata consumers, and whether the latter might be assisted by establishing a set of common conventions.
 
