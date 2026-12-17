@@ -1,0 +1,79 @@
+---
+references:
+  - id: peer2024rrb
+    type: webpage
+    editor:
+      - given: Limor
+        family: Peer
+    title: "Reproducibility at RDA and beyond: What do we know and what do we need"
+    issued:
+      date-parts: [[2024, 11, 13]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: Research Data Alliance
+    URL: https://www.rd-alliance.org/groups/reproducibility-ig/plenary-participation/?application_id=171806
+  - id: ball2025mfr
+    type: webpage
+    editor:
+      - given: Alex
+        family: Ball
+    title: Metadata for Reproducibility
+    issued:
+      date-parts: [[2025, 4, 10]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: Research Data Alliance
+    URL: https://www.rd-alliance.org/members/alex-ball/plenary-participation/?application_id=174649
+  - id: ttw2022ttw
+    type: book
+    author:
+      - literal: The Turing Way Community
+    title: "The Turing Way: A handbook for reproducible, ethical and collaborative research"
+    issued:
+      date-parts: [[2025, 4, 14]]
+    version: "1.2.3"
+    publisher: Zenodo
+    DOI: 10.5281/zenodo.15213042
+  - id: nasem2019rra
+    type: report
+    author:
+      - literal: National Academies of Sciences, Engineering, and Medicine
+    title: Reproducibility and Replicability in Science
+    issued:
+      date-parts: [[2019]]
+    publisher: The National Academies Press
+    publisher-place: Washington, DC
+    DOI: 10.17226/25303
+  - id: rcwg2025sow
+    type: report
+    author:
+    - given: Claire C.
+      family: Austin
+    - given: Leyla Jael
+      family: Castro
+    - given: Daniela
+      family: Gawehns
+    - given: Christian
+      family: Pagé
+    - given: Jiban K.
+      family: Pal
+    title: RDA Reproducibility Checklist Working Group Statement of Work
+    version: 3
+    issued:
+      date-parts: [[2025, 11, 18]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: Research Data Alliance
+    URL: https://www.rd-alliance.org/groups/rda-reproducibility-checklist-working-group/work-statement/rda-reproducibility-checklist-working-group-statement-of-work/
+  - id: willis2020tbv
+    type: thesis
+    author:
+      - given: Craig A.
+        family: Willis
+    issued:
+      date-parts: [[2020]]
+    title: "Trust, but verify: An investigation of methods of verification and dissemination of computational research artifacts for transparency and reproducibility"
+    genre: Doctoral dissertation
+    publisher: The University of Illinois at Urbana-Champaign
+    URL: https://hdl.handle.net/2142/108468
+...

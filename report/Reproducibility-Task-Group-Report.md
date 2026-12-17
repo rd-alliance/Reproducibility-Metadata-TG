@@ -20,26 +20,40 @@ tblPrefix:
 - Tables
 ...
 
-Editors: Alex Ball, Limor Peer
+\begingroup\raggedright
 
-Contributors: Claire Austin, Alex Ball, Ramiro Bravo, Lauren Cadwallader, Dominique Charles, Romain David, Jan Dvorak, Patricia Feeney, Mandy Gooch, Tomasz Miksa, Daniel Nüst, Milan Ojsteršek, Limor Peer, Stephen Richard, Dhwani Solanki, Slava Tykhonov
+Editors
 
-| Version  | Date | Editors | Description |
-| :---- | :---- | :---- | :---- |
-| Version 1 | March 13, 2026 | Alex Ball, Limor Peer | DRAFT to be presented at VP26 |
-| Version 2 | September 28, 2026 | Alex Ball, Limor Peer | Added section on evaluation of quality |
+: Alex Ball, Limor Peer
+
+Contributors
+
+: Claire Austin, Alex Ball, Ramiro Bravo, Lauren Cadwallader, Dominique Charles, Romain David, Jan Dvorak, Patricia Feeney, Mandy Gooch, Tomasz Miksa, Daniel Nüst, Milan Ojsteršek, Limor Peer, Stephen Richard, Dhwani Solanki, Slava Tykhonov
+
+\endgroup
+
+| Version  | Date | Description |
+| :--- | :--- | :---------- |
+| Version 1 | 2026-03-13 | DRAFT to be presented at VP26 |
+| Version 2 | 2026-09-28 | Added section on evaluation of quality |
 
 # Introduction
 
-Assessing computational reproducibility involves using the data and code that originally produced the results described in each article. These materials are referred to as a research compendium (alternative names include a replication file, replication package, reproducibility file bundle).
+Assessing computational reproducibility involves using the data and code that originally produced the results described in a given article, according to the reported methodology. These materials are referred to as a *research compendium*; alternative names include a replication file, replication package, or reproducibility file bundle [@willis2020tbv].
 
-However, while metadata to describe these materials as digital objects – data and code – exists, it may not be clear how to express “reproducibility metadata,” that is, structured information that describes either the *potential fo*r or the *verification of* the computational reproduction of the reported results. In other words, data producers may not know how to encode in metadata all the information necessary for a third party to attempt the reproduction of a computation; and those performing such an attempt may not know how to encode in metadata the results of that attempt, so they can be used to test the validity of the associated scientific claims. This topic was identified as a priority for the [Reproducibility IG](https://www.rd-alliance.org/groups/reproducibility-ig/) at a session on [*Reproducibility at RDA and beyond: What do we know and what do we need*](https://www.rd-alliance.org/session_entry/group-session-applications-03-07-2024-5/) during the 23rd RDA Plenary.
+While metadata to describe these materials as digital objects – data and code – exists, it may not be clear how to express “reproducibility metadata,” that is, structured information that describes either the *potential for* or the *verification of* the computational reproduction of the reported results. In other words, data producers may not know how to encode in metadata all the information necessary for a third party to attempt the reproduction of a computation; and those performing such an attempt may not know how to encode in metadata the results of that attempt, so they can be used to test the validity of the associated scientific claims. This topic was identified as a priority for the [Reproducibility IG](https://www.rd-alliance.org/groups/reproducibility-ig/) at a session on *Reproducibility at RDA and beyond: What do we know and what do we need* during the 23rd RDA Plenary [@peer2024rrb].
 
-The Reproducibility IG began working closely with the [Metadata IG](https://www.rd-alliance.org/groups/metadata-ig/activity/) – expert in all aspects of metadata for research data bar none and whose mission includes coordinating the efforts of other RDA groups concerned with metadata to produce a coherent approach to metadata – and the co-chairs of both groups agreed to join forces to explore this topic. During the 24th RDA Plenary, the two IGs held a Birds-of-a-Feather session on [*Metadata for Reproducibility*](https://docs.google.com/document/d/1HoisAStxeLcsHDJwxa3uHzafPyQgZGom/edit#heading=h.ljigbqfpsjve). Following the BoF, in October 2025, the two IGs created a task group motivated by the following questions: What are the standard elements that constitute reproducibility metadata? Can we identify metadata schemas that already include these elements?
+The Reproducibility IG began working closely with the [Metadata IG](https://www.rd-alliance.org/groups/metadata-ig/) – expert in all aspects of metadata for research data bar none, and whose mission includes coordinating the efforts of other RDA groups concerned with metadata to produce a coherent approach to metadata – and the co-chairs of both groups agreed to join forces to explore this topic. During the 24th RDA Plenary, the two IGs held a Birds-of-a-Feather session on *Metadata for Reproducibility* [@ball2025mfr]. Following the BoF, in October 2025, the two IGs created a task group motivated by the following questions: What are the standard elements that constitute reproducibility metadata? Can we identify metadata schemas that already include these elements?
 
-The term reproducibility in this context requires further definition. Reproducibility refers to the ability to verify scientific claims using the same materials used by the scientists who made the original claim. Following the Reproducibility IG, we adopt the broad [definition of reproducibility stated by Turing Way](https://the-turing-way.netlify.app/reproducible-research/overview/overview-definitions.html#table-of-definitions-for-reproducibility) in order to provide an inclusive framework for discussions: “A result is reproducible when the same analysis steps performed on the same dataset consistently produces the same answer.” To clarify, reproducibility here closely relates to “computational reproducibility,” that is, the ability to obtain “consistent results using the same input data, computational methods, and conditions of analysis” ([National Academies of Sciences, Engineering, and Medicine, 2019 report](https://doi.org/10.17226/3531), 2019). The [Reproducibility Checklist WG](https://www.rd-alliance.org/groups/rda-reproducibility-checklist-working-group/activity/), a focused effort advancing an adjacent priority of the Reproducibility IG, elaborates this definition by offering the following:
+The term *reproducibility* in this context requires further definition. Reproducibility refers to the ability to verify scientific claims using the same materials used by the scientists who made the original claim. Following the Reproducibility IG, we adopt the broad definition of reproducibility stated by Turing Way [@ttw2022ttw, s.v. “Guide for Reproducible Research – Overview – Definitions”] in order to provide an inclusive framework for discussions: “A result is reproducible when the *same* analysis steps performed on the *same* dataset consistently produces the *same* answer.” To clarify, reproducibility here closely relates to “computational reproducibility,” that is, the ability to obtain “consistent results using the same input data, computational methods, and conditions of analysis” [@nasem2019rra]. The [Reproducibility Checklist WG](https://www.rd-alliance.org/groups/rda-reproducibility-checklist-working-group/activity/), a focused effort advancing an adjacent priority of the Reproducibility IG, elaborates this definition by offering the following [@rcwg2025sow]:
 
-“Reproducible data and code means that the final data and code are computationally reproducible within some tolerance interval or defined limits of precision and accuracy, ie a 3rd party will be able to verify the data lineage and processing, reanalyze the data and obtain consistent computational results using the same input raw data, computational steps, methods, computer software & code, and conditions of analysis in order to determine if the same result emerges from the reprocessing and reanalysis. ‘Same result’ can mean different things in different contexts: identical measures in a fully deterministic context, the same numerical results but differing in some irrelevant detail, statistically similar results in a non-deterministic context, or validation of a hypothesis. All data and code are made available for 3rd-party verification of reproducibility. Note that reproducibility is a different concept from replicability. In the latter case, the final published data are linked to sufficiently detailed methods and information for a 3rd-party to be able to verify the results based on the independent collection of new raw data using similar or different methods but leading to comparable results.”
+> Reproducible data and code means that the final data and code are computationally reproducible within some tolerance interval or defined limits of precision and accuracy, ie a 3rd party will be able to verify the data lineage and processing, reanalyze the data and obtain consistent computational results using the same input raw data, computational steps, methods, computer software & code, and conditions of analysis in order to determine if the same result emerges from the reprocessing and reanalysis.
+>
+> *“Same result”* can mean different things in different contexts: identical measures in a fully deterministic context, the same numerical results but differing in some irrelevant detail, statistically similar results in a non-deterministic context, or validation of a hypothesis.
+>
+> All data and code are made available for 3rd-party verification of reproducibility.
+>
+> Note that reproducibility is a different concept from replicability. In the latter case, the final published data are linked to sufficiently detailed methods and information for a 3rd-party to be able to verify the results based on the independent collection of new raw data using similar or different methods but leading to comparable results.
 
 In this report, we identify and document gaps with respect to reproducibility in existing metadata schemas; identify any schemas that can express reproducibility metadata, and how they do so; and suggest strategies for including reproducibility metadata in schemas that lack explicit support for it.
 
@@ -1188,7 +1202,8 @@ An open question is the role of artificial intelligence (AI) in reproducibility 
 
 # References
 
-\[Include in references, this work analyzing seven case profiles each rep\[resenting a “reproducibility initiative,” Willis, C.A. (2020) Trust, but verify: An investigation of methods of verification and dissemination of computational research artifacts for transparency and reproducibility. Doctoral dissertation. The University of Illinois at Urbana-Champaign. Available at: [https\://hdl.handle.net/2142/108468](https://hdl.handle.net/2142/108468)  \]
+::: {#refs}
+:::
 
 \appendix
 
