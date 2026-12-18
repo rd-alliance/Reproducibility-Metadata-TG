@@ -242,7 +242,7 @@ Bioschemas is a community project to extend Schema.org to cover more of the enti
 
 The `ComputationalWorkflow` type is intended to document a workflow definition, and as such could be employed to document a computation more generally.
 
-* The input and output data could each be modelled as a `FormalParameter`, related to the computation as follows.
+* The **input** and **output data** could each be modelled as a `FormalParameter`, related to the computation as follows.
 
   * `ComputationalWorkflow` › `input`  › `FormalParameter`
 
@@ -252,13 +252,13 @@ The `ComputationalWorkflow` type is intended to document a workflow definition, 
 
 * The `ComputationalWorkflow` has properties for `version` and `conditionsOfAccess`.
 
-* A URL for accessing the computational resources can be given in the `url` property.
+* A URL for accessing the **computational resources** can be given in the `url` property.
 
 * The compiler or interpreter for a script can be given in the `programmingLanguage` property. Software products and services can be identified by `name`, `version`, and `sdPublisher`.
 
-* Pre-requisites for computation can be given in the `runtimePlatform`, `softwareRequirements`, and `targetProduct` properties.
+* **Prerequisites** for computation can be given in the `runtimePlatform`, `softwareRequirements`, and `targetProduct` properties.
 
-* Installation and execution notes can be given as free text under the `documentation` property.
+* **Installation** and **execution notes** can be given as free text under the `documentation` property.
 
 ### CERIF
 
@@ -269,7 +269,7 @@ CERIF (Common European Research Information Format) is a data model developed an
 
 * The computation itself can be modelled as a `cf:Project`; a suitable type would have to be used to identify it as Computational Activity. If used to represent an abstract workflow, the steps can each be modelled as a `cf:Project`, linked to the workflow `cf:Project` via a `Has-part`/`Is-part-of` relationship. Multiple instances of a computation can be grouped into a class `cf:Project` via an `Is-executed-in`/`Executes` relationship.
 
-* The input and output data can each be modelled as a `cf:ResultProduct` of type Dataset (as defined in CERIF’s Output Types classification scheme), using `cf:Medium` for individual files, API responses and so on.
+* The **input** and **output data** can each be modelled as a `cf:ResultProduct` of type Dataset (as defined in CERIF’s Output Types classification scheme), using `cf:Medium` for individual files, API responses and so on.
 
   * Input data would be identified by a relationship `cf:Project` › `Sources` › `cf:ResultProduct` (or the inverse Is-source-for).
 
@@ -277,15 +277,15 @@ CERIF (Common European Research Information Format) is a data model developed an
 
 * Alternatively, if the output data are a few numbers, each could be modelled as a `cf:Measurement` instantiating a specific `cf:Indicator`.
 
-* Computational resources may be represented in the following ways:
+* **Computational resources** may be represented in the following ways:
 
   * Scripts, source code and executable software can be represented by `cf:ResultProduct` of type Software, using `cf:Medium` for individual files.
 
   * APIs and other services can be represented by `cf:Service`.
 
-* Pre-requisites for the computation can also be modelled as a `cf:Service` (environment) or `cf:ResultProduct` (dependencies) or, if written as a document, a `cf:Medium`.
+* **Prerequisites** for the computation can also be modelled as a `cf:Service` (environment) or `cf:ResultProduct` (dependencies) or, if written as a document, a `cf:Medium`.
 
-* Instructions for installing and executing the computational resources can be written in a document and modelled as a `cf:Medium`.
+* Instructions for **installing** and **executing** the computational resources can be written in a document and modelled as a `cf:Medium`.
 
 * A `cf:ResultProduct` can be described by various properties (such as version) and related to other entities such as agents with particular roles (`cf:Person` or `cf:OrgUnit` as creator, contributor, funder), research projects (`cf:Project`), funding (`cf:Funding`).
 
@@ -298,19 +298,19 @@ It should be noted that at the time of writing a major revision of CERIF is unde
 
 CodeMeta is an extension to Schema.org that defines two additional types, `SoftwareSourceCode` and `SoftwareApplication`, in order to document software in more detail. Since the focus of the extension is to describe various computational resources, when providing reproducibility metadata it is perhaps best used in conjunction with `bioschemas:ComputationalWorkflow`, with the latter describing the computation that acted on input and produced output.
 
-* If not using other mechanisms, the following properties could be used to identify input and output data respectively, although with some limitations:
+* If not using other mechanisms, the following properties could be used to identify **input** and **output data** respectively, although with some limitations:
 
   * `SoftwareSourceCode/SoftwareApplication` › `supportingData` › `DataFeed` (feed of input)
 
   * `SoftwareSourceCode/SoftwareApplication` › `referencePublication` › `ScholarlyArticle` (article containing data visualizations)
 
-* Information on accessing the software can be given using Schema.org properties such as `codeRepository`, `downloadUrl`, `installUrl`, and `url`. It may also be appropriate to identify the software by `name` and `softwareVersion`/`version`, or `identifier`.
+* Information on accessing the **software** can be given using Schema.org properties such as `codeRepository`, `downloadUrl`, `installUrl`, and `url`. It may also be appropriate to identify the software by `name` and `softwareVersion`/`version`, or `identifier`.
 
-* Pre-requisites for running the software can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `programmingLanguage`, `softwareRequirements`, and `storageRequirements`. Optional dependencies can be given under CodeMeta’s `softwareSuggestions`, though for the purposes of reproducibility one would have to specify whether those dependencies were used for a given run.
+* **Prerequisites** for running the software can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `programmingLanguage`, `softwareRequirements`, and `storageRequirements`. Optional dependencies can be given under CodeMeta’s `softwareSuggestions`, though for the purposes of reproducibility one would have to specify whether those dependencies were used for a given run.
 
-* Installation instructions should be given in a separate document referenced by URL under `buildInstructions`.
+* **Installation** instructions should be given in a separate document referenced by URL under `buildInstructions`.
 
-* There is no dedicated property for execution instructions, but these could be included under one of the following properties:
+* There is no dedicated property for **execution** instructions, but these could be included under one of the following properties:
 
   * `SoftwareSourceCode/SoftwareApplication` › `description` › free text
 
@@ -329,17 +329,17 @@ While focused on documenting datasets, it has an entity model that encompasses m
 
 * The computation itself can be modelled as a `csmd:Job`.
 
-* The input data can be modelled as a `csmd:Datafile`, related to the `csmd:Job` in either of the following ways:
+* The **input data** can be modelled as a `csmd:Datafile`, related to the `csmd:Job` in either of the following ways:
 
   * `csmd:Job` › `csmd:inputDataFile` › `csmd:Datafile`
 
   * `csmd:Job` › `csmd:inputDataSet` › `csmd:Dataset` › `csmd:dataset_datafile` › `csmd:Datafile`
 
-* The software used for the computation can be modelled as a `csmd:Application` related to the `csmd:Job` as follows:
+* The **software used for the computation** can be modelled as a `csmd:Application` related to the `csmd:Job` as follows:
 
   * `csmd:Job` › `csmd:application_job` › `csmd:Application`
 
-* The output data can similarly be modelled as a `csmd:Datafile`, related to the `csmd:Job` in either of the following ways:
+* The **output data** can similarly be modelled as a `csmd:Datafile`, related to the `csmd:Job` in either of the following ways:
 
   * `csmd:Job` › `csmd:outputDataFile` › `csmd:Datafile`
 
@@ -347,7 +347,7 @@ While focused on documenting datasets, it has an entity model that encompasses m
 
 The attributes available for each of these entities should be sufficient to allow the data to be located (with a DOI field for semi-automatic retrieval and a free-text location field), and to identify software by name and version (but not to locate it).
 
-There do not seem to be any straightforward native solutions for identifying ad hoc scripts used in computations, other than as additional input datafiles, nor for communicating pre-requisites for computation, installation or execution instructions. As a standard based around Linked Open Data triples, a profile could be provided that fills these gaps with predicates from other standards.
+There do not seem to be any straightforward native solutions for identifying ad hoc scripts used in computations, other than as additional input datafiles, nor for communicating **prerequisites** for computation, **installation** or **execution** instructions. As a standard based around Linked Open Data triples, a profile could be provided that fills these gaps with predicates from other standards.
 
 ### DataCite Metadata Schema
 
@@ -358,13 +358,13 @@ The DataCite Metadata Schema is a metadata specification maintained by [DataCite
 
 The DataCite schema doesn’t provide specific structured support for aspects of computational reproducibility like verification and process information, but some reproducibility metadata can be expressed if the input data, processing software, and output data are all given individual metadata records:
 
-* Input and output data can be marked as such by their mutual relationships:
+* **Input** and **output data** can be marked as such by their mutual relationships:
 
   * In the input data record, the `relationType` `IsSourceOf` can be used with `RelatedIdentifier` or `RelatedItem` to provide the ID or citation information (respectively) of the output data.
 
   * In the output data record, the `relationType` `IsDerivedFrom` can be used with `RelatedIdentifier` or `RelatedItem` to provide the ID or citation information of the input data.
 
-* Processing software and output data can be marked as such by their mutual relationships:
+* **Processing software** and **output data** can be marked as such by their mutual relationships:
 
   * In the software record, the `relationType` `Compiles` can be used with `RelatedIdentifier` or `RelatedItem` to provide the ID or citation information of the output data.
 
@@ -374,9 +374,9 @@ The DataCite schema doesn’t provide specific structured support for aspects of
 
 * The `Rights` element could be used to provide information on access rights and restrictions, but is intended mainly for license information.
 
-* In the software record, the pre-requisites for computation should be written in free text in a `Description` with `descriptionType` `TechnicalInfo`. That description may also include information on how to install the software, and notes on how to use the software in general.
+* In the software record, the **prerequisites** for computation should be written in free text in a `Description` with `descriptionType` `TechnicalInfo`. That description may also include information on how to **install** the software, and notes on how to **use** the software in general.
 
-* The output data record could describe how the processing software was used to generate the data in a `Description` with `descriptionType` `Methods`.
+* The output data record could describe how the processing software was **used to generate** the data in a `Description` with `descriptionType` `Methods`.
 
 ### DCAT: Data Catalog Vocabulary
 
@@ -395,19 +395,19 @@ The following entities and predicates are particularly relevant to the potential
 
 * Several approaches could be used to identify the roles of the various computational components:
 
-  * using a `dcat:qualifiedRelation` to express the relationships between the input data, processing scripts, and output data;
+  * using a `dcat:qualifiedRelation` to express the relationships between the **input data**, **processing scripts**, and **output data**;
 
   * describing the role of each `dcat:Dataset` using the `dcat:keyword` or `dcat:description` predicates;
 
   * using more specific techniques as described below.
 
-* Input data could be identified by a relation `prov:Activity` › `prov:used` › `dcat:Dataset`.
+* **Input data** could be identified by a relation `prov:Activity` › `prov:used` › `dcat:Dataset`.
 
-* Processing scripts could be identified by a relation `prov:Activity` › `prov:used` or `prov:wasAssociatedWith` › `dcat:Dataset`.
+* **Processing scripts** could be identified by a relation `prov:Activity` › `prov:used` or `prov:wasAssociatedWith` › `dcat:Dataset`.
 
-* Output data could be identified by a relation such as `prov:Activity` › `prov:generated` › `dcat:Dataset` or its inverse `dcat:Dataset` › `prov:wasGeneratedBy` › `prov:Activity`.
+* **Output data** could be identified by a relation such as `prov:Activity` › `prov:generated` › `dcat:Dataset` or its inverse `dcat:Dataset` › `prov:wasGeneratedBy` › `prov:Activity`.
 
-Within the DCAT specification, there are no suggestions for how to represent other resources for running the computational process, such as Web services or third-party software applications. There are also no native means for communicating pre-requisites for computation, installation or execution instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards; suitable points of extension would be the `prov:Activity` entity, or using the `prov:qualifiedGeneration` predicate to qualify a `prov:wasGeneratedBy` relationship (creating a `prov:Generation` entity).
+Within the DCAT specification, there are no suggestions for how to represent other resources for running the computational process, such as Web services or third-party software applications. There are also no native means for communicating **prerequisites** for computation, **installation** or **execution** instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards; suitable points of extension would be the `prov:Activity` entity, or using the `prov:qualifiedGeneration` predicate to qualify a `prov:wasGeneratedBy` relationship (creating a `prov:Generation` entity).
 
 ### DDI Lifecycle
 
@@ -418,9 +418,9 @@ DDI Lifecycle is one of a family of standards developed by the Data Documentatio
 
 The following elements are particularly relevant to the potential for computational reproducibility. Unless otherwise mentioned, they are all deeply structured:
 
-* The input and output data are represented logically by `<LogicalProduct>`, with their arrangement as files documented by `<PhysicalDataProduct>` and `<PhysicalInstance>`. The means of accessing the data can be documented with `<Archive>`.
+* The **input** and **output data** are represented logically by `<LogicalProduct>`, with their arrangement as files documented by `<PhysicalDataProduct>` and `<PhysicalInstance>`. The means of accessing the data can be documented with `<Archive>`.
 
-* The computational process can be described by `<ProcessingEventScheme>` and `<ProcessingInstructionScheme>`. Scripts could be described by `<PhysicalInstance>`, with other software and services possibly identified and described using `<Archive>`.
+* The **computational process** can be described by `<ProcessingEventScheme>` and `<ProcessingInstructionScheme>`. Scripts could be described by `<PhysicalInstance>`, with other software and services possibly identified and described using `<Archive>`.
 
   * It is possible to go into a large degree of detail of what the computation is actually doing, by specifying a series of `<GenerationInstruction>` elements. SDTL can be used here to express computation steps precisely.
 
@@ -428,7 +428,7 @@ The following elements are particularly relevant to the potential for computatio
 
   * It is worth noting that SDTL is machine actionable, so it would be theoretically possible to use SDTL metadata instead of the original software to reproduce the computation.
 
-* There are no dedicated elements for describing the technical pre-requisites, installation instructions or execution instructions for given software resources; however, these details could be given as formatted text within a `<Description>` element within, say, `<GenerationInstruction>` or `<PhysicalInstanceGroup>`.
+* There are no dedicated elements for describing the technical **prerequisites**, **installation** instructions, or **execution** instructions for given software resources; however, these details could be given as formatted text within a `<Description>` element within, say, `<GenerationInstruction>` or `<PhysicalInstanceGroup>`.
 
 ### DPV: Data Privacy Vocabulary
 
@@ -441,7 +441,7 @@ The following entities and predicates are particularly relevant to the potential
 
 * The computation itself can be identified using `dpv:Technology`.
 
-* The scripts, software or services used to perform the computation can be identified using the following relations:
+* The **scripts, software or services** used to perform the computation can be identified using the following relations:
 
   * `dpv:Technology` › `tech:hasAlgorithm` › `tech:Algorithm`
 
@@ -455,15 +455,15 @@ The following entities and predicates are particularly relevant to the potential
 
   * `dpv:Technology` › `tech:hasSystem` › `tech:System`
 
-* The input data can be identified using `tech:InputData` and related to the process as follows:
+* The **input data** can be identified using `tech:InputData` and related to the process as follows:
 
   * `dpv:Technology` › `tech:hasInput` or `tech:hasInputData` › `tech:InputData`
 
-* The output data can be identified using tech:OutputData and related to the process as follows:
+* The **output data** can be identified using `tech:OutputData` and related to the process as follows:
 
   * `dpv:Technology` › `tech:hasOutput` or `tech:hasOutputData` › `tech:OutputData`
 
-* Certain pre-requisites for the computation can be expressed as follows:
+* Certain **prerequisites** for the computation can be expressed as follows:
 
   * `dpv:Technology` › `tech:hasDevice` › `tech:Device`
 
@@ -479,7 +479,7 @@ The following entities and predicates are particularly relevant to the potential
 
   * `dpv:Technology` › `tech:hasDocumentation` › `tech:Specification`
 
-* Installation notes could be included in various forms of documentation:
+* **Installation notes** could be included in various forms of documentation:
 
   * `dpv:Technology` › `tech:hasDocumentation` › `tech:Documentation`
 
@@ -489,7 +489,7 @@ The following entities and predicates are particularly relevant to the potential
 
   * `dpv:Technology` › `tech:hasDocumentation` › `tech:Manual`
 
-* Execution notes could be included in various forms of documentation:
+* **Execution notes** could be included in various forms of documentation:
 
   * `dpv:Technology` › `tech:hasDocumentation` › `tech:Documentation`
 
@@ -512,23 +512,23 @@ EML is a metadata standard designed for documenting research data in the earth a
 
 It does not contain explicit semantics for chaining together data files and computational software, but such relationships could be implied or included in free text descriptions.
 
-* Input and output data are represented as `<dataset>` entities.
+* **Input** and **output data** are represented as `<dataset>` entities.
 
   * The method for accessing or obtaining the data is given in a structured manner under the `<distribution>` property, or possibly `<storedProcedure>` or `<view>` if those should be used to extract the data from a database.
 
   * The role of the dataset as input to or output of a computation could be included in the `<purpose>` property, or in narrative form in the `<methods>` property of the output dataset or in the `<description>` of one or more `<proceduralStep>` elements in a `<protocol>` entity.
 
-* The software used to perform the computation is described using a `<software>` entity. If the computation involves more than a single operation of one piece of software, the `<protocol>` entity can be used to describe the steps involved.
+* The **software** used to perform the computation is described using a `<software>` entity. If the computation involves more than a single operation of one piece of software, the `<protocol>` entity can be used to describe the steps involved.
 
   * There is a `<version>` element, and the `<implementation>` element includes a `<checksum>` element.
 
   * The method for accessing or obtaining the `<software>` is given in a structured manner under the `<distribution>` property; this can be given generally or on a per-`<implementation>` basis.
 
-* The pre-requisites for running a particular piece of `<software>` are given in a structured manner in an `<implementation>` element. Various properties are available, such as `<operatingSystem>`, `<machineProcessor>`, `<virtualMachine>`, `<programmingLanguage>`, and `<dependency>`. An implementation-agnostic `<dependency>` element is also available.
+* The **prerequisites** for running a particular piece of `<software>` are given in a structured manner in an `<implementation>` element. Various properties are available, such as `<operatingSystem>`, `<machineProcessor>`, `<virtualMachine>`, `<programmingLanguage>`, and `<dependency>`. An implementation-agnostic `<dependency>` element is also available.
 
-* Notes on how to install `<software>` could be given in its `<additionalInfo>` property.
+* Notes on how to **install** `<software>` could be given in its `<additionalInfo>` property.
 
-* Notes on how to execute the `<software>` could be given in its `<additionalInfo>` property; alternatively, they could be given in the output dataset’s `<methods>` property, or in the `<description>` of the relevant `<proceduralStep>` in a `<protocol>`.
+* Notes on how to **execute** the `<software>` could be given in its `<additionalInfo>` property; alternatively, they could be given in the output dataset’s `<methods>` property, or in the `<description>` of the relevant `<proceduralStep>` in a `<protocol>`.
 
 ### FAIR4ML
 
@@ -537,11 +537,11 @@ It does not contain explicit semantics for chaining together data files and comp
 
 FAIR4ML is a Schema.org extension for documenting machine learning models and evaluations thereof. It also borrows from CodeMeta and is compatible with Croissant. Since the focus of the extension is to describe a particular type of computational resource, when providing reproducibility metadata it is perhaps best used in conjunction with `bioschemas:ComputationalWorkflow`, with the latter describing the computation that acted on input and produced output.
 
-Nevertheless, FAIR4ML is particularly useful for documenting the auxiliary or pre-requisite data inputs used in the training of the model, and has its own mechanisms for documenting how to perform a given computation.
+Nevertheless, FAIR4ML is particularly useful for documenting the auxiliary or prerequisite data inputs used in the training of the model, and has its own mechanisms for documenting how to perform a given computation.
 
-* The model used in the computation would be described by an `MLModel` type.
+* The **model** used in the computation would be described by an `MLModel` type.
 
-* The various auxiliary data inputs used prior to the computation in question are modelled as instances of `schema:Dataset` or `cr:Dataset`, related to the model as follows:
+* The various auxiliary **data inputs** used prior to the computation in question are modelled as instances of `schema:Dataset` or `cr:Dataset`, related to the model as follows:
 
   * `fair4ml:MLModel` › `fair4ml:trainedOn` › `Dataset`
 
@@ -553,11 +553,11 @@ Nevertheless, FAIR4ML is particularly useful for documenting the auxiliary or pr
 
 * Information on accessing the model can be given using Schema.org properties such as `codeRepository`, `conditionsOfAccess`, and `distribution`.
 
-* Pre-requisites for running the model can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `softwareRequirements`, and `storageRequirements`.
+* **Prerequisites** for running the model can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `softwareRequirements`, and `storageRequirements`.
 
-* Installation notes can be referenced by URL under `codemeta:buildInstructions`.
+* **Installation notes** can be referenced by URL under `codemeta:buildInstructions`.
 
-* Execution notes can be provided as free text under `fair4ml:usageInstructions`.
+* **Execution notes** can be provided as free text under `fair4ml:usageInstructions`.
 
 ### ISO 19115: Geographic information – Metadata
 
@@ -566,13 +566,13 @@ Nevertheless, FAIR4ML is particularly useful for documenting the auxiliary or pr
 
 ISO 19115 is a set of International Standards for documenting geospatial data. Many regions, countries, and networks have developed their own specialized profiles of this standard, so these comments should apply to those profiles as well, with some possible variation. Metadata in this standard is most often serialized to XML but a JSON serialization has also been developed.
 
-* When using ISO 19115, it is likely that input and output data will need to be documented in separate records. Discovery metadata is generally recorded in `MD_Identification` and access metadata in `MD_Distribution`.
+* When using ISO 19115, it is likely that **input** and **output data** will need to be documented in separate records. Discovery metadata is generally recorded in `MD_Identification` and access metadata in `MD_Distribution`.
 
 * The relationship between input and output data can be established by providing `LI_Lineage` information on the output data; a structured citation for the input data can be given under `LI_Source/sourceCitation`, with a structured citation for its metadata under `LI_Source/sourceMetadata` and a description of it under `LI_Source/description` (free text) or `LI_Source/scope` (structured).
 
-* Documentation of the scripts, software, or services used to perform the computation should be provided separately and referenced using a structured citation under `LI_ProcessStep/reference` or `LE_Processing/softwareReference`.
+* Documentation of the **scripts, software, or services** used to perform the computation should be provided separately and referenced using a structured citation under `LI_ProcessStep/reference` or `LE_Processing/softwareReference`.
 
-* It is possible to provide notes on executing the computation, including parameters and tolerances, in free text under `LO_ProcessStep/description`. It is also possible to split the free text information between `LE_Processing/procedureDescription` and `LE_Processing/runTimeParameters`.
+* It is possible to provide notes on **executing** the computation, including parameters and tolerances, in free text under `LO_ProcessStep/description`. It is also possible to split the free text information between `LE_Processing/procedureDescription` and `LE_Processing/runTimeParameters`.
 
 * It is possible to document the computation separately, and reference it with a structured citation under `LE_Processing/documentation`.
 
@@ -587,13 +587,13 @@ The OpenAIRE Guidelines are a set of application profiles that repository manage
 
 The application profile for literature repositories doesn’t provide much support for reproducibility metadata within a single work. It can however express a limited amount through relationships if the input data, processing software, and output data are all given individual metadata records:
 
-* Input and output data can be marked as such by their mutual relationships:
+* **Input** and **output data** can be marked as such by their mutual relationships:
 
   * In the input data record, the `relationType` `IsSourceOf` can be used with `RelatedIdentifier` to provide the ID of the output data.
 
   * In the output data record, the `relationType` `IsDerivedFrom` can be used with `RelatedIdentifier` to provide the ID of the input data.
 
-* Processing software and output data can be marked as such by their mutual relationships:
+* **Processing software** and **output data** can be marked as such by their mutual relationships:
 
   * In the software record, the `relationType` `Compiles` can be used with `RelatedIdentifier` to provide the ID of the output data.
 
@@ -601,7 +601,7 @@ The application profile for literature repositories doesn’t provide much suppo
 
 * The semantics of DataCite’s `Rights` field is changed to mean access rights in particular.
 
-* There is no specific support for specifying pre-requisites for computation, or providing details on how to install the software or use it to generate the output data. Such details could possibly be included in the free-text `Description` of the software or output data.
+* There is no specific support for specifying **prerequisites** for computation, or providing details on how to **install** the software or **execute** it to generate the output data. Such details could possibly be included in the free-text `Description` of the software or output data.
 
 #### OpenAIRE Guidelines for CRIS Managers
 
@@ -622,7 +622,7 @@ The application profile for Data Archives is closely based on the DataCite Metad
 **Version:** 1.0\
 **Specification:** <https://software-guidelines.readthedocs.io/en/latest/>
 
-The application profile for Software Repository Managers is based on the DataCite Metadata Schema v4.0. The profile’s smaller selection of `relationType` values means that `RelatedIdentifier` cannot be used to relate processing software to output (or input) data. Information on pre-requisite software can be recorded under Tool (`Description` with `descriptionType` `TechnicalInfo`) or implied by the Programming Language (`Format`). The semantics of DataCite’s `Rights` field is changed to mean access rights in particular. Information on the installation and execution of the software could be linked to the record via the Documentation element (`RelatedIdentifier` with `relationType` `isDocumentedBy`), or recorded in the Description (`Description` with `descriptionType` `Abstract`).
+The application profile for Software Repository Managers is based on the DataCite Metadata Schema v4.0. The profile’s smaller selection of `relationType` values means that `RelatedIdentifier` cannot be used to relate processing software to output (or input) data. Information on **prerequisite** software can be recorded under Tool (`Description` with `descriptionType` `TechnicalInfo`) or implied by the Programming Language (`Format`). The semantics of DataCite’s `Rights` field is changed to mean access rights in particular. Information on the **installation** and **execution** of the software could be linked to the record via the Documentation element (`RelatedIdentifier` with `relationType` `isDocumentedBy`), or recorded in the Description (`Description` with `descriptionType` `Abstract`).
 
 #### OpenAIRE Guidelines for Other Research Products (ORP) Repository Managers
 
@@ -642,21 +642,21 @@ Probably the most relevant parts of PROV for documenting computations are as fol
 
 * The computation itself can be modelled as a `prov:Activity`, or as a `prov:Derivation` (the reification of a `prov:wasDerivedFrom` relationship, using `prov:qualifiedDerivation`).
 
-* Input and output data can be modelled as `prov:Entity` entities. There are two main ways of identifying their roles in a computation:
+* **Input** and **output data** can be modelled as `prov:Entity` entities. There are two main ways of identifying their roles in a computation:
 
   * using two relations, `prov:Activity` › `prov:used` › `prov:Entity` (input) and `prov:Entity` (output) › `prov:wasGeneratedBy` › `prov:Activity` (or its inverse `prov:Activity` › `prov:generated` › `prov:Entity`);
 
   * using a single relation, `prov:Entity` (output) › `prov:wasDerivedFrom` › `prov:Entity` (input).
 
-* Processing scripts can be modelled as `prov:Entity` entities used by the computation, and identified in relation either to a `prov:Activity` or `prov:Derivation`:
+* **Processing scripts** can be modelled as `prov:Entity` entities used by the computation, and identified in relation either to a `prov:Activity` or `prov:Derivation`:
 
   * `prov:Activity` › `prov:used` › `prov:Entity`; if this relation is also used for input data, either or both may need to be reified with `prov:qualifiedUsage` to provide clarification.
 
   * `prov:Derivation` › `prov:hadUsage` › `prov:Usage` › `prov:entity` › `prov:Entity`.
 
-* Third-party software can be modelled as a `prov:Agent` in the relation `prov:Activity` › `prov:wasAssociatedWith` › `prov:Agent`. If the software ran or was part of a workflow, the workflow could be modelled as a `prov:Plan` in the relation `prov:Activity` › `prov:qualifiedAssociation` › `prov:Association` › `prov:hadPlan` › `prov:Plan`.
+* **Third-party software** can be modelled as a `prov:Agent` in the relation `prov:Activity` › `prov:wasAssociatedWith` › `prov:Agent`. If the software ran or was part of a workflow, the workflow could be modelled as a `prov:Plan` in the relation `prov:Activity` › `prov:qualifiedAssociation` › `prov:Association` › `prov:hadPlan` › `prov:Plan`.
 
-PROV does not have native techniques for communicating how data, scripts, third-party software and Web services may be accessed or obtained, nor the pre-requisites for computation, installation or execution instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards.
+PROV does not have native techniques for communicating how data, scripts, third-party software and Web services may be accessed or obtained, nor the **prerequisites** for computation, **installation** or **execution** instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards.
 
 ### ProvONE
 
@@ -667,7 +667,7 @@ ProvONE is an extension to PROV developed by DataONE for documenting scientific 
 
 * The computation itself can be modelled as a `provone:Execution`.
 
-* The input and output data can be modelled as a `prov:Entity` or one of its subtypes: `provone:Data`, `provone:Document`, `provone:Visualization`. They can be associated directly with the computation as follows:
+* The **input** and **output data** can be modelled as a `prov:Entity` or one of its subtypes: `provone:Data`, `provone:Document`, `provone:Visualization`. They can be associated directly with the computation as follows:
 
   * `provone:Execution` › `prov:used` › `prov:Entity` (input).
 
@@ -679,7 +679,7 @@ ProvONE is an extension to PROV developed by DataONE for documenting scientific 
 
   * `provone:Execution` › `prov:qualifiedGeneration` › `prov:Generation` › `provone:hadEntity` › `prov:Entity` (output).
 
-* An entire workflow is modelled as a `provone:Workflow`, while an individual processing script, piece of software, or service is modelled as a `provone:Program`. Orchestration scripts, software or services are modelled as a `provone:Controller`.
+* Regarding **computational resources**, an entire workflow is modelled as a `provone:Workflow`, while an individual processing script, piece of software, or service is modelled as a `provone:Program`. Orchestration scripts, software or services are modelled as a `provone:Controller`.
 
   * The relationship between workflows or composite programs and their constituent programs is modelled using a `provone:hasSubProgram` predicate.
 
@@ -695,7 +695,7 @@ ProvONE is an extension to PROV developed by DataONE for documenting scientific 
 
   * `prov:Generation` › `provone:hadOutPort` › `provone:Port`.
 
-As with PROV, ProvONE does not have native techniques for communicating how data, scripts, third-party software and Web services may be accessed or obtained, nor the pre-requisites for computation, installation or execution instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards.
+As with PROV, ProvONE does not have native techniques for communicating how data, scripts, third-party software and Web services may be accessed or obtained, nor the **prerequisites** for computation, **installation** or **execution** instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards.
 
 ### RDA maDMP: RDA DMP Common Standard for Machine-Actionable Data Management Plans
 
@@ -704,15 +704,15 @@ As with PROV, ProvONE does not have native techniques for communicating how data
 
 This application profile provides basic interoperability between systems producing or consuming machine-actionable data management plans. It is a straightforward single-entity scheme focused on the DMP itself, though with structures for creators, contributors, datasets and projects. The example records are serialized as JSON but this is not fundamental to the scheme.
 
-* The input data, computational resources, and output data could all be represented by structures in the `dmp.dataset` list, with the information for accessing them under `dmp.dataset.distribution`.
+* The **input data**, **computational resources**, and **output data** could all be represented by structures in the `dmp.dataset` list, with the information for accessing them under `dmp.dataset.distribution`.
 
 * The respective roles of these resources in a computation could be communicated either in free text under `dmp.dataset.description` or implied through use of `dmp.dataset.keyword` or `dmp.dataset.type` (e.g., raw data, software, processed data).
 
 * Third-party resources can be marked as such under `dmp.dataset.is_reused`.
 
-* Pre-requisites for the computation can be provided in the structure for the computational resources under `dmp.dataset.technical_resource`.
+* **Prerequisites** for the computation can be provided in the structure for the computational resources under `dmp.dataset.technical_resource`.
 
-* In the current version, installation and execution notes would have to be omitted or supplied under `dmp.dataset.description` or `dmp.dataset.distribution.description`. (There is a proposal to introduce a `dmp.dataset.methodology` field in a future version; this would be a better match semantically.)
+* In the current version, **installation** and **execution notes** would have to be omitted or supplied under `dmp.dataset.description` or `dmp.dataset.distribution.description`. (There is a proposal to introduce a `dmp.dataset.methodology` field in a future version; this would be a better match semantically.)
 
 ### GCWG-RDA maDMP Standard Metadata specification for machine-actionable Data Management Plans
 
@@ -727,9 +727,9 @@ This application profile is an extension to RDA maDMP, produced by the Governmen
 
 * The `dmp.dataset.distribution.version_history` field allows the date of last revision to be specified (along with a log of changes made).
 
-* The technical requirements can be given in a more structured fashion under `dmp.dataset.technical_resource.hardware_requirements` and `dmp.dataset.technical_resource.software`.
+* The technical **prerequisites** can be given in a more structured fashion under `dmp.dataset.technical_resource.hardware_requirements` and `dmp.dataset.technical_resource.software`.
 
-* Documents that contain information on installing or executing computational resources can be described in a structured fashion under `dmp.dataset.dataset_documentation`.
+* Documents that contain information on **installing** or **executing** computational resources can be described in a structured fashion under `dmp.dataset.dataset_documentation`.
 
 ### RO-Crate
 
@@ -740,13 +740,13 @@ RO-Crate is a community-led specification for structured packages for sharing re
 
 The schema for the JSON file is an application profile of Schema.org, and includes terms from various Linked Data schemas including the Bioschemas ComputationalWorkflow profile and CodeMeta (see above). Of most relevance to computational reproducibility are the following terms and properties:
 
-* The input and output data could each be modelled as a `FormalParameter`, related to the computation as follows although, as noted above, that entity is intended to represent a set of possible inputs/outputs rather than specific instances.
+* The **input** and **output data** could each be modelled as a `FormalParameter`, related to the computation as follows although, as noted above, that entity is intended to represent a set of possible inputs/outputs rather than specific instances.
 
   * `ComputationalWorkflow` › `input` › `FormalParameter`
 
   * `ComputationalWorkflow` › `output` › `FormalParameter`
 
-* Alternatively, computation can be modelled as a `CreateAction` and related to the input, computational resources and output as follows:
+* Alternatively, computation can be modelled as a `CreateAction` and related to the **input**, **computational resources** and **output** as follows:
 
   * `CreateAction` › `object` › `Dataset` (input data)
 
@@ -756,11 +756,11 @@ The schema for the JSON file is an application profile of Schema.org, and includ
 
 * For less straightforward access processes, the `conditionsOfAccess` property can be used with `Dataset`, `SoftwareApplication` and `SoftwareSourceCode`.
 
-* Pre-requisites for running the software can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `programmingLanguage`, `softwareRequirements`, and `storageRequirements`. Optional dependencies can be given under `softwareSuggestions`, though for the purposes of reproducibility one would have to specify whether those dependencies were used for a given run.
+* **Prerequisites** for running the software can be given under Schema.org properties such as `memoryRequirements`, `operatingSystem`, `processorRequirements`, `programmingLanguage`, `softwareRequirements`, and `storageRequirements`. Optional dependencies can be given under `softwareSuggestions`, though for the purposes of reproducibility one would have to specify whether those dependencies were used for a given run.
 
-* Installation instructions should be given in a separate document referenced by URL under `buildInstructions`.
+* **Installation** instructions should be given in a separate document referenced by URL under `buildInstructions`.
 
-* There is no dedicated property for execution instructions, but these could be included under one of the following properties:
+* There is no dedicated property for **execution** instructions, but these could be included under one of the following properties:
 
   * `SoftwareSourceCode/SoftwareApplication` › `description` › free text
 
@@ -803,57 +803,73 @@ There are no standard metadata vocabularies to describe verification of computat
 **Version:** ACM badges Version 1.1 \- August 24, 2020\
 **Link:** [https\://www\.acm.org/publications/policies/artifact-review-and-badging-current](https://www.acm.org/publications/policies/artifact-review-and-badging-current)
 
-The Association of Computing Machinery (ACM) encourages its conferences and journals to institute a formal process for artifact review. Authors who agree to such additional review, and whose work meets established standards, will be rewarded with appropriate labeling both in the text of the article and in the metadata displayed in the ACM Digital Library. Specific labels, or badges, are listed in published articles, in a special section (see [example](https://dl.acm.org/doi/10.1145/3748173.3779197)). An organization-wide badge is applied to publications, conferences, and similar.
+The Association of Computing Machinery (ACM) encourages its conferences and journals to institute a formal process for artifact review. Authors who agree to such additional review, and whose work meets established standards, will be rewarded with appropriate labeling both in the text of the article and in the metadata displayed in the ACM Digital Library. Specific labels, or badges, are listed in published articles, in a special section: see, for example, both the HTML and PDF versions of @lan.etal2026mt and the PDF version of @yu.etal2020rcp. An organization-wide badge is applied to publications, conferences, and similar.
 
-Structured elements:
+The following structured elements may be identified:
 
-* The **comparison unit** used in the verification is expressed as `Title` (Title of the article/paper/scholarly work that is being reproduced)
-* **Results of the verification** attempt is expressed as `Badges` (Five available)
-  * [Artifacts Evaluated – Functional v1.1](https://www.acm.org/binaries/content/gallery/acm/publications/artifact-review-v1_1-badges/artifacts_evaluated_functional_v1_1.png)
-  * [Artifacts Evaluated – Reusable v1.1](https://www.acm.org/binaries/content/gallery/acm/publications/artifact-review-v1_1-badges/artifacts_evaluated_reusable_v1_1.png)
-  * [Artifacts Available v1.1](https://www.acm.org/binaries/content/gallery/acm/publications/artifact-review-v1_1-badges/artifacts_available_v1_1.png)
-  * [Results Reproduced v1.1](https://www.acm.org/binaries/content/gallery/acm/publications/artifact-review-v1_1-badges/results_reproduced_v1_1.png)
-  * [Results Replicated v1.1](https://www.acm.org/binaries/content/gallery/acm/publications/artifact-review-v1_1-badges/results_replicated_v1_1.png)
-* **Unique ID** is expressed as `DOI` of the paper associated with the verification (see [example](https://dl.acm.org/doi/10.1145/3394171.3414811), PDF)
+* The **comparison unit** is not precisely specified, but is implied to be the “main results” of the badged work, which may be identified by its bibliographic metadata, such as its title and DOI.
 
-Elements not specified:
+* The **result of the verification** attempt is expressed by up to three of five possible badges:
+
+  * The *Artifacts Evaluated – Functional v1.1* badge expresses that the contents of the research compendium are “found to be documented, consistent, complete, exercisable, and include appropriate evidence of verification and validation.” The *Artifacts Evaluated – Reusable v1.1* badge expresses that, in addition to all the criteria for the *Functional* badge, “they are very carefully documented and well-structured to the extent that reuse and repurposing is facilitated.”
+
+  * The *Artifacts Available v1.1* badge indicates that the research compendium is stored in an archival repository and may be accessed publicly using the DOI, link, or unique identifier provided in the paper.
+
+  * If the main results of the paper have subsequently been obtained by a completely different set of authors, the *Results Reproduced v1.1* badge indicates that the latter authors used the research compendium, at least in part, to obtain the results, while the *Results Replicated v1.1* badge indicates that latter authors did not use any of the research compendium.
+
+* The reproduction attempt does not receive its own **Unique ID**, but may be indirectly identified through its unique association with the badged work, itself identified by a DOI.
+
+The following elements are not specified:
 
 * **Who** verified computational reproducibility is not expressed (ACM is the reviewing organization, the individual reviewer is anonymous)
+
 * **When** the verification took place, the **platform** for reproducing the results, the **comparison method**, and the **reasons** for any limitations, are not expressed
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is expressed elsewhere: “"The main results of the paper have been obtained in a subsequent study by a person or team other than the authors, using, in part, artifacts provided by the author.... In each case, exact replication or reproduction of results is not required, or even expected. Instead, the results must be in agreement to within a tolerance deemed acceptable for experiments of the given type. In particular, differences in the results should not change the main claims made in the paper."
+
+* The **comparison target** must be inferred from the following guidance: “The main results of the paper have been obtained in a subsequent study by a person or team other than the authors, using, in part, artifacts provided by the author.... In each case, exact replication or reproduction of results is not required, or even expected. Instead, the results must be in agreement to within a tolerance deemed acceptable for experiments of the given type. In particular, differences in the results should not change the main claims made in the paper.”
 
 ### AEA: American Economic Association
 
-**Version:** [https\://github.com/AEADataEditor/replication-template/commit/f076c84c1532a7298d397f4f5ac85dbaad28b632](https://github.com/AEADataEditor/replication-template/commit/f076c84c1532a7298d397f4f5ac85dbaad28b632)\
-**Specification:** [https\://github.com/AEADataEditor/replication-template/blob/master/EXTERNAL-REPORT.md](https://github.com/AEADataEditor/replication-template/blob/master/EXTERNAL-REPORT.md) and [https\://labordynamicsinstitute.github.io/ldilab-manual/08-details-replication-report.html\#some-high-level-concepts](https://labordynamicsinstitute.github.io/ldilab-manual/08-details-replication-report.html#some-high-level-concepts)
+**Version:** Commit f076c84, February 20, 2026\
+**Specification:** <https://github.com/AEADataEditor/replication-template>, files `EXTERNAL-REPORT.md` and `REPLICATION.md`
 
-Per [policy](https://www.aeaweb.org/journals/data/data-code-policy), authors of papers that contain empirical work, simulations, or experimental work must provide the data, code, and other details of the computations sufficient to permit replication along with a Data and Code Availability Form and their manuscript native files, and as per guidelines at the specified AEA journal. Data and code are to be deposited in the [AEA Data and Code Repository](https://www.openicpsr.org/openicpsr/aea).
+Per the AEA Data and Code Availability Policy [@aea2026dcap], authors of papers that contain empirical work, simulations, or experimental work must provide the data, code, and other details of the computations sufficient to permit replication along with a Data and Code Availability Form and their manuscript native files, and as per guidelines at the specified AEA journal. Data and code are to be deposited in the [AEA Data and Code Repository](https://www.openicpsr.org/openicpsr/aea).
 
-A **replication report** is produced for each submission (see [details](https://github.com/labordynamicsinstitute/replicability-training-curriculum/blob/master/Replication-Report-Overview.pdf)). Part A of the report includes generally describes the files and the data and Part B describes the code, computation, and reproducibility evaluation. See [replication report template](https://github.com/AEADataEditor/replication-template/blob/master/REPLICATION.md) on GitHub.
+A **replication report** is produced for each submission [@vilhuber.wasser2020rr]. Part A of the report includes generally describes the files and the data and Part B describes the code, computation, and reproducibility evaluation [@vilhuber.etalNDldp, s.v. “A guided walk through the Replication Report”].
 
-Structured elements in the report include:
+Structured elements in the report include the following:
 
 * The **platform** for reproducing the results is expressed as `Computing Environment of the Replicator` (structured checklist)
-* **Results of the verification\*** attempt and **comparison target** (e.g., identical or sufficiently similar output`)` are expressed as `Classification`
-  * `Classification:full replication`
-  * `Classification:full replication with minor issues`
-  * `Classification:partial replication`
-  * `Classification:not able to replicate most or all of the results`
 
-\*Expressed as `Findings` [here](https://github.com/AEADataEditor/replication-template/blob/master/REPLICATION.md#findings) (unstructured)
+* The **results of the verification** are summarized as a multiple-choice `Classification`:
 
-* **Reasons** for any limitations is expressed as `Reason for incomplete reproducibility`. The report includes a checklist for describing the reasons for not being able to fully reproduce, as well as items to describe data and code.
+  * `full reproduction` indicates exact reproduction, or a small number of apparently insignificant changes in numeric output, or a small number of changes needed to be made to the computational resources.
 
-Unstructured elements in the report include:
+  * `full reproduction with minor issues` indicates a larger number of changes occurred in numeric output or needed to be made to the computational resources.
+
+  * `partial reproduction` indicates over 25% of numbers in the output or the programs are different.
+
+  * `not able to reproduce most or all of the results` indicates only a small number (or none) of the programs ran successfully, or that less than 25% of the numbers in the output were successfully generated.
+
+* **Reasons** for any limitations are expressed under `Reason for incomplete reproducibility`. The report includes a checklist for describing the reasons for not being able to fully reproduce, as well as items to describe data and code.
+
+Unstructured elements in the report include the following:
 
 * The **comparison unit** used in the verification is expressed as information about the paper a figure, table, or in-text number in the paper
+
   * `MC number` and `Manuscript Title` \[of the paper\]
 
-Elements not specified:
+* The detailed **results of the verification** attempt are given as free text in the `Findings` section.
+
+The following elements are not specified:
+
+* The **comparison target** is assumed to be identical output.
 
 * **Who** verified computational reproducibility (internal to the system; attributed to Journal "Data Editor" ; individual replicator saved in the system?)
+
 * **When** the verification took place (internal to the system; date of the report saved in the system?)
+
 * **Unique ID**: A report title receives the Manuscript Central number (e.g., AEJPol-2017-0097) ; there is no formal mechanism for publishing/sharing the reviews
+
 * **Comparison method** is not specified.
 
 ### Cascad: Certification Agency for Scientific Code & Data
@@ -893,9 +909,9 @@ In addition to the certification, cascad produces a "Verification Report" (or �
 ### CCSS R2: Cornell Center for Social Science Results Reproduction
 
 **Version:** R2 website (accessed March 12, 2026\)\
-**Specification:** [https\://socialsciences.cornell.edu/research-support/R-squared](https://socialsciences.cornell.edu/research-support/R-squared)
+**Specification:** <https://socialsciences.cornell.edu/research-support/R-squared>
 
-Results Reproduction (R-Squared) is a service that computationally reproduces the results of your research to ensure Reproducibility and Transparency – think of it as enhanced proofreading for your Data and Code. After a CCSS R2 review, an archive package with all information is created. All replication packages reviewed by R2 are listed in a dedicated CCSS-affiliated dataverse, the CCSS-Supported Reproduction Repository [https\://data.socialsciences.cornell.edu/dataverse/reproduction](https://data.socialsciences.cornell.edu/dataverse/reproduction).
+Results Reproduction (R-Squared) is a service that computationally reproduces the results of your research to ensure Reproducibility and Transparency – think of it as enhanced proofreading for your Data and Code. After a CCSS R2 review, an archive package with all information is created. All replication packages reviewed by R2 are listed in a dedicated CCSS-affiliated dataverse, the CCSS-Supported Reproduction Repository <https://data.socialsciences.cornell.edu/dataverse/reproduction>.
 
 Four relevant elements of the report are structured and are linked to the reproducibility package deposit in the CCSS-Supported Reproduction Repository,
 
@@ -919,7 +935,7 @@ The CCSS R2 service also provides suggested code edits to facilitate reproductio
 ### CERIF
 
 **Version:** 1.6.1\
-**Specification:** [https\://github.com/EuroCRIS/CERIF-DataModel](https://github.com/EuroCRIS/CERIF-DataModel)
+**Specification:** <https://github.com/EuroCRIS/CERIF-DataModel>
 
 CERIF, as introduced above, does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
 
@@ -935,7 +951,7 @@ CERIF, as introduced above, does not have a specific way of documenting a reprod
 
 **Version:** CODECHECK certificate (accessed February 23, 2026\)\
 **Certificate template:** [https\://codecheck.org.uk/guide/templates/CODECHECK\_report\_template.docx](https://codecheck.org.uk/guide/templates/CODECHECK_report_template.docx)
-**Configuration specification:** [https\://codecheck.org.uk/spec/config/1.0/](https://codecheck.org.uk/spec/config/1.0/)
+**Configuration specification:** <https://codecheck.org.uk/spec/config/1.0/>
 
 [CODECHECK](https://codecheck.org.uk/) is a community-led initiative that helps verify the computational reproducibility of scientific research. A volunteer known as a codechecker runs the author’s code to reproduce the results of a publication and issues a CODECHECK Certificate that documents what was checked, who did the checking, and what steps were taken. The certificate is published with a DOI on **Zenodo, OSF, or ResearchEquals** and is linked to the original publication via metadata relations on Zenodo. Publishers and repositories are encouraged to link to the certificate from the reproduced work as well; for example, from the article landing page or cover page as in [these proceedings](https://agile-giss.copernicus.org/articles/6/index.html), or from the dataset/code repository with a “Code Works” badge as implemented by [4TU.ResearchData](https://data.4tu.nl/info/about-your-data/codecheck). The project aims to establish CODECHECK procedures with journals and conferences, but also supports institutional checks; for example, information about the process at TU Delft is available in this [paper](https://community.data.4tu.nl/2025/07/09/codecheck-in-practice-how-tu-delft-and-4tu-researchdata-are-making-reproducibility-happen/).
 
@@ -954,9 +970,9 @@ A CODECHECK Certificate includes the following structured elements.
 
 Free style sections of the certificate allow verifiers to describe which **platform** was used to verify, as well as any **reasons** for any limitations. These elements are expressed in the `CODECHECKER notes`, where verifiers can add notes about `Installation prerequisites and computational environments, Data preparation`, `Running the code`, and `Outputs`. The **comparison method** is not specified but can be added to the notes.
 
-The **comparison target** (i.e., either identical or sufficiently similar output) is expressed elsewhere ([https\://doi.org/10.12688/f1000research.51738.2](https://doi.org/10.12688/f1000research.51738.2)): To ensure “verification of computational results, i.e., checking that code generates the output it claims to create.”
+The **comparison target** (i.e., either identical or sufficiently similar output) is expressed elsewhere (<https://doi.org/10.12688/f1000research.51738.2>): To ensure “verification of computational results, i.e., checking that code generates the output it claims to create.”
 
-The information included in the Certificate PDF is also encoded in machine-readable form in the CODECHECK configuration file, codecheck.yml, stored with the reproduction material or the certificate itself. This information is used to populate the CODECHECK Register at [https\://codecheck.org.uk/register/](https://codecheck.org.uk/register/). The Register features landing pages and metadata (JSON, [Schema.org](http://Schema.org)) for articles, venues, and codecheckers, e.g., [https\://codecheck.org.uk/register/certs/2026-001/](https://codecheck.org.uk/register/certs/2026-001/), [https\://codecheck.org.uk/register/venues/journals/lifecycle\_journal/](https://codecheck.org.uk/register/venues/journals/lifecycle_journal/) and [https\://codecheck.org.uk/register/codecheckers/0009-0005-9240-7370/](https://codecheck.org.uk/register/codecheckers/0009-0005-9240-7370/).
+The information included in the Certificate PDF is also encoded in machine-readable form in the CODECHECK configuration file, codecheck.yml, stored with the reproduction material or the certificate itself. This information is used to populate the CODECHECK Register at <https://codecheck.org.uk/register/>. The Register features landing pages and metadata (JSON, [Schema.org](http://Schema.org)) for articles, venues, and codecheckers, e.g., <https://codecheck.org.uk/register/certs/2026-001/>, [https\://codecheck.org.uk/register/venues/journals/lifecycle\_journal/](https://codecheck.org.uk/register/venues/journals/lifecycle_journal/) and <https://codecheck.org.uk/register/codecheckers/0009-0005-9240-7370/>.
 
 The CODECHECK team has created an [R package](https://github.com/codecheckers/codecheck) to assist with conducting a CODECHECK by creating the Certificate as a computational notebook using RMarkdown (a report documenting the CODECHECK, with a configuration file containing the CODECHECK metadata including a manifest of the outputs successfully reproduced).
 
@@ -965,7 +981,7 @@ The team has also developed a [Python-based template](https://github.com/codeche
 ### DDI Lifecycle
 
 **Version:** 3.3\
-**Specification:** [https\://ddialliance.org/ddi-lifecycle](https://ddialliance.org/ddi-lifecycle)
+**Specification:** <https://ddialliance.org/ddi-lifecycle>
 
 DDI Lifecycle, as described above, has a `<LifeCycleEvent>` element that may be useful for modelling a computational reproduction attempt. The subelements `<Label>` or `<EventType>` could be used to classify it as such, although the DDI’s own controlled vocabulary for event types does not have a suitable term.
 
@@ -979,7 +995,7 @@ There are no native techniques for expressing the **platform**, **comparison tar
 ### Ecology and Evolution
 
 **Version:** Hillemann, Friederike, Joseph B. Burant, Antica Culina, and Stefan J. G. Vriend. Code Review in Practice: A Checklist for Computational Reproducibility and Collaborative Research in Ecology and Evolution. EcoEvoRxiv preprint (version 2\) 24 April 2025\. https\://doi.org/10.32942/X26S6P.\
-**Link:** [https\://doi.org/10.32942/X26S6P](https://doi.org/10.32942/X26S6P); [https\://doi.org/10.5281/zenodo.15649079](https://doi.org/10.5281/zenodo.15649079)
+**Link:** <https://doi.org/10.32942/X26S6P>; <https://doi.org/10.5281/zenodo.15649079>
 
 This preprint presents a code review methodology, checklist, and app designed specifically for use with ecology and evolutionary research. The review is based on seven key attributes of high-quality reusable scientific code \- Reporting, Running, Reliability, Reproducibility, Robustness, Readability, and Release. The checklist for the review is available in pdf form (see supplementary information of preprint) or via an R Shiny app, which the authors have made available (see Zenodo record).
 
@@ -1003,7 +1019,7 @@ Unstructured elements include:
 ### I4R Computational Reproducibility Meta Dataset
 
 **Version:** Not explicitly versioned (Meta Dataset last updated 2024-08-02)\
-**Links:** [https\://i4replication.org](https://i4replication.org) ; original paper: [https\://docs.iza.org/dp16912.pdf](https://docs.iza.org/dp16912.pdf)\
+**Links:** <https://i4replication.org> ; original paper: <https://docs.iza.org/dp16912.pdf>\
 **Documentation:** [Meta Database Description - Variables and Variable Labels - 2024-08-02](https://docs.google.com/document/d/19-getI09dkJG9l0OD5e9hsATzCRqhY3AXxiDC6kfQ4U)\
 **Meta Dataset:** [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w/edit?gid=1253362503#gid=1253362503)
 
@@ -1026,7 +1042,7 @@ The following elements are encoded in the I4R meta-dataset:
 - The dataset does not record a structured data indicating **when** each reproduction attempt/process was verified, only a document level ‘Last Updated’ timestamp is provided.
 - Mechanism for publishing/sharing the reviews via the public meta databases where each reviewed paper is listed (approximating a **Unique ID**).
 
-The element **comparison method** is not included in metadata. The **comparison unit** is expressed elsewhere: “we focus on the reproducibility and replicability of each hypothesis” ([https\://docs.iza.org/dp16912.pdf](https://docs.iza.org/dp16912.pdf)).
+The element **comparison method** is not included in metadata. The **comparison unit** is expressed elsewhere: “we focus on the reproducibility and replicability of each hypothesis” (<https://docs.iza.org/dp16912.pdf>).
 
 ### PROV
 
@@ -1045,7 +1061,7 @@ There are no native techniques for expressing the **platform**, **comparison tar
 ### ProvONE
 
 **Version:** 2016-05-01 (draft)\
-**Specification:** [https\://purl.dataone.org/provone-v1-dev](https://purl.dataone.org/provone-v1-dev)
+**Specification:** <https://purl.dataone.org/provone-v1-dev>
 
 ProvONE, as an extension to PROV, can be used in exactly the same way to model a computational reproduction attempt, with `provone:Execution` being used as a more specialized version of `prov:Activity`.
 
@@ -1082,7 +1098,7 @@ Elements not included
 **Version:** Reproducibility Report Template (accessed February 23, 2026\)\
 **Link:** [https\://www\.overleaf.com/project/6554e2afa4981698545f181c](https://www.overleaf.com/project/6554e2afa4981698545f181c)
 
-The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 ([https\://doi.org/10.1162/99608f92.21328ce3](https://doi.org/10.1162/99608f92.21328ce3)). Authors submit a reproducibility package to the **World Bank's Reproducible Research Repository** ([RRR](https://reproducibility.worldbank.org/home)) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a "Reproducibility Certificate", see [example](https://reproducibility.worldbank.org/metadata/export/7/json).
+The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 (<https://doi.org/10.1162/99608f92.21328ce3>). Authors submit a reproducibility package to the **World Bank's Reproducible Research Repository** ([RRR](https://reproducibility.worldbank.org/home)) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a "Reproducibility Certificate", see [example](https://reproducibility.worldbank.org/metadata/export/7/json).
 
 Two relevant elements of the report are structured and are linked to the reproducibility package deposit in the World Bank’s RRR:
 
@@ -1114,7 +1130,7 @@ A Reviewer Protocol ([https\://worldbank.github.io/wb-reproducible-research-repo
 ### YARD: Yale Application for Research Data
 
 **Version:** YARD curation software v0.9\
-**Link:** [https\://isps.yard.yale.edu](https://isps.yard.yale.edu) and [https\://zenodo.org/badge/latestdoi/140463778](https://zenodo.org/badge/latestdoi/140463778)
+**Link:** <https://isps.yard.yale.edu> and <https://zenodo.org/badge/latestdoi/140463778>
 
 The Yale Application for Research Data (YARD) is an internal software for reviewing data and code; information is logged in the system and some is shared publicly. Results of the verification attempt are inferred when the replication files are published (i.e., it cannot be published unless the attempt is marked as successful) but there is no metadata indicating this. Curators also produce an “Author Report” that provides information on the data and code review and its findings. These reports may be published with the study data and code at the discretion of the authors. See [example](https://dataverse.yale.edu/file.xhtml?fileId=28889).
 
@@ -1141,7 +1157,7 @@ The following elements are encoded in the YARD software:
 And these elements are included in the Author Report (internal):
 
 * The **platform** for reproducing the results is expressed as `Curator Session Information` (unstructured)
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is implied in the element, `Confirm code replicates reported results`, and also expressed elsewhere: "Curators also check that all code executes without error, and returns all results stated in the associated publication." [https\://isps.yale.edu/research/data/deposit\#After](https://isps.yale.edu/research/data/deposit#After)
+* The **comparison target** (e.g., identical or sufficiently similar output`)` is implied in the element, `Confirm code replicates reported results`, and also expressed elsewhere: "Curators also check that all code executes without error, and returns all results stated in the associated publication." <https://isps.yale.edu/research/data/deposit#After>
 * The Author Report also has a `Comments` section for including any **reasons** for limitations and suggestions for debugging.
 * **Comparison Method** is not specified (in YARD) but can be added to the Author Report.
 
@@ -1245,11 +1261,11 @@ Regarding locally run computational resources – scripts, executable software, 
 
 The facilities for enumerating the scripts, software, and services invoked by workflow definitions have been described above (see ‘Relating the components of the research compendium’).
 
-Schema.org’s SoftwareApplication has a wide range of properties for describing prerequisite hardware and software dependencies; the values of which may be one or more of text, another Schema.org entity (e.g., RuntimePlatform), or a URL. SoftwareSourceCode has properties for programming language, runtime platform and target product (SoftwareApplication required to run the code). Facilities for providing installation and execution instructions are considerably more generic: Description (text), or Software Help (CreativeWork). CodeMeta adds Build Instructions (URL) with a more focused semantic scope, and also Readme (URL). BioSchema’s ComputationalWorkflow inherits from SoftwareSourceCode and adds Documentation (CreativeWork/URL). FAIR4ML’s MLModel adopts most (but not all) of SoftwareApplication’s facilities for specifying pre-requisites and Build Instructions from ComputationalWorkflow, and adds its own Usage Instructions.
+Schema.org’s SoftwareApplication has a wide range of properties for describing prerequisite hardware and software dependencies; the values of which may be one or more of text, another Schema.org entity (e.g., RuntimePlatform), or a URL. SoftwareSourceCode has properties for programming language, runtime platform and target product (SoftwareApplication required to run the code). Facilities for providing installation and execution instructions are considerably more generic: Description (text), or Software Help (CreativeWork). CodeMeta adds Build Instructions (URL) with a more focused semantic scope, and also Readme (URL). BioSchema’s ComputationalWorkflow inherits from SoftwareSourceCode and adds Documentation (CreativeWork/URL). FAIR4ML’s MLModel adopts most (but not all) of SoftwareApplication’s facilities for specifying prerequisites and Build Instructions from ComputationalWorkflow, and adds its own Usage Instructions.
 
 In EML, the Implementation property of software provides another good range of elements for describing prerequisites (e.g., Operating System, Runtime Memory Usage), most of which take text, but the Dependency property includes further instances of software. Instructions for installation and execution could be given as text under Additional Information. Execution instructions could also be given under the Description of a procedural step.
 
-DPV’s Technology entity, on which the various entities for computational resources are based, has a similar set of relations for specifying pre-requisites (e.g., Has Hardware, Has Platform), where the values are other DPV concepts. Again, the facilities for providing installation and execution instructions are more generic; it is expected they will be given in a separate document, classified as Documentation, Instructions, a Guide, a Manual, or a Plan.
+DPV’s Technology entity, on which the various entities for computational resources are based, has a similar set of relations for specifying prerequisites (e.g., Has Hardware, Has Platform), where the values are other DPV concepts. Again, the facilities for providing installation and execution instructions are more generic; it is expected they will be given in a separate document, classified as Documentation, Instructions, a Guide, a Manual, or a Plan.
 
 The dataset element within the RDA and GCWG maDMP standards groups all information regarding prerequisites into a Technical Resource property. In the main RDA version, this is an enumeration of resources, each one represented by a name, ID and description. In the GCWG extension, a given resource can have its own hardware and software dependencies listed; the record for each dependency has additional structure similar to the properties supported by the standards mentioned previously. Installation and execution instructions could be included as descriptions of either a dataset entry or distribution (file), though if provided in a separate document, they could be referenced as dataset documentation in the GCWG extension.
 
@@ -1296,7 +1312,7 @@ The analysis evaluates each group against a common set of nine questions a futur
 
 Each element is further characterized by whether the scheme captures it in a *dedicated* field and in a *structured* (as opposed to free-text) form. These two axes effectively reflect the tension between the two interests the report is weighing: unstructured, non-dedicated capture leaves authors and metadata creators free to record what they like, but offers end users the least reliable and least comparable signal; structured, dedicated capture constrains authors in exchange for reliable information end users can act on (for example, humans and machines can query a field). From a metadata strategy perspective, we also assess how these schemas facilitate or hinder machine-actionability and cross-platform discovery.
 
-Our analysis reveals that organizations set up their own verification methods, reporting protocols, and documentation, with only some aspects shared across them. Therefore, documentation of reproducibility verification attempts is tied to specific platforms and implementations. There is no standard descriptive metadata and information about the reproducibility assessment or verification process (see [Appendix](#appendix)). Our conclusions are supported by a comprehensive analysis of seven “reproducibility initiatives” in 2020 (Willis, 2020).
+Our analysis reveals that organizations set up their own verification methods, reporting protocols, and documentation, with only some aspects shared across them. Therefore, documentation of reproducibility verification attempts is tied to specific platforms and implementations. There is no standard descriptive metadata and information about the reproducibility assessment or verification process (see [Appendix](#appendix)). Our conclusions are supported by a comprehensive analysis of seven “reproducibility initiatives” in 2020 [@willis2020tbv].
 
 While this report focuses on metadata describing verification attempts, the analysis also suggests that computational reproducibility depends on the quality of the underlying research artefacts. Data quality (e.g., completeness, consistency, validity) and software quality (e.g., installability, dependency completeness, documentation completeness) are not generally represented in current reproducibility metadata, despite their direct influence on the success or interpretation of verification attempts. These quality dimensions may therefore represent useful complementary descriptors for future metadata models.
 
@@ -1475,9 +1491,9 @@ The AEA’s "Replication Report" utilizes a hybrid approach, combining internal 
 
 | Category | Metadata Component |
 | :---- | :---- |
-| **Structured** | **Platform:** `Computing Environment` of the Replicator (structured checklist); **Results** and **Comparison Target:** 4-tier `Classification` (Full, Full with minor issues, Partial, Not able to replicate); **Reasons for Limitations:** Structured checklist for data/code issues in `Reason for Incomplete`.; **Comparison Unit:** `Manuscript Title` and `internal MC Number`;  |
-| **Unstructured** | **Comparison Unit:** Manuscript Title and internal MC Number; **Findings:** Narrative description. |
-| **Not Specified** | **Who:** Internal "Data Editor" (anonymous reviewer); **When:** Internal system logging only; **Unique ID:** Uses Manuscript Central number (barrier to external harvesting); **Comparison Method**: Not specified. |
+| **Structured** | **Platform:** `Computing Environment` of the Replicator (structured checklist); **Results:** 4-tier `Classification` (Full, Full with minor issues, Partial, Not able to reproduce); **Reasons for Limitations:** Structured checklist for data/code issues in `Reason for Incomplete`.; **Comparison Unit:** `Manuscript Title` and `internal MC Number`;  |
+| **Unstructured** | **Comparison Unit:** Manuscript Title and internal MC Number; **Results:** Narrative description. |
+| **Not Specified** | **Comparison Target:**: Implicitly exact; **Who:** Internal "Data Editor" (anonymous reviewer); **When:** Internal system logging only; **Unique ID:** Uses Manuscript Central number (barrier to external harvesting); **Comparison Method**: Not specified. |
 
 ## 2.3 Cascad: Certification Agency for Scientific Code & Data
 
@@ -1630,7 +1646,7 @@ Additional schemas, standards, frameworks, and guides evaluated:
 ## Dataverse Repository
 
 **Version:** v6.9
-**Specification:** [https\://guides.dataverse.org/en/latest/versions.html](https://guides.dataverse.org/en/latest/versions.html)
+**Specification:** <https://guides.dataverse.org/en/latest/versions.html>
 
 The [Dataverse Project](https://dataverse.org/best-practices/replication-dataset) helps researchers fulfill the requirement to share data and code in a public repository by supporting the deposit of replication datasets, making this special type of data easily discoverable for other researchers to reuse and verify that a study can be replicated without having to contact the study's authors.
 

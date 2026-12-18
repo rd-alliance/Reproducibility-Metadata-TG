@@ -1,6 +1,7 @@
 $document-metadata.latex()$
 $passoptions.latex()$
 \PassOptionsToPackage{noabbrev,capitalise}{cleveref}
+\PassOptionsToPackage{margin=1.4em,indention=1.4em,labelfont={bf}}{caption}
 \documentclass[
 $for(babel-otherlangs)$
   $babel-otherlangs$,
@@ -101,8 +102,17 @@ $endif$
     \_{\mathbin{}\_}\do\|{\mid}\do\{{\lbrace}\do\}{\mathbin{\rbrace}}\do
     \\{\mathbin{\backslash}}\UrlTildeSpecial}
 }{}%
+\@ifpackageloaded{caption}{%
+  % Workaround for conflict with tagpdf
+  \NewSocketPlug{caption/label}{workaround}{\textbf{#1:}~}
+  \AssignSocketPlug{caption/label}{workaround}
+}
 \makeatother
-\hyphenation{dmp\-.data\-set\-.method\-ology}
+\hyphenation{%
+  dmp-.data-set-.me-thod-ology
+  dmp-.data-set-.data-set\_-is\_-re-used
+}
+\renewcommand{\arraystretch}{1.3}
 
 \begin{document}
 $if(has-frontmatter)$

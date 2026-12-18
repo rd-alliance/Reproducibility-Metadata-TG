@@ -17,7 +17,7 @@ references:
     editor:
       - given: Alex
         family: Ball
-    title: Metadata for Reproducibility
+    title: Metadata for reproducibility
     issued:
       date-parts: [[2025, 4, 10]]
     accessed:
@@ -38,7 +38,7 @@ references:
     type: report
     author:
       - literal: National Academies of Sciences, Engineering, and Medicine
-    title: Reproducibility and Replicability in Science
+    title: Reproducibility and replicability in science
     issued:
       date-parts: [[2019]]
     publisher: The National Academies Press
@@ -57,7 +57,7 @@ references:
       family: Pagé
     - given: Jiban K.
       family: Pal
-    title: RDA Reproducibility Checklist Working Group Statement of Work
+    title: RDA Reproducibility Checklist Working Group statement of work
     version: 3
     issued:
       date-parts: [[2025, 11, 18]]
@@ -65,6 +65,128 @@ references:
       date-parts: [[2026]]
     publisher: Research Data Alliance
     URL: https://www.rd-alliance.org/groups/rda-reproducibility-checklist-working-group/work-statement/rda-reproducibility-checklist-working-group-statement-of-work/
+  - id: lan.etal2026mt
+    type: paper-conference
+    author:
+      - given: Sheng
+        family: Lan
+      - given: Ying
+        family: Li
+      - given: Zhongxian
+        family: Liang
+      - given: Wenjun
+        family: Li
+      - given: Yao
+        family: Xin
+      - given: Ying
+        family: Wan
+      - given: Hui
+        family: Li
+      - given: Weizhe
+        family: Zhang
+    title: "MegaTurbo: A scalable FPGA-based engine for MegaFlow Classifier in Open vSwitch"
+    issued:
+      date-parts: [[2026]]
+    container-title: "FPGA '26: Proceedings of the 2026 ACM/SIGDA International Symposium on Field Programmable Gate Arrays"
+    publisher: Association for Computing Machinery
+    publisher-place: New York, NY
+    DOI: 10.1145/3748173.3779197
+  - id: yu.etal2020rcp
+    type: paper-conference
+    author:
+      - given: Fan
+        family: Yu
+      - given: Dandan
+        family: Wang
+      - given: Haonan
+        family: Wang
+      - given: Tongwei
+        family: Ren
+      - given: Jinhui
+        family: Tang
+      - given: Gangshan
+        family: Wu
+      - given: Jingjing
+        family: Chen
+      - given: Michael
+        family: Riegler
+    title: "Reproducibility companion paper: Instance of interest detection"
+    issued:
+      date-parts: [[2020]]
+    container-title: "MM '20: Proceedings of the 28th ACM International Conference on Multimedia"
+    publisher: Association for Computing Machinery
+    publisher-place: New York, NY
+    DOI: 10.1145/3394171.3414811
+  - id: aea2026dcap
+    type: webpage
+    author:
+      - literal: American Economic Association
+    title: Data and code availability policy
+    issued:
+      date-parts: [[2026, 2]]
+    accessed:
+      date-parts: [[2026]]
+    URL: https://www.aeaweb.org/journals/data/data-code-policy
+  - id: vilhuber.wasser2020rr
+    type: speech
+    author:
+      - given: Lars
+        family: Vilhuber
+      - given: David
+        family: Wasser
+    title: A replication report
+    issued:
+      date-parts: [[2020]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: GitHub
+    URL: https://github.com/labordynamicsinstitute/replicability-training-curriculum/blob/master/Replication-Report-Overview.pdf
+  - id: vilhuber.etalNDldp
+    type: report
+    author:
+      - given: Lars
+        family: Vilhuber
+      - given: Angelina
+        family: Chen
+      - given: Dane
+        family: Clunk
+      - given: Michael
+        family: Darisse
+      - given: Sofia
+        family: Encarnación
+      - given: David
+        family: Graham
+      - given: Austin
+        family: Grattan
+      - given: Julia
+        family: Hewitt
+      - given: Natalie
+        family: Miller
+      - given: Ilanith
+        family: Nizard
+      - given: Leonel Borja
+        family: Plaza
+      - given: Takshil
+        family: Sachdev
+      - given: Federico Raimondi
+        family: Slepoi
+      - given: Hyuk
+        family: Son
+      - given: Anna
+        family: Sundheim
+      - given: Linda
+        family: Wang
+      - given: Tommy
+        family: Wang
+      - given: David
+        family: Wasser
+      - given: Meredith
+        family: Welch
+    title: "LDI Replication Lab: The manual"
+    issued:
+      date-parts: [[2026, 2, 20]]
+    version: "7842fbc"
+    URL: https://labordynamicsinstitute.github.io/ldilab-manual/
   - id: willis2020tbv
     type: thesis
     author:
