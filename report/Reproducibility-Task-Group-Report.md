@@ -5,6 +5,7 @@ author:
 - RDA Reproducibility Interest Group
 date: December 2026
 
+lang: en-US
 mainfont: Roboto
 monofont: Roboto Mono
 monofontoptions:
@@ -803,7 +804,7 @@ There are no standard metadata vocabularies to describe verification of computat
 
 ### ACM: Association of Computing Machinery
 
-**Version:** ACM badges Version 1.1 \- August 24, 2020\
+**Version:** ACM badges Version 1.1 – August 24, 2020\
 **Link:** [https\://www\.acm.org/publications/policies/artifact-review-and-badging-current](https://www.acm.org/publications/policies/artifact-review-and-badging-current)
 
 The Association of Computing Machinery (ACM) encourages its conferences and journals to institute a formal process for artifact review. Authors who agree to such additional review, and whose work meets established standards, will be rewarded with appropriate labeling both in the text of the article and in the metadata displayed in the ACM Digital Library. Specific labels, or badges, are listed in published articles, in a special section: see, for example, both the HTML and PDF versions of @lan.etal2026mt and the PDF version of @yu.etal2020rcp. An organization-wide badge is applied to publications, conferences, and similar.
@@ -832,7 +833,7 @@ The following elements are not specified:
 
 ### AEA: American Economic Association {#sec:aea-survey}
 
-**Version:** Commit f076c84, February 20, 2026\
+**Version:** Commit f076c84 – February 20, 2026\
 **Specification:** <https://github.com/AEADataEditor/replication-template>, files `EXTERNAL-REPORT.md` and `REPLICATION.md`
 
 Per the AEA Data and Code Availability Policy [@aea2026dcap], authors of papers that contain empirical work, simulations, or experimental work must provide the data, code, and other details of the computations sufficient to permit replication along with a Data and Code Availability Form and their manuscript native files, and as per guidelines at the specified AEA journal. Data and code are to be deposited in the [AEA Data and Code Repository](https://www.openicpsr.org/openicpsr/aea).
@@ -875,6 +876,7 @@ The following elements are not specified:
 
 ### Cascad: Certification Agency for Scientific Code & Data
 
+**Version:** Accessed May 5, 2026
 **Link:** <https://www.cascad.tech/>
 
 The Certification Agency for Scientific Code and Data (cascad) is a non-profit certification agency created by academics with the support of the French National Science Foundation (CNRS) and a consortium of French research institutions, with the goal to provide researchers with an innovative tool allowing them to signal the reproducibility of their research. Reproducibility certification from cascad attests that the numerical results (tables and figures) reported in a scientific publication (working paper, published article, and report) can be reproduced using an identifiable set of numerical resources (code and/or data) made available by the authors of that publication. At the time of writing, cascad certification is limited to academic and non-academic studies in economics and management; pre-publication certificates can be mailed to journal editors, shared with funders, and so on.
@@ -903,7 +905,13 @@ In addition to the certification, cascad produces a “Verification Report” or
 
 * The **platform** for reproducing the results is expressed in the “Verification Report” as free text in section 3, “Verification steps.”
 
-* The **comparison target**  must be inferred from the following guidance [@cascad2026wrc]:
+* **Reasons** for any limitations are expressed as free text `Verification Steps` and `Findings`; this is also expressed as free text in the Certification as `Major Concerns` and `Minor Concerns`.
+
+* There is no dedicated field for **comparison method** but there are various places in the Report where such information could be included.
+
+The following elements are unspecified:
+
+* The **comparison target**  is implied to be identical output by the following guidance [@cascad2026wrc]:
 
   > What the certification covers
   >
@@ -911,39 +919,46 @@ In addition to the certification, cascad produces a “Verification Report” or
   > * The code output matches the published results within a defined software environment (versions and packages documented).
   > * Code and data are checked against the cascad preparation guidelines.
 
-* **Reasons** for any limitations are expressed as free text `Verification Steps` and `Findings`; this is also expressed as free text in the Certification as `Major Concerns` and `Minor Concerns`.
-
-* There is no dedicated field for **comparison method** but there are various places in the Report where such information could be included.
-
-One element is unspecified:
-
 * **Who** verified computational reproducibility is not expressed: cascad is the reviewing and certifying organization, the individual reviewer is anonymous.
 
-### CCSS R2: Cornell Center for Social Science Results Reproduction
+### CCSS R^2^: Cornell Center for Social Science Results Reproduction
 
-**Version:** R2 website (accessed March 12, 2026\)\
+**Version:** Accessed March 12, 2026\
 **Specification:** <https://socialsciences.cornell.edu/research-support/R-squared>
 
-Results Reproduction (R-Squared) is a service that computationally reproduces the results of your research to ensure Reproducibility and Transparency – think of it as enhanced proofreading for your Data and Code. After a CCSS R2 review, an archive package with all information is created. All replication packages reviewed by R2 are listed in a dedicated CCSS-affiliated dataverse, the CCSS-Supported Reproduction Repository <https://data.socialsciences.cornell.edu/dataverse/reproduction>.
+Results Reproduction (R-Squared) is a service that computationally reproduces the results of your research to ensure Reproducibility and Transparency – think of it as enhanced proofreading for your Data and Code. After a CCSS R^2^ review, an archive package with all information is created. All replication packages reviewed by R^2^ are listed in a dedicated CCSS-affiliated dataverse, the [CCSS-Supported Reproduction Repository](https://data.socialsciences.cornell.edu/dataverse/reproduction).
 
-Four relevant elements of the report are structured and are linked to the reproducibility package deposit in the CCSS-Supported Reproduction Repository,
+Four relevant elements of the report are structured and are linked to the reproducibility package deposit in the CCSS-Supported Reproduction Repository:
 
-* **Who** verified computational reproducibility is expressed as `Depositor` \[anonymized, identified as, ‘CCSS Data Archive Staff’\]
-* **When** the verification took place is expressed as `Distribution Date` \[YYYY-MM-DD\]
-* The **comparison unit** used in the verification is expressed as information about the paper
-  * `Title` \[of the paper\]
-  * `Authors` \[of the paper, with ORCID if available\]
-  * `Related Publication` \[includes DOI of Dataverse record\]
-* **Unique ID** is expressed as `Persistent Identifier` \[DOI of Dataverse record, also appears in "Data Availability Statement" in the associated published article that has its own DOI\]
+* **Who** verified computational reproducibility is expressed as `Depositor` (anonymized, identified as, “CCSS Data Archive Staff”).
 
-Elements not included in metadata,
+* **When** the verification took place is expressed as `Distribution Date` in \textsc{YYYY-MM-DD} format.
+
+* The **comparison unit** used in the verification must be inferred from bibliographic information about the paper:
+
+  * `Title` of the paper
+
+  * `Authors` of the paper, with ORCID if available
+
+  * `Related Publication` including the DOI of Dataverse record
+
+* **Unique ID** is expressed as the `Persistent Identifier` (DOI) of the Dataverse record; this also appears in the data availability/access statement in the associated published article that has its own DOI.
+
+Elements not included in metadata include the following:
 
 * The **platform** for reproducing the results, the **comparison method**, and the **reasons** for any limitations, are not expressed.
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is stated elsewhere (on the website): “Reproduces output precisely” and “we check it for completeness, run the code and compare the results making sure they are identical. Any differences we discuss with the client and fix. Then we archive it in either a journal-specified repository or in the CCSS Data & Reproduction Archive, where people can access it online."
-* **Results of the verification** attempt is implied by virtue of the publication of the replication package (i.e., the replication package is only included in the CCSS R2 dataverse once computational reproducibility has been verified).
-  * A CCSS R2 record is identified with a mix of structured and unstructured fields:  {Replication package published in Dataverse} ; {tag "reproducibility package"} ; {text in Description field, "Reproduction Materials"}
 
-The CCSS R2 service also provides suggested code edits to facilitate reproduction.
+* The **comparison target** is identical output, as explained in the following text on the website: “Reproduces output precisely,” and, “we check it for completeness, run the code and compare the results making sure they are identical. Any differences we discuss with the client and fix. Then we archive it in either a journal-specified repository or in the CCSS Data & Reproduction Archive, where people can access it online.”
+
+* The **result of the verification** attempt is implied by virtue of the publication of the replication package (i.e., the replication package is only included in the CCSS R^2^ dataverse once computational reproducibility has been verified). A CCSS R^2^ record is identified with a mix of structured and unstructured fields:
+
+  * `Replication package published in Dataverse`
+
+  * The tag, `reproducibility package`
+
+  * “Reproduction Materials,” appearing in the text in the `Description` field
+
+The CCSS R^2^ service also provides suggested code edits to facilitate reproduction.
 
 ### CERIF
 
@@ -1337,7 +1352,7 @@ We should also emphasize that the artifacts associated with a reproducibility at
 
 The organizations included here vary in the type and extent of documentation they produce (and share) about the verification attempt. Documentation is done through bespoke schemes often built for their own workflow or record keeping, but not against a shared standard. Overall, documentation is partial and uneven across the organizations. Verification information is generally made available, but it is largely siloed in organization-specific schemes and textual reports, which limits its value beyond the issuing organization.
 
-[Appendix 3](#3.-verification-of-computational-reproducibility:-analysis-of-organizational-metadata-practices) provides a summary of how the nine questions we identified as key for evaluating a computation reproducibility verification attempt are currently answered across the various schemes examined in the survey.
+Appendix [-@sec:analysis-omp] provides a summary of how the nine questions we identified as key for evaluating a computation reproducibility verification attempt are currently answered across the various schemes examined in the survey.
 
 #### 2.2 Key technical details can be found in free text, if captured at all
 
@@ -1617,7 +1632,7 @@ YARD serves as an internal curator-led workflow. While it uses internal system s
 | **Unstructured** | **Platform:** Curator Session Information; **Comparison Target:** Implied "precise" matching; **Reasons:** Comments section for debugging. |
 | **Not Specified** | **Comparison Method** |
 
-# **3\. *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices**
+# *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices {#sec:analysis-omp}
 
 ## Comparison Table: Metadata Standards and Organizational Implementation
 
