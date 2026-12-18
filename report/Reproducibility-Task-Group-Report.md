@@ -264,7 +264,7 @@ The `ComputationalWorkflow` type is intended to document a workflow definition, 
 
 * **Installation** and **execution notes** can be given as free text under the `documentation` property.
 
-### CERIF
+### CERIF {#cerif-survey}
 
 **Version:** 1.6.1\
 **Specification:** <https://github.com/EuroCRIS/CERIF-DataModel>
@@ -932,7 +932,7 @@ Four relevant elements of the report are structured and are linked to the reprod
 
 * **Who** verified computational reproducibility is expressed as `Depositor` (anonymized, identified as, “CCSS Data Archive Staff”).
 
-* **When** the verification took place is expressed as `Distribution Date` in \textsc{YYYY-MM-DD} format.
+* **When** the verification took place is expressed as `Distribution Date` in YYYY-MM-DD format.
 
 * The **comparison unit** used in the verification must be inferred from bibliographic information about the paper:
 
@@ -954,9 +954,9 @@ Elements not included in metadata include the following:
 
   * `Replication package published in Dataverse`
 
-  * The tag, `reproducibility package`
+  * The tag, “`reproducibility package`”
 
-  * “Reproduction Materials,” appearing in the text in the `Description` field
+  * “Reproduction Materials” appearing within the `Description` field
 
 The CCSS R^2^ service also provides suggested code edits to facilitate reproduction.
 
@@ -965,42 +965,57 @@ The CCSS R^2^ service also provides suggested code edits to facilitate reproduct
 **Version:** 1.6.1\
 **Specification:** <https://github.com/EuroCRIS/CERIF-DataModel>
 
-CERIF, as introduced above, does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
+CERIF, as introduced in [@cerif-survey], does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
 
-* The verification itself would be a `cf:Project` with an appropriate set of types (see below).
+* The verification itself would be a `cf:Project` with an appropriate set of types.
+
 * **Who** verified computational reproducibility would be expressed by linking the `cf:Project` to contributors modelled as `cf:Person` (if human) or `cf:OrgUnit` (if corporate).
+
 * **When** the verification took place would be expressed as `cfStartDate` and `cfEndDate` on the `cf:Project`.
+
 * The **comparison target**, **comparison method**, and **result** could all be expressed by classifying the `cf:Project` against suitable schemes containing the controlled vocabulary for the various options.
+
 * The **comparison unit** could be identified as a `cf:ResultProduct` or `cf:Medium`.
+
 * The **reasons** for the result would have to be reported in a text document, modelled either as `cf:Medium` or `cf:ResultPublication`.
-* The best way to associate an **identifier** with the verification attempt would be to report it in a `cf:ResultPublication` with a `cf:FederatedIdentifier` relationship
+
+* The best way to associate a **unique ID** with the verification attempt would be to report it in a `cf:ResultPublication` with a `cf:FederatedIdentifier` relationship.
 
 ### CODECHECK
 
-**Version:** CODECHECK certificate (accessed February 23, 2026\)\
-**Certificate template:** [https\://codecheck.org.uk/guide/templates/CODECHECK\_report\_template.docx](https://codecheck.org.uk/guide/templates/CODECHECK_report_template.docx)
+**Version:** 1.0 – Accessed February 23, 2026\
+**Certificate template:** <https://codecheck.org.uk/guide/templates/CODECHECK_report_template.docx>
 **Configuration specification:** <https://codecheck.org.uk/spec/config/1.0/>
 
-[CODECHECK](https://codecheck.org.uk/) is a community-led initiative that helps verify the computational reproducibility of scientific research. A volunteer known as a codechecker runs the author’s code to reproduce the results of a publication and issues a CODECHECK Certificate that documents what was checked, who did the checking, and what steps were taken. The certificate is published with a DOI on **Zenodo, OSF, or ResearchEquals** and is linked to the original publication via metadata relations on Zenodo. Publishers and repositories are encouraged to link to the certificate from the reproduced work as well; for example, from the article landing page or cover page as in [these proceedings](https://agile-giss.copernicus.org/articles/6/index.html), or from the dataset/code repository with a “Code Works” badge as implemented by [4TU.ResearchData](https://data.4tu.nl/info/about-your-data/codecheck). The project aims to establish CODECHECK procedures with journals and conferences, but also supports institutional checks; for example, information about the process at TU Delft is available in this [paper](https://community.data.4tu.nl/2025/07/09/codecheck-in-practice-how-tu-delft-and-4tu-researchdata-are-making-reproducibility-happen/).
+[CODECHECK](https://codecheck.org.uk/) is a community-led initiative that helps verify the computational reproducibility of scientific research. A volunteer known as a codechecker runs the author’s code to reproduce the results of a publication and issues a CODECHECK Certificate that documents what was checked, who did the checking, and what steps were taken. The certificate is published with a DOI on Zenodo, OSF, or ResearchEquals and is linked to the original publication via metadata relations on Zenodo. Publishers and repositories are encouraged to link to the certificate from the reproduced work as well; for example, from the article landing page or cover page, as can be seen in the online proceedings of the *28th AGILE Conference on Geographic Information Science* [@degbelo2025agile], or from the dataset/code repository with a “Code Works” badge, as implemented by [4TU.ResearchData](https://data.4tu.nl/info/about-your-data/codecheck). The project aims to establish CODECHECK procedures with journals and conferences, but also supports institutional checks; for example, information about the process at TU Delft is provided by @heukelom2025cip.
 
 A CODECHECK Certificate includes the following structured elements.
 
-* **Who** verified computational reproducibility is expressed as `Codechecker(s)` \[author of this report with ORCID\]
-* **When** the verification took place is expressed as `Date of Check` \[YYYY-MM-DD\]
-* The **comparison unit** used in the verification is expressed as information about the paper
-  * `Title` \[of the paper\]
-  * `Authors` \[of the paper, with ORCID if available\]
-  * `Ref. paper` \[reference to the paper, DOI or URL\]
+* **Who** verified computational reproducibility is expressed in the `Codechecker(s)` field as the author of the report with their ORCID.
+
+* **When** the verification took place is expressed as `Date of Check` in YYYY-MM-DD format.
+
+* The **comparison unit** used in the verification is expressed as bibliographic information about the paper:
+
+  * `Title`
+
+  * `Authors`, with ORCID if available
+
+  * `Ref. paper`, containing a reference to the paper, including a DOI or URL.
+
 * **Manifest of files** captures a list of files with a description field to document all files that were recreated as part of the check; in workflows where authors create the initial draft of the codecheck.yml, this list of files informs the codechecker what to consider during the check
-* **Results of the verification** attempt is expressed as `Summary` \[full or partial reproduction\]
-  * More detailed information about the comparison used in the verification can be captured in the notes (unstructured) as verifiers are instructed to list the output files generated by the computation and comment providing a short description.
-* **Unique ID** of the document that certified the verification attempt is expressed as `Ref. certificate` \[reference to this certificate, DOI\]
 
-Free style sections of the certificate allow verifiers to describe which **platform** was used to verify, as well as any **reasons** for any limitations. These elements are expressed in the `CODECHECKER notes`, where verifiers can add notes about `Installation prerequisites and computational environments, Data preparation`, `Running the code`, and `Outputs`. The **comparison method** is not specified but can be added to the notes.
+* The **result of the verification** attempt is expressed in the `Summary`, indicating full or partial reproduction.
 
-The **comparison target** (i.e., either identical or sufficiently similar output) is expressed elsewhere (<https://doi.org/10.12688/f1000research.51738.2>): To ensure “verification of computational results, i.e., checking that code generates the output it claims to create.”
+  * More detailed information about the comparison used in the verification can be captured in the notes (unstructured) as verifiers are instructed to list the output files generated by the computation and provide a short descriptive comment.
 
-The information included in the Certificate PDF is also encoded in machine-readable form in the CODECHECK configuration file, codecheck.yml, stored with the reproduction material or the certificate itself. This information is used to populate the CODECHECK Register at <https://codecheck.org.uk/register/>. The Register features landing pages and metadata (JSON, [Schema.org](http://Schema.org)) for articles, venues, and codecheckers, e.g., <https://codecheck.org.uk/register/certs/2026-001/>, [https\://codecheck.org.uk/register/venues/journals/lifecycle\_journal/](https://codecheck.org.uk/register/venues/journals/lifecycle_journal/) and <https://codecheck.org.uk/register/codecheckers/0009-0005-9240-7370/>.
+* The **Unique ID** of the document that certified the verification attempt is expressed as `Ref. certificate`, containing a reference to the certificate including its DOI.
+
+Free-text sections of the certificate allow verifiers to describe which **platform** was used to verify, as well as any **reasons** for any limitations. These elements are expressed in the `CODECHECKER notes`, where verifiers can add notes about `Installation prerequisites and computational environments, Data preparation`, `Running the code`, and `Outputs`. The **comparison method** is not specified but can be added to the notes.
+
+The **comparison target** is not specified in the certificate but in the stated aim of CODECHECK: To ensure “verification of computational results, i.e., checking that code generates the output it claims to create.” [@nuest.eglen2021cos]
+
+The information included in the Certificate PDF is also encoded in machine-readable form in the CODECHECK configuration file, `codecheck.yml`, stored with the reproduction material or the certificate itself. This information is used to populate the [CODECHECK Register](https://codecheck.org.uk/register/). The Register features landing pages and metadata (JSON, Schema.org) for article certificates, such as [Certificate 2026-001](https://codecheck.org.uk/register/certs/2026-001/) [@grguric.quintero2026c001]; collections of certificates related to articles from a specific venue, such as [Lifecycle Journal](https://codecheck.org.uk/register/venues/journals/lifecycle_journal/); and collections of certificates checked by a given contributor, such as [Yasel Quintero](https://codecheck.org.uk/register/persons/0009-0005-9240-7370/).
 
 The CODECHECK team has created an [R package](https://github.com/codecheckers/codecheck) to assist with conducting a CODECHECK by creating the Certificate as a computational notebook using RMarkdown (a report documenting the CODECHECK, with a configuration file containing the CODECHECK metadata including a manifest of the outputs successfully reproduced).
 

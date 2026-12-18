@@ -197,6 +197,69 @@ references:
     accessed:
       date-parts: [[2026]]
     URL: https://web.archive.org/web/20260807015609/https://www.cascad.tech/what
+  - id: degbelo2025agile
+    type: book
+    editor:
+      - given: Auriol
+        family: Degbelo
+      - given: Serena
+        family: Coetzee
+      - given: Carsten
+        family: Keßler
+      - given: Monika
+        family: Sester
+      - given: Sabine
+        family: Timpf
+      - given: Lars
+        family: Bernard
+    title: "28th AGILE Conference on Geographic Information Science: “Geographic Information Science responding to Global Challenges”"
+    issued:
+      date-parts: [[2025]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: Copernicus
+    URL: https://agile-giss.copernicus.org/articles/6/
+  - id: heukelom2025cip
+    type: webpage
+    author:
+      - given: Cécile
+        non-dropping-particle: van
+        family: Heukelom
+    title: "CODECHECK in practice: how TU Delft and 4TU.ResearchData are making reproducibility happen"
+    issued:
+      date-parts: [[2025, 7, 9]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: 4TU.ResearchData
+    publisher-place: Delft
+    URL: https://community.data.4tu.nl/2025/07/09/codecheck-in-practice-how-tu-delft-and-4tu-researchdata-are-making-reproducibility-happen/
+  - id: nuest.eglen2021cos
+    type: article-journal
+    author:
+      - given: Daniel
+        family: Nüst
+      - given: Stephen J.
+        family: Eglen
+    title: "CODECHECK: an Open Science initiative for the independent execution of computations underlying research articles during peer review to improve reproducibility"
+    issued:
+      date-parts: [[2021, 7, 20]]
+    version: "2"
+    container-title: F1000 Research
+    volume: 10
+    issue: 253
+    DOI: https://doi.org/10.12688/f1000research.51738.2
+  - id: grguric.quintero2026c001
+    type: webpage
+    author:
+      - given: Josip
+        family: Grguric
+      - given: Yasel
+        family: Quintero
+    title: CODECHECK Certificate 2026-001
+    issued:
+      date-parts: [[2026, 3, 3]]
+    publisher: CODECHECK Community on Zenodo
+    DOI: 10.5281/zenodo.18890103
   - id: willis2020tbv
     type: thesis
     author:
