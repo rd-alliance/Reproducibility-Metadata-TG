@@ -109,8 +109,8 @@ $endif$
 }
 \makeatother
 \hyphenation{%
-  dmp-.data-set-.me-thod-ology
-  dmp-.data-set-.data-set\_-is\_-re-used
+  dmp-.da-ta-set-.me-tho-do-lo-gy
+  dmp-.da-ta-set-.da-ta-set\_-is\_-re-used
 }
 \renewcommand{\arraystretch}{1.3}
 

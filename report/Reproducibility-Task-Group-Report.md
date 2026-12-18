@@ -20,6 +20,9 @@ cref: true
 figPrefix:
 - Figure
 - Figures
+secPrefix:
+- section
+- sections
 tblPrefix:
 - Table
 - Tables
@@ -291,7 +294,7 @@ CERIF (Common European Research Information Format) is a data model developed an
 
 It should be noted that at the time of writing a major revision of CERIF is underway.
 
-### CodeMeta
+### CodeMeta {#sec:codemeta-survey}
 
 **Version:** 3.1\
 **Specification:** <https://w3id.org/codemeta>
@@ -631,7 +634,7 @@ The application profile for Software Repository Managers is based on the DataCit
 
 The application profile for ORPs Repository Managers is based on the DataCite Metadata Schema v4.0. The same considerations apply to this profile as apply to the OpenAIRE Guidelines for Software Repository Managers, except that Programming Language is not available.
 
-### PROV
+### PROV {#sec:prov-survey}
 
 **Version:** 2013-04-30\
 **Specification:** <https://www.w3.org/TR/prov-overview/>
@@ -738,7 +741,7 @@ This application profile is an extension to RDA maDMP, produced by the Governmen
 
 RO-Crate is a community-led specification for structured packages for sharing research data. RO-Crate metadata can potentially capture data, methods, protocols, and other outputs and processes surrounding research. A RO-Crate consists of a collection of research data and a JSON file that describes items in the collection.
 
-The schema for the JSON file is an application profile of Schema.org, and includes terms from various Linked Data schemas including the Bioschemas ComputationalWorkflow profile and CodeMeta (see above). Of most relevance to computational reproducibility are the following terms and properties:
+The schema for the JSON file is an application profile of Schema.org, and includes terms from various Linked Data schemas including the Bioschemas ComputationalWorkflow profile and CodeMeta (see [@sec:codemeta-survey]). Of most relevance to computational reproducibility are the following terms and properties:
 
 * The **input** and **output data** could each be modelled as a `FormalParameter`, related to the computation as follows although, as noted above, that entity is intended to represent a set of possible inputs/outputs rather than specific instances.
 
@@ -779,7 +782,7 @@ In addition to those mentioned above, we surveyed several metadata schemes that 
 * **Croissant**\
   **Version:** 1.1\
   **Specification:** <http://mlcommons.org/croissant/1.1>\
-  **Note:** This standard provides mechanisms for documenting how to extract data from various sources into a database, but with the goal of creating it in memory rather than as a resource that can later be compared to a reproduction attempt. It may be extended using PROV (see above) and potentially other Schema.org and Linked Data standards.
+  **Note:** This standard provides mechanisms for documenting how to extract data from various sources into a database, but with the goal of creating it in memory rather than as a resource that can later be compared to a reproduction attempt. It may be extended using PROV (see [@sec:prov-survey]) and potentially other Schema.org and Linked Data standards.
 
 * **Data Use Ontology (DUO)**\
   **Version:** 2021-02-23\
@@ -827,7 +830,7 @@ The following elements are not specified:
 
 * The **comparison target** must be inferred from the following guidance: “The main results of the paper have been obtained in a subsequent study by a person or team other than the authors, using, in part, artifacts provided by the author.... In each case, exact replication or reproduction of results is not required, or even expected. Instead, the results must be in agreement to within a tolerance deemed acceptable for experiments of the given type. In particular, differences in the results should not change the main claims made in the paper.”
 
-### AEA: American Economic Association
+### AEA: American Economic Association {#sec:aea-survey}
 
 **Version:** Commit f076c84, February 20, 2026\
 **Specification:** <https://github.com/AEADataEditor/replication-template>, files `EXTERNAL-REPORT.md` and `REPLICATION.md`
@@ -854,9 +857,7 @@ Structured elements in the report include the following:
 
 Unstructured elements in the report include the following:
 
-* The **comparison unit** used in the verification is expressed as information about the paper a figure, table, or in-text number in the paper
-
-  * `MC number` and `Manuscript Title` \[of the paper\]
+* The **comparison units** used in the verification are identified by a combination of the `MC number` (Manuscript Central number, e.g., AEJPol-2017-0097) and `Manuscript Title` in the title of the report, and free text in the `Tables and Figures` and `In-Text Numbers` sections, the latter referring to statistics and other numerical values quoted in the text of the paper.
 
 * The detailed **results of the verification** attempt are given as free text in the `Findings` section.
 
@@ -864,47 +865,59 @@ The following elements are not specified:
 
 * The **comparison target** is assumed to be identical output.
 
-* **Who** verified computational reproducibility (internal to the system; attributed to Journal "Data Editor" ; individual replicator saved in the system?)
+* **Who** verified computational reproducibility; this information may be kept internal to the system or attributed to the journal “Data Editor”.
 
-* **When** the verification took place (internal to the system; date of the report saved in the system?)
+* **When** the verification took place; this information may be kept internal to the system, or inferred approximately from the date the report was saved.
 
-* **Unique ID**: A report title receives the Manuscript Central number (e.g., AEJPol-2017-0097) ; there is no formal mechanism for publishing/sharing the reviews
+* **Unique ID**: As previously mentioned, the report title includes the Manuscript Central number of the associated paper, but there is no formal mechanism for publishing/sharing the reports themselves.
 
 * **Comparison method** is not specified.
 
 ### Cascad: Certification Agency for Scientific Code & Data
 
-**Version:** version number\
-**Link:** URL of specification
+**Link:** <https://www.cascad.tech/>
 
-cascad (certification agency for scientific code & data) is a non-profit certification agency created by academics with the support of the French National Science Foundation (CNRS) and a consortium of French research institutions, with the goal to provide researchers with an innovative tool allowing them to signal the reproducibility of their research. The cascad reproducibility certification attests that the numerical results (tables and figures) reported in a scientific publication (working paper, published article, and report) can be reproduced using an identifiable set of numerical resources (code and/or data) made available by the authors of this publication. The cascad certification is currently limited to academic and non-academic studies in economics and management; pre-publication certificates can be mailed to journal editors, shared with funders, etc.
+The Certification Agency for Scientific Code and Data (cascad) is a non-profit certification agency created by academics with the support of the French National Science Foundation (CNRS) and a consortium of French research institutions, with the goal to provide researchers with an innovative tool allowing them to signal the reproducibility of their research. Reproducibility certification from cascad attests that the numerical results (tables and figures) reported in a scientific publication (working paper, published article, and report) can be reproduced using an identifiable set of numerical resources (code and/or data) made available by the authors of that publication. At the time of writing, cascad certification is limited to academic and non-academic studies in economics and management; pre-publication certificates can be mailed to journal editors, shared with funders, and so on.
 
-Certificates (downloadable documents) are listed on the [cascad website](https://www.cascad.tech/tables-of-certifications/). Several relevant elements are structured and are extracted from the certificate and displayed (see [example](https://www.cascad.tech/certification/175-algorithmic-pricing-and-liquidity-in-securities-markets/)):
+Certificates may only be downloaded from the dashboard of the user who submitted the publication and research compendium for review. Several relevant elements are structured; these are extracted from the certificate and displayed:
 
-* **When** the verification took place is expressed as `Certification date` (assuming certification date \= verification date)
-* The **comparison unit** used in the verification is expressed as `Title` (Title of the article/paper/scholarly work that is being reproduced)
-* **Results of the verification** attempt is expressed as `Reproducibility Rating` (Five types)
-  * `Reproducibility Rating:RRR` \[Perfectly Reproducible: The results match perfectly\]
-  * `Reproducibility Rating:RR` \[Practically Perfect: The results are very close with negligible differences\]
-  * `Reproducibility Rating:R` \[Minor Discrepancies: Small, non-significant discrepancies are present\]
-  * `Reproducibility Rating:D` \[Potentially Serious Discrepancies: Significant issues were found\]
-  * `Reproducibility Rating:DD` \[Serious Discrepancies: The results could not be reproduced\]
-* **Unique ID** is expressed as `cascad#`
+* **When** the verification took place may be approximately inferred from the `Certification date`.
+
+* The **comparison unit** used in the verification is not precisely specified, but is implied to be the tables or figures of the paper uploaded by the user, the title of which is by convention included in the `Title` of the certification.
+
+* The **result of the verification** attempt is expressed as one of five `Reproducibility Rating` values:
+
+  * `RRR` – Perfectly Reproducible: The results match perfectly
+
+  * `RR` – Practically Perfect: The results are very close with negligible differences
+
+  * `R` – Reproducible: Small, non-significant discrepancies are present
+
+  * `D` – Minor Issues: Significant issues were found
+
+  * `DD` – Major Issues: The results could not be reproduced
+
+* Each certification is assigned a **unique ID** in the `cascad#` field.
+
+In addition to the certification, cascad produces a “Verification Report” or “Execution Report” that follows AEA guidelines (see [@sec:aea-survey]) and includes the following unstructured elements:
+
+* The **platform** for reproducing the results is expressed in the “Verification Report” as free text in section 3, “Verification steps.”
+
+* The **comparison target**  must be inferred from the following guidance [@cascad2026wrc]:
+
+  > What the certification covers
+  >
+  > * All identifiable tables and figures in the paper can be reproduced using an identifiable version of the code and data.
+  > * The code output matches the published results within a defined software environment (versions and packages documented).
+  > * Code and data are checked against the cascad preparation guidelines.
+
+* **Reasons** for any limitations are expressed as free text `Verification Steps` and `Findings`; this is also expressed as free text in the Certification as `Major Concerns` and `Minor Concerns`.
+
+* There is no dedicated field for **comparison method** but there are various places in the Report where such information could be included.
 
 One element is unspecified:
 
-* **Who** verified computational reproducibility is not expressed (cascad is the reviewing and certifying organization, the individual reviewer is anonymous)
-
-In addition to the certification, cascad produces a "Verification Report" (or “Execution Report”) which follows AEA guidelines (see [example](https://www.cascad.tech/download-exec-front/175)) that includes unstructured elements:
-
-* The **platform** for reproducing the results is expressed in the "verification Report" free text in section 3\. "Verification steps."
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is expressed elsewhere: “A cascad reproducibility certificate:
-  * Guarantees that some (or all) tables and figures reported in an identifiable version of a scientific publication can be reproduced with an identifiable version of a set of numerical resources (code and data) made available by the authors of this publication.
-  * Guarantees that the matching observed between the numerical results produced by the code and those reported in the publication can be obtained within a software environment (version, packages, etc).
-  * Guarantees that code and data have been controlled with respect to the compliance of the reproducibility guidelines of our agency.
-  * Allows journal’s code and data archives to effectively support the publication of reproducible research.
-* **Reasons** for any limitations are expressed as `Verification Steps` and `Findings` (free text); this is also expressed in the Certification as `Major Concerns` and `Minor Concerns` (free text).
-* **Comparison method** is not expressed but could be added to the Report.
+* **Who** verified computational reproducibility is not expressed: cascad is the reviewing and certifying organization, the individual reviewer is anonymous.
 
 ### CCSS R2: Cornell Center for Social Science Results Reproduction
 

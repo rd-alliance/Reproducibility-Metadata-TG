@@ -187,6 +187,16 @@ references:
       date-parts: [[2026, 2, 20]]
     version: "7842fbc"
     URL: https://labordynamicsinstitute.github.io/ldilab-manual/
+  - id: cascad2026wrc
+    type: webpage
+    author:
+      - literal: cascad
+    title: What is a reproducibility certification?
+    issued:
+      date-parts: [[2026]]
+    accessed:
+      date-parts: [[2026]]
+    URL: https://web.archive.org/web/20260807015609/https://www.cascad.tech/what
   - id: willis2020tbv
     type: thesis
     author:
