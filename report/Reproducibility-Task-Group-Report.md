@@ -1729,55 +1729,62 @@ YARD serves as an internal curator-led workflow. While it uses internal system s
 
 \bgroup\footnotesize
 
-: Metadata standards and organizational implementation (part 1). Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified
+: Metadata standards and organizational implementation (part 1). Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified.
 
-| Organization/Standard | When | Who | Platform | Comparison Unit | Comparison Target | Comparison Method | Results | Reasons for Limitations | Unique ID |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| **ACM** | \[--\] | \[--\] | \[--\] | \[S\] `Title` | \[U\] "agreement within a tolerance" | \[--\] | \[S\] `Badges` (e.g., `Results Reproduced v1.1`) | \[--\] | \[S\] `DOI` |
-| **AEA** | \[--\] | \[--\] | \[S\] `Computing Environment of the Replicator` | \[U\] `MC number`, `Manuscript Title` | \[S\] `Classification` | \[--\] | \[S\] `Classification` (e.g., `full replication`) | \[S\] `Reason for incomplete reproducibility` | \[U\] `Manuscript Central number` |
-| **cascad** | \[S\] `Certification date` | \[--\] | \[U\] `Verification steps` | \[S\] `Title` | \[U\] "matching observed" | \[--\] | \[S\] `Reproducibility Rating` (e.g., `RRR`) | \[U\] `Major Concerns` | \[S\] `cascad#` |
-| **CCSS R2** | \[S\] `Distribution Date` | \[S\] `Depositor` (`CCSS Data Archive Staff`) | \[--\] | \[S\] `Title`, `Authors`, `Related Publication` | \[U\] "Reproduces output precisely" | \[--\] | \[S\] {Replication package published} | \[--\] | \[S\] `Persistent Identifier` (`DOI`) |
-| **CERIF** | \[S\] `cfStartDate` and `cfEndDate` on the `cf:Project` | \[S\] `cf:Person` or `cf:OrgUnit` | \[--\] | \[S\] `cf:ResultProduct` or `cf:Medium`.  | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[U\] Related text document modelled as `cf:Medium` or `cf:ResultPublication` | `[S] cf:ResultPublication` with a `cf:FederatedIdentifier` relationship |
-| **CODECHECK** | \[S\] `Date of Check` | \[S\] `Codechecker(s)` (with `ORCID`) | \[U\] `Installation prerequisites` | \[S\] `Title`, `Ref. paper` | \[U\] "generates the output it claims" | \[U\] "notes" | \[S\] `Summary` (full/partial) | \[U\] `CODECHECKER notes` | \[S\] `Ref. certificate` (`DOI`) |
-| **DDI Lifecycle** | \[S\] `<Date>` | \[S\] `<AgentOrganizationReference>` | \[U\] `<Description>` | \[S\] `<Relationship>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[S\] `<ID>` |
-| **Ecology and Evolution** | \[S\] `Date of review` | \[S\] Anonymous checkbox | \[U\] `Operating system used` | \[U\] "unstructured free text box" | \[S\] "Reproducibility" checklist | \[--\] | \[S\] 7 attribute checkboxes | \[U\] `Comment` | \[--\] |
-| **I4R** | \[--\] | \[S\] `replicator_team` | \[S\] `o_a_prog_lang_*` | \[U\] "hypothesis" | \[S\] `perfect_reproduction` | \[--\] | \[S\] `computational_reproduction` | \[U\] `why_not_perfect_reproduction` | \[S\] {Meta Database listing} |
-| **PROV / ProvONE** | \[S\] `prov:startedAtTime` | \[S\] `prov:wasAssociatedWith` | \[--\] | \[S\] `prov:generated` | \[--\] | \[--\] | \[S\] `provone:Execution` | \[--\] | \[S\] `prov:Activity` |
-| **SSRP** | \[S\] `Date Submitted` | \[S\] `Reproducer` | \[--\] | \[S\] `Display items` | \[U\] "ability to reproduce" | \[U\] "subjective view" | \[S\] Average score (`L1–L10`) | \[U\] `Assessment` open text | \[S\] `DOI` |
-| **World Bank** | \[U\] `Date` | \[U\] `Your Name` | \[U\] `Reproduction Environment` | \[U\] `Exhibits in published paper` | \[U\] `Main findings` options | \[--\] | \[S\] `Reproducibility status` | \[U\] "report notes" | \[S\] `DOI`, `Reference ID` |
-| **YARD** | \[S\] `Date` | \[S\] `Curator Name` | \[U\] `Curator Session Information` | \[S\] `Title` | \[U\] `Confirm code replicates` | \[U\] "Author Report" | \[S\] `Confirm code executes` | \[U\] `Comments` | \[S\] `Record ID` |
+| Organization / Standard | When | Who | Platform |
+| :---- | :---- | :---- | :---- |
+| **ACM** | \[--\] | \[--\] | \[--\] |
+| **AEA** | \[--\] | \[--\] | \[S\] `Computing Environment of the Replicator` |
+| **cascad** | \[S\] `Certification date` | \[--\] | \[U\] `Verification steps` |
+| **CCSS R2** | \[S\] `Distribution Date` | \[S\] `Depositor` (`CCSS Data Archive Staff`) | \[--\] |
+| **CERIF** | \[S\] `cfStartDate` and `cfEndDate` on the `cf:Project` | \[S\] `cf:Person` or `cf:OrgUnit` | \[--\] |
+| **CODECHECK** | \[S\] `Date of Check` | \[S\] `Codechecker(s)` (with `ORCID`) | \[U\] `Installation prerequisites` |
+| **DDI Lifecycle** | \[S\] `<Date>` | \[S\] `<Agent​Organization​Reference>` | \[U\] `<Description>` |
+| **Ecology and Evolution** | \[S\] `Date of review` | \[S\] Anonymous checkbox | \[U\] `Operating system used` |
+| **I4R** | \[--\] | \[S\] `replicator_team` | \[S\] `o_a_prog_lang_*` |
+| **PROV / ProvONE** | \[S\] `prov:started​At​Time` | \[S\] `prov:was​Associated​With` | \[--\] |
+| **SSRP** | \[S\] `Date Submitted` | \[S\] `Reproducer` | \[--\] |
+| **World Bank** | \[U\] `Date` | \[U\] `Your Name` | \[U\] `Reproduction Environment` |
+| **YARD** | \[S\] `Date` | \[S\] `Curator Name` | \[U\] `Curator Session Information` |
 
-Legend:
-\[S\] Structured ; \[U\] Unstructured ; \[--\] Not specified
+\newpage
+: Metadata standards and organizational implementation (part 2). Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified.
 
-# 4\. Spreadsheet
+| Organization / Standard | Comparison Unit | Comparison Target | Comparison Method |
+| :---- | :---- | :---- | :---- |
+| **ACM** | \[S\] `Title` | \[U\] "agreement within a tolerance" | \[--\] |
+| **AEA** | \[U\] `MC number`, `Manuscript Title` | \[S\] `Classification` | \[--\] |
+| **cascad** | \[S\] `Title` | \[U\] "matching observed" | \[--\] |
+| **CCSS R2** | \[S\] `Title`, `Authors`, `Related Publication` | \[U\] "Reproduces output precisely" | \[--\] |
+| **CERIF** | \[S\] `cf:Result​Product` or `cf:Medium`.  | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes |
+| **CODECHECK** | \[S\] `Title`, `Ref. paper` | \[U\] "generates the output it claims" | \[U\] "notes" |
+| **DDI Lifecycle** | \[S\] `<Relationship>` | \[U\] `<Description>` | \[U\] `<Description>` |
+| **Ecology and Evolution** | \[U\] "unstructured free text box" | \[S\] "Reproducibility" checklist | \[--\] |
+| **I4R** | \[U\] "hypothesis" | \[S\] `perfect​_​reproduction` | \[--\] |
+| **PROV / ProvONE** | \[S\] `prov:generated` | \[--\] | \[--\] |
+| **SSRP** | \[S\] `Display items` | \[U\] "ability to reproduce" | \[U\] "subjective view" |
+| **World Bank** | \[U\] `Exhibits in published paper` | \[U\] `Main findings` options | \[--\] |
+| **YARD** | \[S\] `Title` | \[U\] `Confirm code replicates` | \[U\] "Author Report" |
 
-[Link](https://docs.google.com/spreadsheets/d/1WKKfsjiGb1NwEJ1K6flDxzOb8AMVZdHK11yvsVEovxs/edit?gid=234617536#gid=234617536) or copy & paste?
+\newpage
+: Metadata standards and organizational implementation (part 3). Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified.
 
-# 5\. Additional Evaluations
+| Organization / Standard | Results | Reasons for Limitations | Unique ID |
+| :---- | :---- | :---- | :---- |
+| **ACM** | \[S\] `Badges` (e.g., `Results Reproduced v1.1`) | \[--\] | \[S\] `DOI` |
+| **AEA** | \[S\] `Classification` (e.g., `full replication`) | \[S\] `Reason for incomplete reproducibility` | \[U\] `Manuscript Central number` |
+| **cascad** | \[S\] `Reproducibility Rating` (e.g., `RRR`) | \[U\] `Major Concerns` | \[S\] `cascad#` |
+| **CCSS R2** | \[S\] {Replication package published} | \[--\] | \[S\] `Persistent Identifier` (`DOI`) |
+| **CERIF** | \[S\] Classify  `cf:Project` against suitable schemes | \[U\] Related text document modelled as `cf:Medium` or `cf:Result​Publication` | `[S] cf:Result​Publication` with a `cf:Federated​Identifier` relationship |
+| **CODECHECK** | \[S\] `Summary` (full/partial) | \[U\] `CODECHECKER notes` | \[S\] `Ref. certificate` (`DOI`) |
+| **DDI Lifecycle** | \[U\] `<Description>` | \[U\] `<Description>` | \[S\] `<ID>` |
+| **Ecology and Evolution** | \[S\] 7 attribute checkboxes | \[U\] `Comment` | \[--\] |
+| **I4R** | \[S\] `computational​_​reproduction` | \[U\] `why​_​not​_​perfect​_​reproduction` | \[S\] {Meta Database listing} |
+| **PROV / ProvONE** | \[S\] `provone:​Execution` | \[--\] | \[S\] `prov:Activity` |
+| **SSRP** | \[S\] Average score (`L1–L10`) | \[U\] `Assessment` open text | \[S\] `DOI` |
+| **World Bank** | \[S\] `Reproducibility status` | \[U\] "report notes" | \[S\] `DOI`, `Reference ID` |
+| **YARD** | \[S\] `Confirm code executes` | \[U\] `Comments` | \[S\] `Record ID` |
 
-Additional schemas, standards, frameworks, and guides evaluated:
+\egroup
 
-## Dataverse Repository
 
-**Version:** v6.9
-**Specification:** <https://guides.dataverse.org/en/latest/versions.html>
-
-The [Dataverse Project](https://dataverse.org/best-practices/replication-dataset) helps researchers fulfill the requirement to share data and code in a public repository by supporting the deposit of replication datasets, making this special type of data easily discoverable for other researchers to reuse and verify that a study can be replicated without having to contact the study's authors.
-
-Dataverse does not provide dedicated metadata elements or a formal mechanism for publishing/sharing the results of computational reproducibility verification attempts. However, some journals using Dataverse for data and code associated with published manuscripts have used the `Note` element to indicate verification. For example, [this record](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/PZCXQZ) in the American Political Science Review Dataverse, which uses `Notes` to express the **Results of the verification** attempt and the **comparison target**. Each deposit is linked to a `Related Publication` and receives a `DOI` which, if a verification attempt was conducted, might stand in as a **Unique ID** of and **comparison unit** for the verification. Unspecified elements include **When**, **Who**, **Platform**, **Comparison method** and **Reasons**.
-
-Note that some journals require that replication packages be deposited in dedicated dataverses. Journal policies vary as to the extent of review and verification of these materials. For a number of years, the Odum Institute provided third party verifying services to two journals and deposited the replication packages in the journal dataverse as part of the publication process. Odum included a README file to the replication package with additional information about the data, code, computational environment and other requirements in (see [example](https://doi.org/10.7910/DVN/SZ9YXZ)). The Odum institute also produced an internal report (see [example](https://www.dropbox.com/scl/fi/21os81sd08qm948gc2gxh/Manuscript-_Verification_Report_Template.docx)) that provided additional information about the verification attempt.
-
-## TOP: Transparency and Openness Promotion Guidelines
-
-**Version:** v.2
-**Specification:** [https\://doi.org/10.31222/osf.io/nmfs6\_v2](https://doi.org/10.31222/osf.io/nmfs6_v2)
-
-The Transparency and Openness Promotion Guidelines ([TOP](https://www.cos.io/initiatives/top-guidelines)) Guidelines is a policy framework for advancing open science practices developed by the Center for Open Science (COS). [Journals](https://osf.io/kgnva/files/y2rr6) subscribing to TOP guidance express their support for these practices that are intended to increase the verifiability of empirical research claims.
-
-Specifically, the TOP guidelines include a relevant “Verification Practice”: `Computational Transparency`, defined as “A party independent from the researchers verified that reported results reproduce using the same data and following the same computational procedures. To verify, the independent party can check that they obtain the same results using data and code deposited in a trusted repository.” This guideline indirectly indicates the **Results of the verification** attempt and the **comparison target**.
-
-Since COS does not provide a systematic or formal mechanism for publishing/sharing the assessment of journal enforcement of these guidelines, it is up to the journals to implement and signal compliance. It might be assumed that papers published in a TOP signatory journal have passed some level of reproducibility check, in which case the element **comparison unit** used in the verification is expressed as the publication of the paper. This is highly dependent on journal policy and any protocol and expression or description of the verification result needs to be checked per journal.
-
-Unspecified elements include, **When**, **Who**, **Platform**, **Comparison method**, **Reasons**, and **Unique ID**.

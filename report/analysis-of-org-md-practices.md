@@ -1,0 +1,19 @@
+# *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices {#sec:analysis-omp}
+
+: Metadata standards and organizational implementation. Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified.
+
+| Organization/Standard | When | Who | Platform | Comparison Unit | Comparison Target | Comparison Method | Results | Reasons for Limitations | Unique ID |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| **ACM** | \[--\] | \[--\] | \[--\] | \[S\] `Title` | \[U\] "agreement within a tolerance" | \[--\] | \[S\] `Badges` (e.g., `Results Reproduced v1.1`) | \[--\] | \[S\] `DOI` |
+| **AEA** | \[--\] | \[--\] | \[S\] `Computing Environment of the Replicator` | \[U\] `MC number`, `Manuscript Title` | \[S\] `Classification` | \[--\] | \[S\] `Classification` (e.g., `full replication`) | \[S\] `Reason for incomplete reproducibility` | \[U\] `Manuscript Central number` |
+| **cascad** | \[S\] `Certification date` | \[--\] | \[U\] `Verification steps` | \[S\] `Title` | \[U\] "matching observed" | \[--\] | \[S\] `Reproducibility Rating` (e.g., `RRR`) | \[U\] `Major Concerns` | \[S\] `cascad#` |
+| **CCSS R2** | \[S\] `Distribution Date` | \[S\] `Depositor` (`CCSS Data Archive Staff`) | \[--\] | \[S\] `Title`, `Authors`, `Related Publication` | \[U\] "Reproduces output precisely" | \[--\] | \[S\] {Replication package published} | \[--\] | \[S\] `Persistent Identifier` (`DOI`) |
+| **CERIF** | \[S\] `cfStartDate` and `cfEndDate` on the `cf:Project` | \[S\] `cf:Person` or `cf:OrgUnit` | \[--\] | \[S\] `cf:ResultProduct` or `cf:Medium`.  | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[U\] Related text document modelled as `cf:Medium` or `cf:ResultPublication` | `[S] cf:ResultPublication` with a `cf:FederatedIdentifier` relationship |
+| **CODECHECK** | \[S\] `Date of Check` | \[S\] `Codechecker(s)` (with `ORCID`) | \[U\] `Installation prerequisites` | \[S\] `Title`, `Ref. paper` | \[U\] "generates the output it claims" | \[U\] "notes" | \[S\] `Summary` (full/partial) | \[U\] `CODECHECKER notes` | \[S\] `Ref. certificate` (`DOI`) |
+| **DDI Lifecycle** | \[S\] `<Date>` | \[S\] `<AgentOrganizationReference>` | \[U\] `<Description>` | \[S\] `<Relationship>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[S\] `<ID>` |
+| **Ecology and Evolution** | \[S\] `Date of review` | \[S\] Anonymous checkbox | \[U\] `Operating system used` | \[U\] "unstructured free text box" | \[S\] "Reproducibility" checklist | \[--\] | \[S\] 7 attribute checkboxes | \[U\] `Comment` | \[--\] |
+| **I4R** | \[--\] | \[S\] `replicator_team` | \[S\] `o_a_prog_lang_*` | \[U\] "hypothesis" | \[S\] `perfect_reproduction` | \[--\] | \[S\] `computational_reproduction` | \[U\] `why_not_perfect_reproduction` | \[S\] {Meta Database listing} |
+| **PROV / ProvONE** | \[S\] `prov:startedAtTime` | \[S\] `prov:wasAssociatedWith` | \[--\] | \[S\] `prov:generated` | \[--\] | \[--\] | \[S\] `provone:Execution` | \[--\] | \[S\] `prov:Activity` |
+| **SSRP** | \[S\] `Date Submitted` | \[S\] `Reproducer` | \[--\] | \[S\] `Display items` | \[U\] "ability to reproduce" | \[U\] "subjective view" | \[S\] Average score (`L1–L10`) | \[U\] `Assessment` open text | \[S\] `DOI` |
+| **World Bank** | \[U\] `Date` | \[U\] `Your Name` | \[U\] `Reproduction Environment` | \[U\] `Exhibits in published paper` | \[U\] `Main findings` options | \[--\] | \[S\] `Reproducibility status` | \[U\] "report notes" | \[S\] `DOI`, `Reference ID` |
+| **YARD** | \[S\] `Date` | \[S\] `Curator Name` | \[U\] `Curator Session Information` | \[S\] `Title` | \[U\] `Confirm code replicates` | \[U\] "Author Report" | \[S\] `Confirm code executes` | \[U\] `Comments` | \[S\] `Record ID` |

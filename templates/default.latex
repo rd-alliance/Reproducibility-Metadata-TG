@@ -125,7 +125,7 @@ $endif$
 % Spacing between table rows
 \renewcommand{\arraystretch}{1.3}
 % Fixes for overfull hboxes
-\hyphenation{me-tho-do-lo-gy}
+\hyphenation{me-tho-do-lo-gy ma-nu-scr-ipt}
 
 \begin{document}
 $if(has-frontmatter)$
