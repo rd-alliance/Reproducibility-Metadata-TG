@@ -1070,9 +1070,9 @@ Unstructured elements include:
 ### I4R Computational Reproducibility Meta Dataset
 
 **Version:** 2024-08-02\
-**Specification:** <https://docs.google.com/document/d/19-getI09dkJG9l0OD5e9hsATzCRqhY3AXxiDC6kfQ4U>
+**Specification:** <https://bit.ly/3XT5fIu>
 
-The [Institute for Replication (I4R)](https://i4replication.org/) [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w/edit?gid=1253362503#gid=1253362503) records attempts to reproduce computational results reported in published research papers. The dataset arose from work conducted by @brodeur.etal2024mrr and captures whether a study results can be reproduced using the original code and data with minimal adjustments such as installing packages or modifying file paths. The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
+The [Institute for Replication (I4R)](https://i4replication.org/) [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w) records attempts to reproduce computational results reported in published research papers. The dataset arose from work conducted by @brodeur.etal2024mrr and captures whether a study results can be reproduced using the original code and data with minimal adjustments such as installing packages or modifying file paths. The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
 
 The following elements are encoded in the I4R Meta Database:
 
@@ -1080,11 +1080,11 @@ The following elements are encoded in the I4R Meta Database:
 
   - Confirmation of computational reproducibility is expressed as `computational_reproduction` with a binary variable where 1 \= reproducible, 0 \= not reproducible.
 
-  - `perfect_reproduction` is a Boolean value indicating whether results were reproduced exactly (an expression of **comparison target**, i.e., identical).
+  - `perfect_reproduction` is a multiple-choice value (“Yes” or “No”) indicating whether results were reproduced exactly (an expression of **comparison target**, i.e., identical).
 
-  - If reproduction is not perfect then `not\_perfect\_reproduction` equals 1.
+  - `not_perfect_reproduction` expresses the same information but as a binary value with the opposite sense, i.e., 1 \= not exact, 0 \= exact. 
 
-  - The `why\_not \_perfect\_reproduction` field provides a textual explanation of the issues encountered.
+  - The `why_not_perfect_reproduction` field provides a textual explanation of the issues encountered.
 
 - **Who verified** the computational reproducibility is expressed as `replicator_team` and identifies the team responsible for the reproduction attempt/process. Replicator identities are not captured with persistent identifiers such as ORCID for reasons of anonymity.
 
@@ -1130,42 +1130,49 @@ ProvONE, as an extension to PROV, can be used in exactly the same way to model a
 
 ### SSRP: Social Science Reproducibility Platform
 
-**Version:** Not specified\
-**Specification:** [https\://www\.socialsciencereproduction.org/about](https://www.socialsciencereproduction.org/about)
+**Version:** Accessed May 5, 2026\
+**Link:** <https://www.socialsciencereproduction.org/>
 
-SSRP is an openly licensed platform that facilitates the sourcing, cataloging, and review of attempts to verify and improve the computational reproducibility of social science research. Reproducers analyze individual claims and their associated display items (and can take concrete steps to improve their reproducibility). The SSRP was developed as part of the Accelerating Computational Reproducibility in Economics ([ACRE](http://bitss.org/ecosystem/acre/)) project led by the Berkeley Initiative for Transparency in the Social Sciences ([BITSS](https://www.bitss.org/)) in collaboration with the [AEA Data Editor](https://aeadataeditor.github.io/).
+SSRP is an openly licensed platform that facilitates the sourcing, cataloging, and review of attempts to verify and improve the computational reproducibility of social science research. Reproducers analyze individual claims and their associated display items (and can take concrete steps to improve their reproducibility). The SSRP was developed as part of the [Accelerating Computational Reproducibility in Economics (ACRE)](http://bitss.org/ecosystem/acre/) project led by the [Berkeley Initiative for Transparency in the Social Sciences (BITSS)](https://www.bitss.org/) in collaboration with the [AEA Data Editor](https://aeadataeditor.github.io/) (see [@sec:aea-survey]).
 
-Each “reproduction” (computational reproducibility verification attempt) is described in a report (see report [instructions](https://bitss.github.io/ACRE/assessment.html)). Reproduction reports (i.e., verification attempts) are [listed](https://www.socialsciencereproduction.org/reproductions/search?page=1&query=) on the SSRP platform. Reproducibility Scores are assigned to each verification attempt, and overall metrics are available via the “[Reproducibility Dashboard](https://www.socialsciencereproduction.org/metrics).”
+Each computational reproducibility verification attempt is described in a report [@bitss2020acre, chap\. 3]. Reproduction reports (i.e., verification attempts) are listed on the SSRP platform. Reproducibility Scores are assigned to each verification attempt, and overall metrics are available via the “[Reproducibility Dashboard](https://www.socialsciencereproduction.org/metrics).”
 
 Reports are presented on the platform and include the following structured elements.
 
-* **Who** verified computational reproducibility is expressed as `Reproducer` \[name and email ; may be anonymous\]
-* **When** the verification took place is expressed as `Date created` and `Date Submitted` \[Month DD YYYY\]
-* A **Unique ID** of the verification attempt is expressed as `DOI`
-* The **comparison unit** used in the verification is expressed as `Original reproduction package`, which indicates the URL of the original data and code deposited in a repository
-  * Reproducers select and declare which `claims` (also referred to as “Display items”) they are reproducing (i.e., specific estimate(s) to reproduce)
-* The **Results of the verification** attempt is expressed in the element describing the `average reproducibility score`  \[Levels of computational reproducibility (L1-L10) where 1 represents that, under the current circumstances, reproducers cannot access any reproduction package. At level 10, the reproducer can access all of the necessary materials to faithfully reproduce the target display item from the raw data.\]
+* **Who** verified computational reproducibility is expressed as `Reproducer`, structured as name and email, though they may remain anonymous.
 
-Unstructured elements include,
+* **When** the verification took place is expressed as `Date created` and `Date Submitted` in the form Month DD YYYY.
 
-* **Comparison method** is expressed as an open text field in response to the question: `In your subjective view, is the output produced by this process the same as in the display item from the paper?`'
-* **Reasons** for any limitations is expressed as an open text field in several items under `Assessment` (including, Master script, Assess reproducibility of display items, and Record and/or propose ways to improve the reproducibility of individual display items and/or the overall paper).
+* A **Unique ID** of the verification attempt is expressed as `DOI`.
 
-Elements not included
+* The **comparison unit** used in the verification is expressed as `Original reproduction package`, which indicates the URL of the original data and code deposited in a repository. Reproducers select and declare which `claims` (also referred to as “Display items”) they are reproducing (i.e., specific estimate(s) to reproduce)
 
-* The **comparison target** is explained elsewhere: Computational reproducibility is the ability to reproduce the results, tables, and other figures found in research articles using the data, code, and materials made available by the authors.
+* The **result of the verification** attempt is expressed in the element describing the `average reproducibility score`. The value must be one of the levels of computational reproducibility (L1-L10): L1 means that, under the current circumstances, reproducers cannot access any reproduction package, while L10 means the reproducer can access all of the necessary materials to faithfully reproduce the target display item from the raw data.
+
+Unstructured elements include the following:
+
+* The **comparison method** is expressed as an open text field in response to the question: “In your subjective view, is the output produced by this process the same as in the display item from the paper?”
+
+* **Reasons** for any limitations are expressed in open text fields in several items under `Assessment` (including, Master script, Assess reproducibility of display items, and Record and/or propose ways to improve the reproducibility of individual display items and/or the overall paper).
+
+The following elements are not included:
+
+* The **comparison target** must be inferred from the following definition found in the [site description](https://www.socialsciencereproduction.org/about): “Computational reproducibility is the ability to reproduce the results, tables, and other figures found in research articles using the data, code, and materials made available by the authors.”
+
 * Description of the **platform** for reproducing the results is not included in the report.
 
 ### World Bank
 
-**Version:** Reproducibility Report Template (accessed February 23, 2026\)\
-**Link:** [https\://www\.overleaf.com/project/6554e2afa4981698545f181c](https://www.overleaf.com/project/6554e2afa4981698545f181c)
+**Version:** Accessed February 23, 2026\
+**Link:** <https://reproducibility.worldbank.org/>
 
-The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 (<https://doi.org/10.1162/99608f92.21328ce3>). Authors submit a reproducibility package to the **World Bank's Reproducible Research Repository** ([RRR](https://reproducibility.worldbank.org/home)) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a "Reproducibility Certificate", see [example](https://reproducibility.worldbank.org/metadata/export/7/json).
+The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 [@jones2024irr]. Authors submit a reproducibility package to the World Bank's Reproducible Research Repository (RRR) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a “Reproducibility Certificate” available in PDF or JSON format.[^WB1]
+
+[^WB1]: For example, @kraay.etal2023nds have a PDF certificate at <https://reproducibility.worldbank.org/catalog/7/download/101> and JSON metadata at <https://reproducibility.worldbank.org/metadata/export/7/json>
 
 Two relevant elements of the report are structured and are linked to the reproducibility package deposit in the World Bank’s RRR:
 
-* **Results of the verification** attempt is expressed as `Reproducibility status` \[reproduced, does not reproduce\]
+* The **result of the verification** attempt is expressed as `Reproducibility status`, either “reproduced” or “does not reproduce.”
   * `Reproducibility status:note` (free text, e.g., “The package contains all code and data needed to reproduce all findings in the report”)
   * Status is also expressed as a tag, e.g., “Fully Reproducible”
   * How to reproduce is expressed as `reproduction_instructions` (free text)

@@ -304,17 +304,62 @@ references:
       - given: Alexandra
         non-dropping-particle: de
         family: Gendre
-      - given: Yannick
-        family: Dupraz
-      - literal: others
+      - literal: ...
       - given: Yaolang
         family: Zhong
     title: "Mass Reproducibility and Replicability: A New Hope"
+    issued:
+      date-parts: [[2024]]
     collection-title: I4R Discussion Paper
     number: 107
     publisher: Institute for Replication
     publisher-place: Essen, Germany
     URL: https://hdl.handle.net/10419/289437
+  - id: bitss2020acre
+    type: report
+    author:
+      - literal: Berkeley Initiative for Transparency in the Social Sciences
+    title: Guide for Advancing Computational Reproducibility in the Social Sciences
+    issued:
+      date-parts: [[2020]]
+    accessed:
+      date-parts: [[2026]]
+    URL: https://bitss.github.io/ACRE/
+  - id: jones2024irr
+    type: article-journal
+    author:
+      - given: Maria
+        family: Jones
+    title: Introducing Reproducible Research Standards at the World Bank
+    issued:
+      date-parts: [[2024, 10, 30]]
+    container-title: Harvard Data Science Review
+    volume: 6
+    issue: 4
+    DOI: 10.1162/99608f92.21328ce3
+  - id: kraay.etal2023nds
+    type: webpage
+    author:
+      - given: Aart
+        family: Kraay
+      - given: Christoph
+        family: Lakner
+      - given: Berk
+        family: Özler
+      - given: Benoit
+        family: Decerf
+      - given: Dean
+        family: Jolliffe
+      - given: Olivier
+        family: Sterck
+      - given: Nishant
+        family: Yonzan
+    title: Reproducibility package for A New Distribution Sensitive Index for Measuring Welfare, Poverty, and Inequality
+    issued:
+      date-parts: [[2023, 6, 23]]
+    collection-title: World Bank Policy Research Working Papers
+    publisher: World Bank
+    DOI: 10.60572/szbc-9p29
   - id: willis2020tbv
     type: thesis
     author:
