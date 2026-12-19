@@ -9,7 +9,6 @@ lang: en-US
 mainfont: Roboto
 monofont: Roboto Mono
 monofontoptions:
-- HyphenChar=-
 - FakeStretch=0.9
 fontsize: 12pt
 geometry:
@@ -1163,39 +1162,46 @@ The following elements are not included:
 
 ### World Bank
 
-**Version:** Accessed February 23, 2026\
-**Link:** <https://reproducibility.worldbank.org/>
+**Version:** Accessed May 5, 2026\
+**Specification:** <https://github.com/worldbank/wb-reproducible-research-repository/>, directory `resources/reproducibility_report_template` and file `resources/rrr_metadata_template.json`
 
-The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 [@jones2024irr]. Authors submit a reproducibility package to the World Bank's Reproducible Research Repository (RRR) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a “Reproducibility Certificate” available in PDF or JSON format.[^WB1]
+The reproducible research initiative at the World Bank builds on foundational work by the World Bank’s Development Impact Department (DIME), which has required internal reproducibility verification since 2019 [@jones2024irr]. Authors submit a reproducibility package to the World Bank's [Reproducible Research Repository (RRR)](https://reproducibility.worldbank.org/) and can request a reproducibility verification from the Policy Research Working Papers (PRWP). Verified packages are published in the World Bank RRR with a “Reproducibility Certificate” available in PDF and a metadata record in JSON format.[^WB1]
 
 [^WB1]: For example, @kraay.etal2023nds have a PDF certificate at <https://reproducibility.worldbank.org/catalog/7/download/101> and JSON metadata at <https://reproducibility.worldbank.org/metadata/export/7/json>
 
-Two relevant elements of the report are structured and are linked to the reproducibility package deposit in the World Bank’s RRR:
+The Reproducibility Report template includes the following elements as free text unless otherwise noted:
 
-* The **result of the verification** attempt is expressed as `Reproducibility status`, either “reproduced” or “does not reproduce.”
-  * `Reproducibility status:note` (free text, e.g., “The package contains all code and data needed to reproduce all findings in the report”)
-  * Status is also expressed as a tag, e.g., “Fully Reproducible”
-  * How to reproduce is expressed as `reproduction_instructions` (free text)
-  * More detailed information about the comparison used in the verification, **comparison method** and any **reasons**, can be captured in the report (unstructured)
-* **Unique ID** of the document that certified the verification attempt is expressed as `DOI` and as `Reference ID`
-
-An internal Reproducibility Report includes the following unstructured elements:
+* The **unique ID** of the report (e.g., “RR_BRA_2025_508”) is expressed as a `Subtitle`.[^WB2]
 
 * **Who** verified computational reproducibility is expressed as `Your Name`.
-* **When** the verification took place is expressed as `Date`
-* The **platform** for reproducing the results is expressed as `Reproduction Environment` under `Reproducibility`
-  * The section includes two other elements: `Technology Requirements` and `Reproduction Instructions`
-* The **comparison unit** used in the verification is expressed as `Exhibits in published paper`
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is expressed as an option under `Main findings` \["The output demonstrates consistent stability across multiple runs. Specifically, executing the code two times consecutively yielded identical results.”\]
-* **Comparison Method** is not specified but can be added to the Report.
 
-In addition to the Reproducibility Report, the team also developed guidance on how to verify computational reproducibility, including a protocol and a tool to structure the verification workflow:
+* **When** the verification took place is expressed as `Date`.
 
-Reproducibility package checklist [https\://github.com/worldbank/wb-reproducible-research-repository/blob/main/reproducibility\_package\_checklist.md](https://github.com/worldbank/wb-reproducible-research-repository/blob/main/reproducibility_package_checklist.md)
+* The **platform** for reproducing the results is described under `Reproduction Environment`; this should include computation, software, memory, runtime, and storage requirements. The second item under `Main Findings` is a list headed, “The code was successfully executed on a new computer after,” for describing how the environment was prepared.
 
-The dataset comparison and reproducibility verification tool [https\://github.com/worldbank/wb-reproducible-research-repository/tree/main/resources/compare\_datasets](https://github.com/worldbank/wb-reproducible-research-repository/tree/main/resources/compare_datasets)
+* The **comparison units** used in the verification and the **results of the verification** are listed in standardized form under `List of Exhibits`. There are separate lists for results relating to the main paper and annexes. Each entry consists of a locator (e.g., “Figure 1.2”), a color-coded multiple-choice reproducibility status (e.g., “Reproduced,” “Does not reproduce”), and a free text comment; the latter may be used to explain the status or note agianst which output file from the verification attempt the original was compared. A further color-coded, restricted syntax status is include as the first item under `Main Findings`, summarizing the granular statuses.
 
-A Reviewer Protocol ([https\://worldbank.github.io/wb-reproducible-research-repository/reproducibility\_reviewer\_protocol.html](https://worldbank.github.io/wb-reproducible-research-repository/reproducibility_reviewer_protocol.html), accessed February 23, 2026\) outlines the step-by-step process for verifying the reproducibility of research packages, from from submission and completeness checks (including data access and documentation), to running the package in a clean environment, tracking changes via version control, verifying consistency with the manuscript, and ultimately publishing the final reproducibility package.
+* The **comparison target** is described in the third item under `Main findings`, e.g., “The output demonstrates consistent stability across multiple runs. Specifically, executing the code two times consecutively yielded identical results.”
+
+* The **comparison method** may be included in the free-text section `Verification Process and Data Handling`.
+
+[^WB2]: In the LaTeX template, it syntactically forms part of the `\author` information.
+
+The JSON metadata contains the following elements:
+
+* **Who** verified computational reproducibility is expressed in under `doc_desc.producers`, with free-text subelements for `name`, `abbr` (abbreviation), `affiliation`, and `role`.
+
+* **When** the verification took place is expressed as `doc_desc.prod_date`.
+
+* The parent work for the **comparison units** is described by structured bibliographic information under `project_desc`.
+
+* The **unique ID** of the report (e.g., “RR_BRA_2025_508”) is expressed under `title_statement.idno`.
+
+* The **platform** for reproducing the results may be described in free text under `project_desc.scripts.dependencies`, `project_desc.technology_requirements`, and `project_desc.technology_environment`, with instructions for running the validation attempt under `project_desc.scripts.instructions` and `project_desc.reproduction_instructions`.
+
+* A summary of the **result of the verification** is given in free text under `project_desc.reproducibility_status.note`. The `tags` section is folksonomic: the pre-defined tags mainly relate to quality issues, such as the avaiability or otherwise of data and code, and whether the research compendium is complete with respect to generating all necessary outputs, but custom tags may also be used.
+
+In addition to the Reproducibility Report, the team also developed guidance on how to verify computational reproducibility, including a [Reproducibility Package Checklist](https://github.com/worldbank/wb-reproducible-research-repository/blob/main/reproducibility_package_checklist.md) and a [dataset comparison and reproducibility verification tool](https://github.com/worldbank/wb-reproducible-research-repository/tree/main/resources/compare_datasets). A Reviewer Protocol [@wbNDrp] outlines the step-by-step process for verifying the reproducibility of research packages, from submission and completeness checks (including data access and documentation), to running the package in a clean environment, tracking changes via version control, verifying consistency with the manuscript, and ultimately publishing the final reproducibility package.
 
 ### YARD: Yale Application for Research Data
 
