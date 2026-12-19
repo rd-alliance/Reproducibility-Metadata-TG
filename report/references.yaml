@@ -370,6 +370,48 @@ references:
     accessed:
       date-parts: [[2026, 2, 23]]
     URL: https://worldbank.github.io/wb-reproducible-research-repository/reproducibility_reviewer_protocol.html
+  - id: peer.dull2020yard
+    type: article-journal
+    author:
+      - given: Limor
+        family: Peer
+      - given: Joshua
+        family: Dull
+    title: "YARD: A tool for curating research outputs"
+    issued:
+      date-parts: [[2020]]
+    container-title: Data Science Journal
+    volume: 19
+    page: 28
+    DOI: 10.5334/dsj-2020-028
+  - id: dickson.gordon2022il
+    type: dataset
+    author:
+      - given: Eric
+        family: Dickson
+      - given: Sanford
+        family: Gordon
+      - given: Gregory
+        family: Huber
+    title: "Identifying Legitimacy: Experimental Evidence on Compliance with Authority"
+    issued:
+      date-parts: [[2022]]
+    publisher: Yale Dataverse
+    publisher-place: New Haven, CT
+    version: 2
+    DOI: 10.60600/YU/6MVZSU
+  - id: isps2026dad
+    type: webpage
+    author:
+      - literal: Institution for Social and Policy Studies
+    title: "ISPS Data Archive: Deposit"
+    issued:
+      date-parts: [[2026]]
+    accessed:
+      date-parts: [[2026]]
+    publisher: Yale University
+    publisher-place: New Haven, CT
+    URL: https://web.archive.org/web/20260714031454/https://isps.yale.edu/research/data/deposit
   - id: willis2020tbv
     type: thesis
     author:

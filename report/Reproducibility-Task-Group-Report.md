@@ -1195,7 +1195,7 @@ The JSON metadata contains the following elements:
 
 * The parent work for the **comparison units** is described by structured bibliographic information under `project_desc`.
 
-* The **unique ID** of the report (e.g., “RR_BRA_2025_508”) is expressed under `title_statement.idno`.
+* The **unique ID** of the report is expressed under `title_statement.idno`.
 
 * The **platform** for reproducing the results may be described in free text under `project_desc.scripts.dependencies`, `project_desc.technology_requirements`, and `project_desc.technology_environment`, with instructions for running the validation attempt under `project_desc.scripts.instructions` and `project_desc.reproduction_instructions`.
 
@@ -1205,37 +1205,54 @@ In addition to the Reproducibility Report, the team also developed guidance on h
 
 ### YARD: Yale Application for Research Data
 
-**Version:** YARD curation software v0.9\
-**Link:** <https://isps.yard.yale.edu> and <https://zenodo.org/badge/latestdoi/140463778>
+**Version:** 0.9\
+**Link:** <https://doi.org/10.5281/zenodo.3600615>
 
-The Yale Application for Research Data (YARD) is an internal software for reviewing data and code; information is logged in the system and some is shared publicly. Results of the verification attempt are inferred when the replication files are published (i.e., it cannot be published unless the attempt is marked as successful) but there is no metadata indicating this. Curators also produce an “Author Report” that provides information on the data and code review and its findings. These reports may be published with the study data and code at the discretion of the authors. See [example](https://dataverse.yale.edu/file.xhtml?fileId=28889).
+The [Yale Application for Research Data (YARD)](https://yard.yale.edu/) is software used internally by the Institution for Social and Policy Studies at Yale University for reviewing data and code [@peer.dull2020yard]; information is logged in the system and some is shared publicly. Results of the verification attempt are inferred when the replication files are published (i.e., it cannot be published unless the attempt is marked as successful) but there is no metadata indicating this. Curators also produce an “Author Report” that provides information on the data and code review and its findings. These reports may be published with the study data and code at the discretion of the authors.[^YARD1]
+
+[^YARD1]: For example, @dickson.gordon2022il provide the report `ISPSDataArchive_AuthorReport_D184.pdf`.
 
 Once the YARD review is complete, curators can push the files and the metadata to Dataverse.
 
 The following elements are encoded in the YARD software:
 
-* **Who** verified computational reproducibility is expressed as `Curator Name` (YARD name stamp on completed task ; internal to the system)
-* **When** the verification took place is expressed as `Date` (YARD time stamp on completed task ; internal to the system)
-* The **comparison unit** used in the verification is expressed as `Title` (YARD Title of the article/paper/scholarly work that is being reproduced)
-* **Results of the verification** attempt is expressed as `Confirm code executes` and `Confirm code replicates reported results` (YARD required tasks, certified as completed by Curators)
-  * In addition, the Author Report includes more detailed items in the "Code" category (structured Y/N):
-    1. Code is clean and clear
-    2. Code includes comments (e.g., packages required, cleaning vs. analysis procedures)
-    3. Code contains relative file paths
-    4. Code runs error free
-    5. Code produces reported results: Article Figures
-    6. Code produces reported results: Article Tables
-    7. Code produces reported results: Appendix Figures
-    8. Code produces reported results: Appendix Tables
-    9. Code produces reported results: In-text findings
-* **Unique ID** is expressed as `Record ID` (and once pushed to Dataverse, as a `DOI`)
+* **Who** verified computational reproducibility is expressed as `Curator Name` (YARD name stamp on completed task; internal to the system).
 
-And these elements are included in the Author Report (internal):
+* **When** the verification took place is expressed as `Date` (YARD time stamp on completed task; internal to the system).
+
+* The YARD title of the work containing the **comparison units** used in the verification is expressed as `Title`.
+
+* The **result of the verification** attempt is expressed as `Confirm code executes` and `Confirm code replicates reported results` (YARD required tasks, certified as completed by Curators). In addition, the Author Report includes more detailed items in the “Code” category (structured Y/N):
+
+    1. Code is clean and clear.
+
+    2. Code includes comments (e.g., packages required, cleaning vs. analysis procedures).
+
+    3. Code contains relative file paths.
+
+    4. Code runs error free.
+
+    5. Code produces reported results: Article Figures.
+
+    6. Code produces reported results: Article Tables.
+
+    7. Code produces reported results: Appendix Figures.
+
+    8. Code produces reported results: Appendix Tables.
+
+    9. Code produces reported results: In-text findings.
+
+* **Unique ID** is expressed as `Record ID` and, once pushed to Dataverse, as a `DOI`.
+
+The following elements are included in the internal Author Report:
 
 * The **platform** for reproducing the results is expressed as `Curator Session Information` (unstructured)
-* The **comparison target** (e.g., identical or sufficiently similar output`)` is implied in the element, `Confirm code replicates reported results`, and also expressed elsewhere: "Curators also check that all code executes without error, and returns all results stated in the associated publication." <https://isps.yale.edu/research/data/deposit#After>
+
+* The **comparison target**  is implied in the element, `Confirm code replicates reported results`, and also expressed on the ISPS website: “Curators also check that all code executes without error, and returns all results stated in the associated publication,” [@isps2026dad, s.v. “After deposit in YARD”].
+
 * The Author Report also has a `Comments` section for including any **reasons** for limitations and suggestions for debugging.
-* **Comparison Method** is not specified (in YARD) but can be added to the Author Report.
+
+* **Comparison Method** is not specified in YARD but can be added to the Author Report.
 
 # Analysis
 
@@ -1249,17 +1266,23 @@ This being the case, when analyzing support for this flavor of reproducibility m
 
 ### Relating the components of the research compendium
 
+![Metamodel for metadata documenting a research compendium](figures/legend.png){#fig:legend latex-placement="tb"}
+
 The conceptual model of resources contributing to a research compendium, and which might be described by metadata, includes the following entities ([@fig:legend]):
 
 * A *data file* is a single digital file (or response from an API or query) containing data. A research compendium must include at least one of these acting as *input* and at least one acting as *output*. The data actually used as input or generated as output may only be a subset of the data/information contained in the file.
-* A *dataset* is an intellectual entity that packages one or more data files. While in this analysis we distinguish between the *input dataset* and the *output dataset*, it is possible for the same dataset to have both labels if it contains both the input data file(s) and output data file(s).
-* A *script* is software source code (one or more files) that is read and executed by an interpreter program.
-* An *executable* is software that may be executed directly by an operating system.
-* A *service* or *API* is provided by software running on a third-party server, and responds to requests sent by a local client.
-* A *workflow definition* is a special kind of script that performs a sequence of steps, where each step is either running an executable or sending a request to a service/API, and the outputs of some steps are used as the inputs of others.
-* Metadata records may also refer to logical entities that do not correspond to physical files or running code, such as activities and events. In the survey we paid particular attention to entities that corresponded to the original *computation* that generated the output data.
 
-![Metamodel for metadata documenting a research compendium](figures/legend.png){#fig:legend}
+* A *dataset* is an intellectual entity that packages one or more data files. While in this analysis we distinguish between the *input dataset* and the *output dataset*, it is possible for the same dataset to have both labels if it contains both the input data file(s) and output data file(s).
+
+* A *script* is software source code (one or more files) that is read and executed by an interpreter program.
+
+* An *executable* is software that may be executed directly by an operating system.
+
+* A *service* or *API* is provided by software running on a third-party server, and responds to requests sent by a local client.
+
+* A *workflow definition* is a special kind of script that performs a sequence of steps, where each step is either running an executable or sending a request to a service/API, and the outputs of some steps are used as the inputs of others.
+
+* Metadata records may also refer to logical entities that do not correspond to physical files or running code, such as activities and events. In the survey we paid particular attention to entities that corresponded to the original *computation* that generated the output data.
 
 Among the metadata schemas surveyed in this report, several support documenting a research compendium where all the necessary resources are compiled into a singular intellectual entity (dataset). DDI Lifecycle has the most intricate support for this, allowing for datasets to be documented down to the datum level, and via SDTL for the computation to be expressed entirely through (potentially executable) metadata.
 
