@@ -221,8 +221,8 @@ To make the above more concrete, @tbl:structured-dedicated shows some possible w
 |                |   <file>                       |   <item id="d1"               |
 |                |     <url>input.dat</url>       |         inputTo="p1">         |
 |                |     <label>Input data</label>  |     input.dat                 |
-|                |   </file> [...]                |   </item> [...]               | 
-|                | </files>                       | </manifest>                   | 
+|                |   </file> [...]                |   </item> [...]               |
+|                | </files>                       | </manifest>                   |
 |                | ```                            | ```                           |
 +----------------+--------------------------------+-------------------------------+
 
@@ -1081,7 +1081,7 @@ The following elements are encoded in the I4R Meta Database:
 
   - `perfect_reproduction` is a multiple-choice value (“Yes” or “No”) indicating whether results were reproduced exactly (an expression of **comparison target**, i.e., identical).
 
-  - `not_perfect_reproduction` expresses the same information but as a binary value with the opposite sense, i.e., 1 \= not exact, 0 \= exact. 
+  - `not_perfect_reproduction` expresses the same information but as a binary value with the opposite sense, i.e., 1 \= not exact, 0 \= exact.
 
   - The `why_not_perfect_reproduction` field provides a textual explanation of the issues encountered.
 
@@ -1560,18 +1560,22 @@ An open question is the role of artificial intelligence (AI) in reproducibility 
 
 Artificial Intelligence (AI) assisted with the generation of the Appendices on July 2, 2026, and with the translation of a text that was adapted into [@sec:quality]. All outputs received multiple rounds of human review, concluding August 5, 2026.
 
+# Data availability statement
+
+The spreadsheet used for conducting the survey of schemas, standards, frameworks, and guides may be viewed on Google Docs at <https://bit.ly/rmtg-survey-2026>.
+
 # References
 
 ::: {#refs}
 :::
 
-\pagebreak
+\newpage
 \appendix
 
-# **1\. *Verification of computational reproducibility:* Structured vs. Unstructured Data Distribution**
+# *Verification of computational reproducibility:* Structured vs. Unstructured Data Distribution
 
 | Organization | Predominant Metadata Format |
-| :---- | :---- |
+| :---- | :-------- |
 | ACM | Hybrid |
 | AEA | Hybrid |
 | Cascad | Hybrid |
@@ -1586,156 +1590,154 @@ Artificial Intelligence (AI) assisted with the generation of the Appendices on J
 | World Bank | Hybrid |
 | YARD | Structured |
 
-# **2\. *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices**
+\newpage
 
-## 2.1 ACM: Association of Computing Machinery
+# *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices
+
+## ACM: Association of Computing Machinery
 
 The ACM implementation utilizes a badge-based system that primarily serves as a visual indicator of the type of evaluation quality. While it provides a structured result, the lack of environment and agent metadata creates a significant provenance gap.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Comparison Unit:** Article `Title`; **Results:** Five `Badges` (Functional, Reusable, Available, Reproduced, Replicated); **Unique ID:** Parent paper `DOI`. |
 | **Unstructured** | **Comparison Target:** Agreement within acceptable tolerance defined in policy text (rather than a machine-readable threshold). |
 | **Not Specified** | **Who:** Anonymous reviewer; **When:** No timestamp; **Platform:** No environment documentation; **Comparison Method**: Not included; **Reasons**: Not recorded.. |
 
-## 2.2 AEA: American Economic Association
+## AEA: American Economic Association
 
 The AEA’s "Replication Report" utilizes a hybrid approach, combining internal system tracking with a highly structured computing environment checklist.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Platform:** `Computing Environment` of the Replicator (structured checklist); **Results:** 4-tier `Classification` (Full, Full with minor issues, Partial, Not able to reproduce); **Reasons for Limitations:** Structured checklist for data/code issues in `Reason for Incomplete`.; **Comparison Unit:** `Manuscript Title` and `internal MC Number`;  |
 | **Unstructured** | **Comparison Unit:** Manuscript Title and internal MC Number; **Results:** Narrative description. |
 | **Not Specified** | **Comparison Target:**: Implicitly exact; **Who:** Internal "Data Editor" (anonymous reviewer); **When:** Internal system logging only; **Unique ID:** Uses Manuscript Central number (barrier to external harvesting); **Comparison Method**: Not specified. |
 
-## 2.3 Cascad: Certification Agency for Scientific Code & Data
+## Cascad: Certification Agency for Scientific Code & Data
 
 Cascad operates as a formal certification body, extracting structured elements from its certificates to allow for a 5-point reproducibility rating.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **When:** `Certification date`; **Comparison Unit:** Article `Title`; **Results:** 5-point `Reproducibility Rating` (RRR, RR, R, D, DD); **Unique ID:** Internal `cascad#`. |
 | **Unstructured** | **Platform:** Verification steps in narrative report; **Comparison Target:** Policy guarantees of matching; **Reasons:** Limitations are expressed as `Verification Steps, Findings, Major Concerns` or /`Minor Concerns` (text fields). |
 | **Not Specified** | **Who:** cascad organization (anonymous reviewer); **Comparison Method:** Could be added to the report. |
 
-## 2.4 CCSS R2: Cornell Center for Social Science Results Reproduction
+## CCSS R2: Cornell Center for Social Science Results Reproduction
 
 CCSS R2 functions as an archival workflow where success is implied by the presence of a record within the CCSS-Supported Reproduction Repository.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `Depositor` (anonymized "CCSS Data Archive Staff"); **When:** `Distribution Date` (YYYY-MM-DD); **Unique ID:** `Persistent Identifier` (Dataverse Record DOI); **Comparison Unit:** Article `Title, Author, Related Publication`. |
 | **Unstructured** | **Results:** Implied by publication; "Reproduction Materials" and "Reproduction package published" used as descriptive tags. |
 | **Not Specified** | **Platform**; **Comparison Method**; **Reasons for Limitations. ; Comparison Target** |
 
-## 2.45 CERIF: Common European Research Information Format
+## CERIF: Common European Research Information Format
 
 CERIF is typically used in the context of a Current Research Information System rather than for standalone records; it does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `cf:Person` (if human) or `cf:OrgUnit` (if corporate) linked to inking a `cf:Project`; **When:**`cf:StartDate` and `cf:EndDate` on the `cf:Project`; **Unique ID:** `cf:ResultPublication` with a `cf:FederatedIdentifier` relationship; **Comparison Unit:** `cf:ResultProduct` or `cf:Medium`. |
 | **Unstructured** | N/A |
 | **Not Specified** | **Comparison Target**, **Comparison Method**, and **Results** could all be expressed by classifying the `cf:Project` against suitable schemes; **Reasons** could be reported in a text document, modelled either as `cf:Medium` or `cf:ResultPublication`. |
 
-## 2.5 CODECHECK
+## CODECHECK
 
 CODECHECK represents a high-maturity model for machine-actionability. The workflow involves a "codechecker" generating an initial report, which is then transformed from unstructured notes into a machine-readable `codecheck.yml` file. This configuration file is used to programmatically populate the CODECHECK Register, ensuring the metadata is discoverable via JSON and Schema.org.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `Codechecker` name and `ORCID` (Agent attribution); **When:** `Date of Check`; **Comparison Unit:** `Title`, `Authors`, `Ref. Paper` (DOI); **Results:** `Summary` (Full/Partial); **Unique ID:** `Ref. Certificate` (DOI); **Manifest:** Machine-readable list of recreated files. |
 | **Unstructured** | **Platform:** Installation and environment notes (transitioning from PDF notes to structured YAML); **Reasons**; **Comparison Method.** |
 | **Not Specified** | **Comparison Target**: Specified elsewhere |
 
-## 2.6 DDI Lifecycle (Version 3.3)
+## DDI Lifecycle (Version 3.3)
 
 As a comprehensive metadata standard, DDI Lifecycle offers the capacity to "wrap" reproducibility events within a broader research lifecycle with `<LifeCycleEvent>` element. However, it currently lacks native, granular tags for results, representing a missed opportunity to utilize specific `<QualityStatement>` or `<Relation>` tags for machine-actionable comparison targets.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `<AgentOrganizationReference>`; **When:** `<Date>` within a `<LifeCycleEvent>`; **Unique ID:** `<ID>`; **Comparison Unit**: could be expressed under `<Relationship>`.. |
 | **Unstructured** | **Platform; Comparison Target, Comparison Method; Results;  Reasons:** All could be nested within a generic `<Description>` element. |
 | **Not Specified** | Native RDF predicates or specific schema elements for comparison methods. |
 
-## 2.7 Ecology and Evolution (Code Review Checklist)
+## Ecology and Evolution (Code Review Checklist)
 
 This methodology leverages an R Shiny app to enforce a structured metadata output. By utilizing the app, reviewers generate a data object based on seven key attributes, moving the checklist from a static document to a structured evaluation.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **When:** `Date` of review; **Who:** `Anonymity checkbox`; **Comparison Target**: Section inc. `Reproducibility checkbox`; **Results:** Yes/No/Unsure for 7 attributes (Reporting, Running, Reliability, Reproducibility, Robustness, Readability, Release). |
 | **Unstructured** | **Who:** Reviewer name (if non-anonymous); **Platform:** Operating system; **Comparison Unit:** Free-text box for paper details; **Reasons**. |
 | **Not Specified** | **Unique ID:** No formal publishing mechanism. |
 
-## 2.8 I4R: Institute for Replication Meta Dataset
+## I4R: Institute for Replication Meta Dataset
 
 The I4R dataset is highly optimized for meta-analysis, employing specific structured variables that allow for automated processing of replication success rates across large corpuses.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Results:** Binary `computational_reproduction` (1/0) and `perfect_reproduction` (Yes/No); Comparison Target is implied in Results; . **Who:** `Replicator team`; **Platform:** Specific variables for original vs. report programming languages (`o_a_prog_lang_*` and `report_prog_lang_*`). |
 | **Unstructured** | **Data Preparation:** Narrative cleaning/extraction workflows; **Reasons:** `why_not_perfect_reproduction` text field. |
 | **Not Specified** | **When:** Only document-level timestamp; **Comparison Method**: Not included; **Comparison Unit .**is expressed elsewhere; **Unique ID** is listed in database. |
 
-## 2.9 PROV and ProvONE
+## PROV and ProvONE
 
 These RDF-based models provide the highest level of schema alignment for agent attribution and activity logging, mapping verification attempts to `prov:Activity` and `provone:AgentExecution`.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `prov:Agent` (associated via `prov:wasAssociatedWith`); **When:** `prov:startedAtTime`; **Comparison Unit:** `prov:Entity` (`prov:generated`); **Unique ID:** Intrinsic to RDF architecture expressed as `prov:Activity`. |
-| **Not SpecifiedUnstructured** | **Platform; Comparison Target; and Results:** Must be extended via external RDF schemes or generic comments. |
+| **Not Specified** | **Platform; Comparison Target; and Results:** Must be extended via external RDF schemes or generic comments. |
 
-## 2.10 SSRP: Social Science Reproducibility Platform
+## SSRP: Social Science Reproducibility Platform
 
 SSRP provides the highest granularity for results classification by focusing on specific "Claims" or "Display Items" (e.g., specific tables or figures) as the comparison unit.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who:** `Reproducer` Name/Email; **When:** `Date Created`/`Date Submitted`; **Unique ID:** `DOI`; **Comparison Unit**: `Original reproduction package`; **Results:** L1–L10 `Reproducibility Scores` (a granular 10-point scale). |
 | **Unstructured** | **Comparison Method:** "Subjective Sameness" open text field; **Reasons:** Assessment narrative. |
 | **Not Specified** | **Comparison Target**; **Platform** |
 
-## 2.11 World Bank (Reproducible Research Repository)
+## World Bank (Reproducible Research Repository)
 
 The World Bank distinguishes between the public "Reproducibility Certificate," which carries structured status tags, and the internal "Reproducibility Report," which captures more technical, unstructured environment datainformation.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Results:** `Reproducibilityed/Does not reproduce" status` (and "Fully Reproducible" tag); **Unique ID:** DOI and Reference ID. |
 | **Unstructured** | **Who:** Name; **When:** Date; **Platform:** Reproduction Environment (found in internal report); **Comparison Unit**: Exhibits in the published paper; **Comparison Target:** Main findings narrative Stability narrative (e.g., "identical results across two runs"); **Reasons**. |
 | **Not Specified** | **Comparison Method** |
 
-## 2.12 YARD: Yale Application for Research Data
+## YARD: Yale Application for Research Data
 
 YARD serves as an internal curator-led workflow. While it uses internal system stamps for audit trails, it generates a structured 9-item "Code" checklist in the Author Report to ensure rigor.
 
 | Category | Metadata Component |
-| :---- | :---- |
+| :-- | :------------ |
 | **Structured** | **Who** and **When**: `Curator name`; **When** and: `Ddate` and `Time`  stamps; **Comparison Unit**: Paper `title`; **Results**: `Confirm code executes` and `Confirm code replicates reported results` 9-item structured Y/N checklist (e.g., "Code runs error free," "Produces Table X"); Unique ID: `Record ID`. |
 | **Unstructured** | **Platform:** Curator Session Information; **Comparison Target:** Implied "precise" matching; **Reasons:** Comments section for debugging. |
 | **Not Specified** | **Comparison Method** |
 
+\newpage
+
 # *Verification of computational reproducibility:* Analysis of Organizational Metadata Practices {#sec:analysis-omp}
 
-## Comparison Table: Metadata Standards and Organizational Implementation
+\bgroup\footnotesize
 
-| Organization / Standard | When | Who | Platform | Comparison Unit | Comparison Target | Comparison Method | Results | Reasons for Limitations | Unique ID |
+: Metadata standards and organizational implementation (part 1). Legend: \[S\] Structured; \[U\] Unstructured; \[--\] Not specified
+
+| Organization/Standard | When | Who | Platform | Comparison Unit | Comparison Target | Comparison Method | Results | Reasons for Limitations | Unique ID |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | **ACM** | \[--\] | \[--\] | \[--\] | \[S\] `Title` | \[U\] "agreement within a tolerance" | \[--\] | \[S\] `Badges` (e.g., `Results Reproduced v1.1`) | \[--\] | \[S\] `DOI` |
 | **AEA** | \[--\] | \[--\] | \[S\] `Computing Environment of the Replicator` | \[U\] `MC number`, `Manuscript Title` | \[S\] `Classification` | \[--\] | \[S\] `Classification` (e.g., `full replication`) | \[S\] `Reason for incomplete reproducibility` | \[U\] `Manuscript Central number` |
 | **cascad** | \[S\] `Certification date` | \[--\] | \[U\] `Verification steps` | \[S\] `Title` | \[U\] "matching observed" | \[--\] | \[S\] `Reproducibility Rating` (e.g., `RRR`) | \[U\] `Major Concerns` | \[S\] `cascad#` |
 | **CCSS R2** | \[S\] `Distribution Date` | \[S\] `Depositor` (`CCSS Data Archive Staff`) | \[--\] | \[S\] `Title`, `Authors`, `Related Publication` | \[U\] "Reproduces output precisely" | \[--\] | \[S\] {Replication package published} | \[--\] | \[S\] `Persistent Identifier` (`DOI`) |
-| **CERIF** | \[S\]
-`cfStartDate` and `cfEndDate` on the `cf:Project` | \[S\]
-`cf:Person` or `cf:OrgUnit` | \[--\] | \[S\]
-`cf:ResultProduct` or `cf:Medium`.  | \[S\]
-Classify  `cf:Project` against suitable schemes | \[S\]
-Classify  `cf:Project` against suitable schemes | \[S\]
-Classify  `cf:Project` against suitable schemes | \[U\]
-Related text document modelled as `cf:Medium` or `cf:ResultPublication` | `[S]
-cf:ResultPublication` with a `cf:FederatedIdentifier` relationship |
+| **CERIF** | \[S\] `cfStartDate` and `cfEndDate` on the `cf:Project` | \[S\] `cf:Person` or `cf:OrgUnit` | \[--\] | \[S\] `cf:ResultProduct` or `cf:Medium`.  | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[S\] Classify  `cf:Project` against suitable schemes | \[U\] Related text document modelled as `cf:Medium` or `cf:ResultPublication` | `[S] cf:ResultPublication` with a `cf:FederatedIdentifier` relationship |
 | **CODECHECK** | \[S\] `Date of Check` | \[S\] `Codechecker(s)` (with `ORCID`) | \[U\] `Installation prerequisites` | \[S\] `Title`, `Ref. paper` | \[U\] "generates the output it claims" | \[U\] "notes" | \[S\] `Summary` (full/partial) | \[U\] `CODECHECKER notes` | \[S\] `Ref. certificate` (`DOI`) |
 | **DDI Lifecycle** | \[S\] `<Date>` | \[S\] `<AgentOrganizationReference>` | \[U\] `<Description>` | \[S\] `<Relationship>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[U\] `<Description>` | \[S\] `<ID>` |
 | **Ecology and Evolution** | \[S\] `Date of review` | \[S\] Anonymous checkbox | \[U\] `Operating system used` | \[U\] "unstructured free text box" | \[S\] "Reproducibility" checklist | \[--\] | \[S\] 7 attribute checkboxes | \[U\] `Comment` | \[--\] |
