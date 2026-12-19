@@ -44,6 +44,9 @@ Contributors
 | :--- | :--- | :---------- |
 | Version 1 | 2026-03-13 | DRAFT to be presented at VP26 |
 | Version 2 | 2026-09-28 | Added section on evaluation of quality |
+| Version 3 | 2026-12-19 | Prepared for community review |
+
+\newpage
 
 # Introduction
 
@@ -1071,7 +1074,7 @@ Unstructured elements include:
 **Version:** 2024-08-02\
 **Specification:** <https://bit.ly/3XT5fIu>
 
-The [Institute for Replication (I4R)](https://i4replication.org/) [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w) records attempts to reproduce computational results reported in published research papers. The dataset arose from work conducted by @brodeur.etal2024mrr and captures whether a study results can be reproduced using the original code and data with minimal adjustments such as installing packages or modifying file paths. The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
+The [Institute for Replication (I4R)](https://i4replication.org/) [Meta Database Public](https://bit.ly/4gkRskf) records attempts to reproduce computational results reported in published research papers. The dataset arose from work conducted by @brodeur.etal2024mrr and captures whether a study results can be reproduced using the original code and data with minimal adjustments such as installing packages or modifying file paths. The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
 
 The following elements are encoded in the I4R Meta Database:
 
@@ -1388,6 +1391,7 @@ Another possibility, if available, would be to include the instructions in a des
 
 * a Dublin Core Terms `description` used on a PROV `Activity`, ProvONE `Execution`, or CSMD `Job`.
 
+\pagebreak
 ### Thematic Findings
 
 #### Mapping resources
@@ -1709,7 +1713,7 @@ The World Bank distinguishes between the public "Reproducibility Certificate," w
 
 | Category | Metadata Component |
 | :-- | :------------ |
-| **Structured** | **Results:** `Reproducibilityed/Does not reproduce" status` (and "Fully Reproducible" tag); **Unique ID:** DOI and Reference ID. |
+| **Structured** | **Results:** `Reproduced`/`Does not reproduce` status (and "Fully Reproducible" tag); **Unique ID:** DOI and Reference ID. |
 | **Unstructured** | **Who:** Name; **When:** Date; **Platform:** Reproduction Environment (found in internal report); **Comparison Unit**: Exhibits in the published paper; **Comparison Target:** Main findings narrative Stability narrative (e.g., "identical results across two runs"); **Reasons**. |
 | **Not Specified** | **Comparison Method** |
 
