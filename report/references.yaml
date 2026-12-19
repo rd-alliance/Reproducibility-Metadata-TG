@@ -288,6 +288,33 @@ references:
     version: "1.0.0"
     publisher: Zenodo
     DOI: 10.5281/zenodo.15649079
+  - id: brodeur.etal2024mrr
+    type: report
+    author:
+      - given: Abel
+        family: Brodeur
+      - given: Derek
+        family: Mikola
+      - given: Nikolai
+        family: Cook
+      - given: Thomas
+        family: Brailey
+      - given: Ryan
+        family: Briggs
+      - given: Alexandra
+        non-dropping-particle: de
+        family: Gendre
+      - given: Yannick
+        family: Dupraz
+      - literal: others
+      - given: Yaolang
+        family: Zhong
+    title: "Mass Reproducibility and Replicability: A New Hope"
+    collection-title: I4R Discussion Paper
+    number: 107
+    publisher: Institute for Replication
+    publisher-place: Essen, Germany
+    URL: https://hdl.handle.net/10419/289437
   - id: willis2020tbv
     type: thesis
     author:

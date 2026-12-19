@@ -264,7 +264,7 @@ The `ComputationalWorkflow` type is intended to document a workflow definition, 
 
 * **Installation** and **execution notes** can be given as free text under the `documentation` property.
 
-### CERIF {#cerif-survey}
+### CERIF {#sec:cerif-survey}
 
 **Version:** 1.6.1\
 **Specification:** <https://github.com/EuroCRIS/CERIF-DataModel>
@@ -413,7 +413,7 @@ The following entities and predicates are particularly relevant to the potential
 
 Within the DCAT specification, there are no suggestions for how to represent other resources for running the computational process, such as Web services or third-party software applications. There are also no native means for communicating **prerequisites** for computation, **installation** or **execution** instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards; suitable points of extension would be the `prov:Activity` entity, or using the `prov:qualifiedGeneration` predicate to qualify a `prov:wasGeneratedBy` relationship (creating a `prov:Generation` entity).
 
-### DDI Lifecycle {#ddi-survey}
+### DDI Lifecycle {#sec:ddi-survey}
 
 **Version:** 3.3\
 **Specification:** <https://ddialliance.org/ddi-lifecycle>
@@ -876,7 +876,7 @@ The following elements are not specified:
 
 ### Cascad: Certification Agency for Scientific Code & Data
 
-**Version:** Accessed May 5, 2026
+**Version:** Accessed May 5, 2026\
 **Link:** <https://www.cascad.tech/>
 
 The Certification Agency for Scientific Code and Data (cascad) is a non-profit certification agency created by academics with the support of the French National Science Foundation (CNRS) and a consortium of French research institutions, with the goal to provide researchers with an innovative tool allowing them to signal the reproducibility of their research. Reproducibility certification from cascad attests that the numerical results (tables and figures) reported in a scientific publication (working paper, published article, and report) can be reproduced using an identifiable set of numerical resources (code and/or data) made available by the authors of that publication. At the time of writing, cascad certification is limited to academic and non-academic studies in economics and management; pre-publication certificates can be mailed to journal editors, shared with funders, and so on.
@@ -924,7 +924,7 @@ The following elements are unspecified:
 ### CCSS R^2^: Cornell Center for Social Science Results Reproduction
 
 **Version:** Accessed March 12, 2026\
-**Specification:** <https://socialsciences.cornell.edu/research-support/R-squared>
+**Link:** <https://socialsciences.cornell.edu/research-support/R-squared>
 
 Results Reproduction (R-Squared) is a service that computationally reproduces the results of your research to ensure Reproducibility and Transparency – think of it as enhanced proofreading for your Data and Code. After a CCSS R^2^ review, an archive package with all information is created. All replication packages reviewed by R^2^ are listed in a dedicated CCSS-affiliated dataverse, the [CCSS-Supported Reproduction Repository](https://data.socialsciences.cornell.edu/dataverse/reproduction).
 
@@ -965,7 +965,7 @@ The CCSS R^2^ service also provides suggested code edits to facilitate reproduct
 **Version:** 1.6.1\
 **Specification:** <https://github.com/EuroCRIS/CERIF-DataModel>
 
-CERIF, as introduced in [@cerif-survey], does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
+CERIF, as introduced in [@sec:cerif-survey], does not have a specific way of documenting a reproduction attempt, but one could be constructed using certain workarounds.
 
 * The verification itself would be a `cf:Project` with an appropriate set of types.
 
@@ -984,8 +984,8 @@ CERIF, as introduced in [@cerif-survey], does not have a specific way of documen
 ### CODECHECK
 
 **Version:** 1.0 – Accessed February 23, 2026\
+**Configuration specification:** <https://codecheck.org.uk/spec/config/1.0/>\
 **Certificate template:** <https://codecheck.org.uk/guide/templates/CODECHECK_report_template.docx>
-**Configuration specification:** <https://codecheck.org.uk/spec/config/1.0/>
 
 [CODECHECK](https://codecheck.org.uk/) is a community-led initiative that helps verify the computational reproducibility of scientific research. A volunteer known as a codechecker runs the author’s code to reproduce the results of a publication and issues a CODECHECK Certificate that documents what was checked, who did the checking, and what steps were taken. The certificate is published with a DOI on Zenodo, OSF, or ResearchEquals and is linked to the original publication via metadata relations on Zenodo. Publishers and repositories are encouraged to link to the certificate from the reproduced work as well; for example, from the article landing page or cover page, as can be seen in the online proceedings of the *28th AGILE Conference on Geographic Information Science* [@degbelo2025agile], or from the dataset/code repository with a “Code Works” badge, as implemented by [4TU.ResearchData](https://data.4tu.nl/info/about-your-data/codecheck). The project aims to establish CODECHECK procedures with journals and conferences, but also supports institutional checks; for example, information about the process at TU Delft is provided by @heukelom2025cip.
 
@@ -1026,7 +1026,7 @@ The team has also developed a [Python-based template](https://github.com/codeche
 **Version:** 3.3\
 **Specification:** <https://ddialliance.org/ddi-lifecycle>
 
-DDI Lifecycle, as described in [@ddi-survey], has a `<LifeCycleEvent>` element that may be useful for modelling a computational reproduction attempt. The subelements `<Label>` or `<EventType>` could be used to classify it as such, although the DDI’s own controlled vocabulary for event types does not have a suitable term.
+DDI Lifecycle, as described in [@sec:ddi-survey], has a `<LifeCycleEvent>` element that may be useful for modelling a computational reproduction attempt. The subelements `<Label>` or `<EventType>` could be used to classify it as such, although the DDI’s own controlled vocabulary for event types does not have a suitable term.
 
 * **Who** verified computational reproducibility could be expressed under `<AgentOrganizationReference>`.
 
@@ -1041,7 +1041,7 @@ There are no native techniques for expressing the **platform**, **comparison tar
 ### Ecology and Evolution
 
 **Version:** 1\
-**Link:** <https://doi.org/10.32942/X26S6P> and <https://doi.org/10.5281/zenodo.15649079>
+**Specification:** <https://doi.org/10.32942/X26S6P>
 
 @hillemann.etal2025crp present a code review methodology, checklist, and app designed specifically for use with ecology and evolutionary research. The review is based on seven key attributes of high-quality reusable scientific code – Reporting, Running, Reliability, Reproducibility, Robustness, Readability, and Release. The checklist for the review is available in PDF form from the preprint's supplementary information; of preprint; the R Shiny app is available from Zenodo [@hilleman2025crc].
 
@@ -1069,42 +1069,54 @@ Unstructured elements include:
 
 ### I4R Computational Reproducibility Meta Dataset
 
-**Version:** Not explicitly versioned (Meta Dataset last updated 2024-08-02)\
-**Links:** <https://i4replication.org> ; original paper: <https://docs.iza.org/dp16912.pdf>\
-**Documentation:** [Meta Database Description - Variables and Variable Labels - 2024-08-02](https://docs.google.com/document/d/19-getI09dkJG9l0OD5e9hsATzCRqhY3AXxiDC6kfQ4U)\
-**Meta Dataset:** [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w/edit?gid=1253362503#gid=1253362503)
+**Version:** 2024-08-02\
+**Specification:** <https://docs.google.com/document/d/19-getI09dkJG9l0OD5e9hsATzCRqhY3AXxiDC6kfQ4U>
 
-The Institute for Replication (I4R) meta-dataset records attempts to reproduce computational results reported in published research papers. The dataset captures whether a study results can be reproduced using the original code and data with minimal adjustments (e.g.: Installing packages or modifying file paths.) The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
+The [Institute for Replication (I4R)](https://i4replication.org/) [Meta Database Public](https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w/edit?gid=1253362503#gid=1253362503) records attempts to reproduce computational results reported in published research papers. The dataset arose from work conducted by @brodeur.etal2024mrr and captures whether a study results can be reproduced using the original code and data with minimal adjustments such as installing packages or modifying file paths. The main outcome of the verification attempt is expressed through structured variables indicating whether computational reproduction was successful and whether the reproduction exactly matches the original results. Additional narrative descriptions document issues during the reproduction attempt/process.
 
-The following elements are encoded in the I4R meta-dataset:
+The following elements are encoded in the I4R Meta Database:
 
-- Confirmation of computational reproducibility is expressed as `computational_reproduction` with a binary variable where 1 \= reproducible, 0= not reproducible.
-  - **Result of the verification attempts** are expressed as ‘perfect\_reproduction, not\_perfect\_reproduction, and why\_not\_perfect\_reproduction’.
-    - The ‘perfect\_reproduction’ indicates whether results were reproduced exactly ‘yes/no’ (an expression of **comparison target**, i.e., identical)
-    - If reproduction is not perfect then ‘not\_perfect\_reproduction’ equals 1\.
-    - The ‘why\_not \_perfect\_reproduction’ provides a textual explanation of the issues encountered.
-- **Who verified** the computational reproducibility is expressed as `replicator_team` and identifies the team responsible for the reproduction attempt/process. Replicator identities are not captured with persistent identifiers such as ORCID due to the anonymity considerations.
-- Information about the **platform** (including the computational environment, requirements, and process) is described as,
-  - Programming language used in the analysis, expressed through the variables `o_a_prog_lang_*` and `report_prog_lang_*` which record the programming languages used in the original analysis and the replication attempt/process.
-  - The documentation and dataset notes include narrative descriptions of the reproduction process, including:
-    - Data preparation required for the computation, described through narrative explanations of data cleaning, extraction, and transcription workflows (Excel, Stata)
-  - **Reasons** for any limitations, or issues encountered when running the code, including coding errors or discrepancies may be described in narrative fields such as `why_not_perfect_reproduction` or dedicated documentation sections.
-  - Some contextual information about the computational setup is implied through programming language variables, but the computational environment such as the operating system, package version, hardware configuration, runtime conditions is not captured in structured metadata fields.
-- The dataset does not record a structured data indicating **when** each reproduction attempt/process was verified, only a document level ‘Last Updated’ timestamp is provided.
-- Mechanism for publishing/sharing the reviews via the public meta databases where each reviewed paper is listed (approximating a **Unique ID**).
+- **Results of the verification attempts** are expressed in the following fields:
 
-The element **comparison method** is not included in metadata. The **comparison unit** is expressed elsewhere: “we focus on the reproducibility and replicability of each hypothesis” (<https://docs.iza.org/dp16912.pdf>).
+  - Confirmation of computational reproducibility is expressed as `computational_reproduction` with a binary variable where 1 \= reproducible, 0 \= not reproducible.
+
+  - `perfect_reproduction` is a Boolean value indicating whether results were reproduced exactly (an expression of **comparison target**, i.e., identical).
+
+  - If reproduction is not perfect then `not\_perfect\_reproduction` equals 1.
+
+  - The `why\_not \_perfect\_reproduction` field provides a textual explanation of the issues encountered.
+
+- **Who verified** the computational reproducibility is expressed as `replicator_team` and identifies the team responsible for the reproduction attempt/process. Replicator identities are not captured with persistent identifiers such as ORCID for reasons of anonymity.
+
+- Some information about the **platform** is collected as follows:
+
+  - The variables `o_a_prog_lang_*` and `report_prog_lang_*` record the programming languages used in the original analysis and in the replication attempt/process.
+
+  - The documentation and dataset notes include narrative descriptions of the reproduction process, including the data preparation steps required for the computation, such as data cleaning, extraction, and transcription workflows using tools like Excel or Stata.
+
+  - Some contextual information about the computational setup is implied through the above mentioned programming language variables, but aspects of the computational environment such as the operating system, package version, hardware configuration, or runtime conditions are not captured in structured metadata fields.
+
+- **Reasons** for any limitations, or issues encountered when running the code, including coding errors or discrepancies may be described in narrative fields such as `why_not_perfect_reproduction` or dedicated documentation sections.
+
+- The dataset does not record a structured data indicating **when** each reproduction attempt/process was verified, only a whole-database ‘Last Updated’ timestamp is provided.
+
+- The mechanism for publishing/sharing the reviews is via the Meta Database Public where each reviewed paper is listed (approximating a **Unique ID**).
+
+The element **comparison method** is not included in metadata. The **comparison unit** is alluded to by @brodeur.etal2024mrr: “We focus on the reproducibility and replicability of each hypothesis.”
 
 ### PROV
 
 **Version:** 2013-04-30\
-**Specification:** [http\://www\.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/)
+**Specification:** <https://www.w3.org/TR/prov-overview/>
 
-PROV, as described above, contains some concepts that may be useful for modelling a computational reproduction attempt. Assuming the attempt is modelled as a `prov:Activity`, the following predicates would be relevant:
+PROV, as described in [@sec:prov-survey], contains some concepts that may be useful for modelling a computational reproduction attempt. Assuming the attempt is modelled as a `prov:Activity`, the following predicates would be relevant:
 
 * **Who** verified computational reproducibility could be expressed with `prov:wasAssociatedWith` › `prov:Agent`.
+
 * **When** the verification took place could be expressed with `prov:startedAtTime` and `prov:endedAtTime` (or `prov:startTime` and `prov:endTime`).
+
 * The **comparison unit** could be implied by using `prov:generated` › `prov:Entity` to model the new output data produced by the reproduction attempt.
+
 * A **unique ID** is intrinsic to expressing the attempt as a `prov:Activity`.
 
 There are no native techniques for expressing the **platform**, **comparison target** or the **verification result**, though this information could be included in comments or using elements from other RDF-based schemes.
