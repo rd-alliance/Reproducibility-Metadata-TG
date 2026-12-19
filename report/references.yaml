@@ -423,4 +423,98 @@ references:
     genre: Doctoral dissertation
     publisher: The University of Illinois at Urbana-Champaign
     URL: https://hdl.handle.net/2142/108468
+  - id: rfi2026dar
+    type: webpage
+    author:
+      - literal: Rosalind Franklin Institute
+    title: Developing an AI-ready FAIR data analysis platform for experimental life science
+    issued:
+      date-parts: [[2026, 12, 04]]
+    accessed:
+      date-parts: [[2026]]
+    URL: https://www.rfi.ac.uk/collaborate/case-studies/developing-an-ai-ready-fair-data-analysis-platform-for-experimental-life-science/
+  - id: aloqalaa2026ser
+    type: article-journal
+    author:
+      - given: Meznah
+        family: Aloqalaa
+      - given: Stian
+        family: Soiland-Reyes
+      - given: Carole
+        family: Goble
+    title: "A structured examination of reproducibility: A case study for HTS using the PRIMAD model and BioCompute object"
+    issued:
+      date-parts: [[2026]]
+    container-title: Data Science Journal
+    volume: 25
+    page: 24
+    DOI: 10.5334/dsj-2026-024
+  - id: wilkinson2025afp
+    type: article-journal
+    author:
+      - given: Sean R.
+        family: Wilkinson
+      - given: Meznah
+        family: Aloqalaa
+      - given: Khalid
+        family: Belhajjame
+      - given: Michael R.
+        family: Crusoe
+      - given: Bruno de Paula
+        family: Kinoshita
+      - given: Luiz
+        family: Gadelha
+      - given: Daniel
+        family: Garijo
+      - given: Ove Johan Ragnar
+        family: Gustafsson
+      - given: Nick
+        family: Juty
+      - given: Sehrish
+        family: Kanwal
+      - given: Farah Zaib
+        family: Khan
+      - given: Johannes
+        family: Köster
+      - given: Karsten Peters-von
+        family: Gehlen
+      - given: Line
+        family: Pouchard
+      - given: Randy K.
+        family: Rannow
+      - given: Stian
+        family: Soiland-Reyes
+      - given: Nicola
+        family: Soranzo
+      - given: Shoaib
+        family: Sufi
+      - given: Ziheng
+        family: Sun
+      - given: Baiba
+        family: Vilne
+      - given: Merridee A.
+        family: Wouters
+      - given: Denis
+        family: Yuen
+      - given: Carole
+        family: Goble
+    title: Applying the FAIR Principles to computational workflows
+    issued:
+      date-parts: [[2025]]
+    container-title: Scientific Data
+    volume: 12
+    page: 328
+    DOI: 10.1038/s41597-025-04451-9
+  - id: hohenberg2026mss
+    type: article-journal
+    author:
+      - given: Bernhard Clemm
+        non-dropping-particle: von
+        family: Hohenberg
+    title: "Making Social Science Reproducible: A Conceptualization of “Reproducibility Review” and Learnings from Its Implementation"
+    issued:
+      date-parts: [[2026]]
+    container-title: The American Statistician
+    status: advance online publication
+    DOI: 10.1080/00031305.2026.2742878
 ...
