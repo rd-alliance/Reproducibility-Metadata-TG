@@ -1404,7 +1404,7 @@ Support for identifying and accessing resources is widely available among the su
 
 #### Preparing and performing the computation
 
-Highly structured information about hardware requirements, software dependencies and other prerequisites of the computation can be provided in Schema.org, EML, DPV, and the GCWG maDMP standard. Several other standards allow space for unstructured information on this topic to be provided. Semantically scoped fields for installation and execution instructions are exceedingly rare; on the software side we found only buildInstructions (for ComputationalWorkflow and MLModel) and usageInstructions (MLModel). This is disappointing from the perspective of machine actionability, and an area where improvements would be welcome.
+Highly structured information about hardware requirements, software dependencies and other prerequisites of the computation can be provided in Schema.org, EML, DPV, and the GCWG maDMP standard. Several other standards allow space for unstructured information on this topic to be provided. Semantically scoped fields for installation and execution instructions are exceedingly rare; on the software side we found only `buildInstructions` (for `ComputationalWorkflow` and `MLModel`) and `usageInstructions` (`MLModel`). This is disappointing from the perspective of machine actionability, and an area where improvements would be welcome.
 
 ## *Verification of computational reproducibility*
 
@@ -1414,7 +1414,7 @@ The analysis evaluates each group against a common set of nine questions a futur
 
 Each element is further characterized by whether the scheme captures it in a *dedicated* field and in a *structured* (as opposed to free-text) form. These two axes effectively reflect the tension between the two interests the report is weighing: unstructured, non-dedicated capture leaves authors and metadata creators free to record what they like, but offers end users the least reliable and least comparable signal; structured, dedicated capture constrains authors in exchange for reliable information end users can act on (for example, humans and machines can query a field). From a metadata strategy perspective, we also assess how these schemas facilitate or hinder machine-actionability and cross-platform discovery.
 
-Our analysis reveals that organizations set up their own verification methods, reporting protocols, and documentation, with only some aspects shared across them. Therefore, documentation of reproducibility verification attempts is tied to specific platforms and implementations. There is no standard descriptive metadata and information about the reproducibility assessment or verification process (see [Appendix](#appendix)). Our conclusions are supported by a comprehensive analysis of seven “reproducibility initiatives” in 2020 [@willis2020tbv].
+Our analysis reveals that organizations set up their own verification methods, reporting protocols, and documentation, with only some aspects shared across them. Therefore, documentation of reproducibility verification attempts is tied to specific platforms and implementations. There is no standard descriptive metadata and information about the reproducibility assessment or verification process (see Appendix [-@sec:analysis-omp]). Our conclusions are supported by a comprehensive analysis of seven “reproducibility initiatives” in [@willis2020tbv].
 
 While this report focuses on metadata describing verification attempts, the analysis also suggests that computational reproducibility depends on the quality of the underlying research artefacts. Data quality (e.g., completeness, consistency, validity) and software quality (e.g., installability, dependency completeness, documentation completeness) are not generally represented in current reproducibility metadata, despite their direct influence on the success or interpretation of verification attempts. These quality dimensions may therefore represent useful complementary descriptors for future metadata models.
 
@@ -1422,17 +1422,17 @@ We should also emphasize that the artifacts associated with a reproducibility at
 
 ### Thematic Findings
 
-#### 2.1 No shared vocabulary underlies reproducibility reporting (or verification documentation)
+#### No shared vocabulary underlies reproducibility reporting (or verification documentation)
 
 The organizations included here vary in the type and extent of documentation they produce (and share) about the verification attempt. Documentation is done through bespoke schemes often built for their own workflow or record keeping, but not against a shared standard. Overall, documentation is partial and uneven across the organizations. Verification information is generally made available, but it is largely siloed in organization-specific schemes and textual reports, which limits its value beyond the issuing organization.
 
 Appendix [-@sec:analysis-omp] provides a summary of how the nine questions we identified as key for evaluating a computation reproducibility verification attempt are currently answered across the various schemes examined in the survey.
 
-#### 2.2 Key technical details can be found in free text, if captured at all
+#### Key technical details can be found in free text, if captured at all
 
 Basic elements describing the computational reproducibility verification attempt such as who verified, when, and where (on what platform or computing environment) are generally poorly captured.
 
-The implementation of persistent identifiers (PIDs) for agent attribution is inconsistent, regardless of who is identified (an individual or a reviewing organization). CODECHECK and SSRP identify verifiers using ORCID, which facilitates credit and attribution. In contrast, ACM, AEA, and cascad utilize "anonymity-by-design" or internal system logs whereby the reviewing organization stands in for the reviewer, and the individual is often anonymous. Anonymized or internal-only attribution might create a "provenance black hole," preventing the research community from tracking the expertise and impact of the verification workforce across institutions. On the other hand, it could be argued that attribution to a reputable reviewing organization lends the full authority and credibility of the organization to the verification attempt.
+The implementation of persistent identifiers (PIDs) for agent attribution is inconsistent, regardless of who is identified (an individual or a reviewing organization). CODECHECK and SSRP identify verifiers using ORCID, which facilitates credit and attribution. In contrast, ACM, AEA, and cascad utilize “anonymity-by-design” or internal system logs whereby the reviewing organization stands in for the reviewer, and the individual is often anonymous. Anonymized or internal-only attribution might create a “provenance black hole,” preventing the research community from tracking the expertise and impact of the verification workforce across institutions. On the other hand, it could be argued that attribution to a reputable reviewing organization lends the full authority and credibility of the organization to the verification attempt.
 
 The date of the verification attempt is also captured inconsistently. In some cases it is entirely missing (ACM) and in others captured indirectly, as in via certification date used as a proxy (cascad). When recorded, no standardized format is applied. Recording and reporting when the attempt occurred is essential to interpreting it, especially as systems, software, and data versions evolve and additional verification attempts may yield different results.
 
@@ -1440,25 +1440,23 @@ As mentioned above in the section on potential for reproducibility, metadata des
 
 Other important elements that document Comparison Methods and Reasons for Limitations also ought to be explicit and structured to enable third parties to (automatically) instantiate execution environments.
 
-#### 2.3 Results Classification and Comparison Targets and Units
+#### Results Classification and Comparison Targets and Units
 
 Several of the organizations include a vague definition of the unit and target of the verification attempt – that is, which outputs were compared and what criterion was applied. The comparison target may be indicated via an unstructured policy text (e.g., I4R). In some cases a publication DOI is referenced (e.g., World Bank) or a scientific claim or statistical estimate is stated (e.g., SSRP), indicating the comparison unit.
 
 There is a significant variance in the granularity of results metadata. I4R uses binary success variables (1/0) for meta-analysis, while SSRP provides a highly granular L1-L10 scale. ACM uses a badge-based system (expressing whether an artifact is available or reusable, for example), whereas cascad uses a five-level Reproducibility Rating. Scales do not map to each other, with some focusing on what was evaluated and others on how closely the results matched.
 
-Clarity on what the verification attempt aims to achieve in terms of the unit and the goal is critical. Highly granular scales enable nuanced meta-analysis of "degrees of reproducibility," whereas binary outcomes are more suited for high-level repository indexing. Ideally, a structured Comparison Method element is required so that a third party can programmatically confirm a "pass" or "fail" result.
+Clarity on what the verification attempt aims to achieve in terms of the unit and the goal is critical. Highly granular scales enable nuanced meta-analysis of “degrees of reproducibility,” whereas binary outcomes are more suited for high-level repository indexing. Ideally, a structured Comparison Method element is required so that a third party can programmatically confirm a “pass” or “fail” result.
 
 Although most initiatives document the outcome of a reproducibility assessment, few explicitly document an assessment of the quality characteristics of the underlying data or software that may explain or predict the outcome. Quality dimensions such as completeness, consistency, installability, and executability may be addressed in narrative commentary accompanying the results of a verification, however positive assessments remain implicit and standardized reporting structures for documenting these dimensions individually are generally lacking. Systematically recording reproducibility-oriented quality dimensions could improve the interpretation of verification outcomes, facilitate comparisons across reproduction attempts, and support machine-actionable reproducibility assessments.
 
-#### 2.4 Persistent Identifiers (PIDs) and Unique Identifiers
+#### Persistent Identifiers (PIDs) and Unique Identifiers
 
 There is variability across organizations in assigning unique IDs to the verification documentation: Some organizations produce certificates and issue DOIs for the certificates themselves (DOI-First Model) for example, CODECHECK, SSRP, and World Bank. Other organizations include the verification metadata as an attribute of the paper rather than an independent object (Parent-Paper Reliance Model), for example, ACM badges are tied to the original article’s DOI. Still other organizations use internal identifiers (Internal System ID Model), for example, AEA (Manuscript Central \#), cascad (cascad\#), and YARD (record ID).
 
 Linking verification events to original research is critical for metadata harvesting and for interpreting reproducibility attempts. Internal IDs represent a major barrier to external metadata harvesting and interoperability. Without a DOI or URI, these verification events remain siloed within their respective platforms.
 
 # Recommendations
-
-\[from VP26: recommendations for reading/writing metadata, the task group could provide guidance to schema developers ; Some existing standards (e.g., CodeMeta) could improve their coverage of reproducibility metadata.\]
 
 ## *Potential for computational reproducibility*
 
