@@ -260,6 +260,34 @@ references:
       date-parts: [[2026, 3, 3]]
     publisher: CODECHECK Community on Zenodo
     DOI: 10.5281/zenodo.18890103
+  - id: hillemann.etal2025crp
+    type: article
+    author:
+      - given: Friederike
+        family: Hillemann
+      - given: Joseph B.
+        family: Burant
+      - given: Antica
+        family: Culina
+      - given: Stefan J. G.
+        family: Vriend
+    title: "Code review in practice: A checklist for computational reproducibility and collaborative research in ecology and evolution"
+    issued:
+      date-parts: [[2025, 4, 24]]
+    version: "2"
+    publisher: EcoEvoRxiv
+    DOI: 10.32942/X26S6P
+  - id: hilleman2025crc
+    type: software
+    author:
+      - given: Friederike
+        family: Hillemann
+    title: "fhillemann/code_review_checklist: Code Review Checklist App"
+    issued:
+      date-parts: [[2025, 6, 12]]
+    version: "1.0.0"
+    publisher: Zenodo
+    DOI: 10.5281/zenodo.15649079
   - id: willis2020tbv
     type: thesis
     author:

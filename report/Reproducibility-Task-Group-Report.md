@@ -413,7 +413,7 @@ The following entities and predicates are particularly relevant to the potential
 
 Within the DCAT specification, there are no suggestions for how to represent other resources for running the computational process, such as Web services or third-party software applications. There are also no native means for communicating **prerequisites** for computation, **installation** or **execution** instructions. As an RDF-based standard, a profile could be provided that fills these gaps with predicates from other standards; suitable points of extension would be the `prov:Activity` entity, or using the `prov:qualifiedGeneration` predicate to qualify a `prov:wasGeneratedBy` relationship (creating a `prov:Generation` entity).
 
-### DDI Lifecycle
+### DDI Lifecycle {#ddi-survey}
 
 **Version:** 3.3\
 **Specification:** <https://ddialliance.org/ddi-lifecycle>
@@ -1013,7 +1013,7 @@ A CODECHECK Certificate includes the following structured elements.
 
 Free-text sections of the certificate allow verifiers to describe which **platform** was used to verify, as well as any **reasons** for any limitations. These elements are expressed in the `CODECHECKER notes`, where verifiers can add notes about `Installation prerequisites and computational environments, Data preparation`, `Running the code`, and `Outputs`. The **comparison method** is not specified but can be added to the notes.
 
-The **comparison target** is not specified in the certificate but in the stated aim of CODECHECK: To ensure “verification of computational results, i.e., checking that code generates the output it claims to create.” [@nuest.eglen2021cos]
+The **comparison target** is not specified in the certificate, but is alluded to in the stated aim of CODECHECK: to ensure “verification of computational results, i.e., checking that code generates the output it claims to create.” [@nuest.eglen2021cos]
 
 The information included in the Certificate PDF is also encoded in machine-readable form in the CODECHECK configuration file, `codecheck.yml`, stored with the reproduction material or the certificate itself. This information is used to populate the [CODECHECK Register](https://codecheck.org.uk/register/). The Register features landing pages and metadata (JSON, Schema.org) for article certificates, such as [Certificate 2026-001](https://codecheck.org.uk/register/certs/2026-001/) [@grguric.quintero2026c001]; collections of certificates related to articles from a specific venue, such as [Lifecycle Journal](https://codecheck.org.uk/register/venues/journals/lifecycle_journal/); and collections of certificates checked by a given contributor, such as [Yasel Quintero](https://codecheck.org.uk/register/persons/0009-0005-9240-7370/).
 
@@ -1026,38 +1026,46 @@ The team has also developed a [Python-based template](https://github.com/codeche
 **Version:** 3.3\
 **Specification:** <https://ddialliance.org/ddi-lifecycle>
 
-DDI Lifecycle, as described above, has a `<LifeCycleEvent>` element that may be useful for modelling a computational reproduction attempt. The subelements `<Label>` or `<EventType>` could be used to classify it as such, although the DDI’s own controlled vocabulary for event types does not have a suitable term.
+DDI Lifecycle, as described in [@ddi-survey], has a `<LifeCycleEvent>` element that may be useful for modelling a computational reproduction attempt. The subelements `<Label>` or `<EventType>` could be used to classify it as such, although the DDI’s own controlled vocabulary for event types does not have a suitable term.
 
 * **Who** verified computational reproducibility could be expressed under `<AgentOrganizationReference>`.
+
 * **When** the verification took place could be expressed under `<Date>`.
+
 * The **comparison unit** could be implied by linking to the relevant output data under `<Relationship>`
+
 * A **unique ID** can be given under `<ID>`.
 
 There are no native techniques for expressing the **platform**, **comparison target**, **comparison method**, the **verification result**, or the **reasons** for any limitations though this information could be included as formatted text within the event’s `<Description>` element.
 
 ### Ecology and Evolution
 
-**Version:** Hillemann, Friederike, Joseph B. Burant, Antica Culina, and Stefan J. G. Vriend. Code Review in Practice: A Checklist for Computational Reproducibility and Collaborative Research in Ecology and Evolution. EcoEvoRxiv preprint (version 2\) 24 April 2025\. https\://doi.org/10.32942/X26S6P.\
-**Link:** <https://doi.org/10.32942/X26S6P>; <https://doi.org/10.5281/zenodo.15649079>
+**Version:** 1\
+**Link:** <https://doi.org/10.32942/X26S6P> and <https://doi.org/10.5281/zenodo.15649079>
 
-This preprint presents a code review methodology, checklist, and app designed specifically for use with ecology and evolutionary research. The review is based on seven key attributes of high-quality reusable scientific code \- Reporting, Running, Reliability, Reproducibility, Robustness, Readability, and Release. The checklist for the review is available in pdf form (see supplementary information of preprint) or via an R Shiny app, which the authors have made available (see Zenodo record).
+@hillemann.etal2025crp present a code review methodology, checklist, and app designed specifically for use with ecology and evolutionary research. The review is based on seven key attributes of high-quality reusable scientific code – Reporting, Running, Reliability, Reproducibility, Robustness, Readability, and Release. The checklist for the review is available in PDF form from the preprint's supplementary information; of preprint; the R Shiny app is available from Zenodo [@hilleman2025crc].
 
 The review is designed so it can be performed at multiple stages of the research cycle as a tool for continuous improvement, i.e., it can be performed as code is being developed, shared with collaborators or published (shared openly). There is no formal mechanism for publishing/sharing the reviews (element not specified: **Unique ID**).
 
-The review is composed of structured elements \- usually a yes/no/unsure checkbox \- accompanied by unstructured free text comments. Structured elements include:
+The review is composed of structured elements – usually a multiple-choice selection – accompanied by unstructured free text comments. Structured elements include the following:
 
-* **When verified**: `Date of review` \[DD/MM/YYYY\]
-* **Who verified**: Whether the reviewer agrees to be named as the code reviewer or prefers to stay anonymous (checkbox)
-* **Results of the verification**: Questions divided into the 7 key attributes that guide the code assessment all have a yes/no/unsure checkbox
-  * **Comparison target**: This includes a section on “Reproducibility” covering “numerical reproducibility” (“same function outputs with identical input”), “visual reproducibility” (figures, maps etc), “requirements” (code includes/specifies all necessary data), “compartmentalisation” (workflow is self contained, dependencies documented) ; comment states that, “Code should produce the same output when run with the same input data and computational conditions.”
-  * Other sections cover whether the code runs, is well documented, behaves as expected, is well written (remains functional under change, handles unexpected inputs gracefully), is readable (to humans), is released according to best practice
+* **When verified**: `Date of review` in DD/MM/YYYY form.
+
+* **Results of the verification**: Questions, divided into the seven key attributes that guide the code assessment, all have a multiple choice answer – yes, no, unsure, or not applicable – and a free-text field for clarifying comments.
+
+  * **Comparison target**: The section on Reproducibility is documented with the comment, “Code should produce the same output when run with the same input data and computational conditions.” Two different targets are given among the questions: Numerical reproducibility, glossed as “the same function outputs ... with identical input”, and Visual reproducibility, meaning that the code generates consistent figures or other visual outputs.
+
+  * The other questions in the Reproducibility section cover quality issues such as the completeness of data and computational prerequisites.
+
+  * Other sections cover whether the code runs, is well documented, behaves as expected, is well written (remains functional under change, handles unexpected inputs gracefully), is readable (to humans), and is released according to best practice.
 
 Unstructured elements include:
 
-* **Who verified**: Reviewer name (if given \- see bullet 2 in structured elements list above)
-* The **platform** used for verification is expressed as, `Operating system used`.
-* **Comparison unit**: Details of the unit to which verification was applied \- there are structure checkboxes as mentioned above but precise details of the verification attempt would be captured in the unstructured free text box accompanying the checkboxes.
-* **Reasons** for any limitations can be expressed as, `Comment`, under multiple fields.
+* **Who verified**: `Review by` records the name of the reviewer (without further structure), but is accompanied by a binary choice for indicating whether the reviewer agrees to be named as the code reviewer or prefers to stay anonymous.
+
+* The **platform** used for verification is expressed as `Operating system used`.
+
+* Details of the **comparison unit**  to which verification was applied and the **Reasons** for any limitations would be captured in the unstructured free text box accompanying the questions mentioned above.
 
 ### I4R Computational Reproducibility Meta Dataset
 
