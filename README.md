@@ -8,7 +8,8 @@ This repository hosts the report of the 2025/26 Reproducibility Metadata Task
 Group, a collaboration between the Metadata Interest Group and Reproducibility
 Interest Group within the Research Data Alliance.
 
-Renderings of the report to PDF may be found on the [Releases] page.
+Renderings of the report to PDF may be found on the [Releases] page (in the
+Assets section of a given release).
 
 [Releases]: https://github.com/rd-alliance/Reproducibility-Metadata-TG/releases
 
@@ -22,6 +23,10 @@ The content of the report may be found in the [`report`](report/) directory:
 
 - [`references.yaml`](report/references.yaml) contains a database of
   references in YAML format, following the item schema of [CSL-JSON].
+
+- The [`figures`](report/figures/) directory contains the figures from the
+  report, both in rendered form and as LaTeX source code
+  ([`metadata_models.tex`](report/figures/metadata_models.tex)).
 
 Two other files contain auxiliary content:
 
